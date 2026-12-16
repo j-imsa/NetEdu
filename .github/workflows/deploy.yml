@@ -1,0 +1,76 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check JavaScript syntax
+        run: for f in assets/js/*.js; do node --check "$f"; done
+
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -r index.html assets chapters labs _site/
+          # The source PDFs are not in the repository, so drop their download links.
+          sed -i -E 's#<a href="resources/[^"]*"[^>]*>[^<]*</a> ?##g' _site/index.html
+
+      - name: Check local links
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          from html.parser import HTMLParser
+          from urllib.parse import unquote, urlsplit
+
+          root = pathlib.Path("_site").resolve()
+          broken = []
+
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for name, value in attrs:
+                      if name not in ("href", "src") or not value:
+                          continue
+                      url = urlsplit(value)
+                      if url.scheme or url.netloc or not url.path:
+                          continue
+                      target = (page.parent / unquote(url.path)).resolve()
+                      if not target.is_relative_to(root) or not target.exists():
+                          broken.append(f"{page.relative_to(root)}:{self.getpos()[0]}: {value}")
+
+          for page in sorted(root.rglob("*.html")):
+              Links().feed(page.read_text(encoding="utf-8"))
+
+          print("\n".join(broken) or "All local links are valid.")
+          sys.exit(bool(broken))
+          PY
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

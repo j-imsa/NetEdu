@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فصل ۱: مقدمه | شبکه‌های کامپیوتری</title>
+<meta name="author" content="ایمان صالحی">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body data-root="../">
+<div class="desk">
+<main class="sheet" data-chapter="1" data-updated="2026-12-17" data-exercises="K:R1-R28,P1-P34;T:1-50">
+<header class="opener">
+<h1>مقدمه</h1>
+</header>
+
+<h2 id="preface">این کتاب را چطور بخوانید</h2>
+<p>من این درس را با دو کتاب اصلی پیش می‌برم و هر دو را خوانده‌ام. اولی <i>Computer Networks</i>، ویرایش ششم، نوشتهٔ اندرو تننبام (Andrew Tanenbaum)، نیک فیمستر و دیوید ودرال است. دومی <i>Computer Networking: A Top-Down Approach</i>، ویرایش نهم، نوشتهٔ جیمز کوروس (James Kurose) و کیت راس است. برای کوتاهی، از این‌جا به بعد می‌گویم تننبام و کوروس.</p>
+<p>فرق بزرگ این دو کتاب در جهت حرکتشان است. تننبام از پایین به بالا (Bottom-Up) می‌رود:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">we begin working our way up the protocol hierarchy beginning at the bottom.</p><footer>تننبام، بخش <bdi dir="ltr">1.10</bdi>، صفحهٔ ۱۰۴</footer></blockquote>
+<p>یعنی از سیم و موج رادیویی شروع می‌کند، لایه‌لایه بالا می‌آید و آخر به وب و ایمیل می‌رسد. کوروس برعکس، از بالا به پایین (Top-Down) می‌آید:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">We take a top-down approach, first covering the application layer and then proceeding downward.</p><footer>کوروس، بخش <bdi dir="ltr">1.5.1</bdi>، صفحهٔ ۷۰</footer></blockquote>
+<figure>
+<svg viewBox="0 0 420 270" role="img" aria-labelledby="fdt"><title id="fdt">پنج لایه از کاربرد تا فیزیکی؛ پیکان کوروس رو به پایین و پیکان تننبام رو به بالا</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="fig-fill"><rect x="130" y="30" width="160" height="40"/><rect x="130" y="72" width="160" height="40"/><rect x="130" y="114" width="160" height="40"/><rect x="130" y="156" width="160" height="40"/><rect x="130" y="198" width="160" height="40"/></g>
+<path class="fig-line" d="M335 60V225" marker-end="url(#ah)"/><path class="fig-line" d="M85 225V60" marker-end="url(#ah)"/>
+<g class="fig-text" text-anchor="middle"><text x="210" y="55">لایهٔ کاربرد</text><text x="210" y="97">لایهٔ انتقال</text><text x="210" y="139">لایهٔ شبکه</text><text x="210" y="181">لایهٔ پیوند</text><text x="210" y="223">لایهٔ فیزیکی</text><text x="335" y="40">کوروس</text><text x="85" y="255">تننبام</text></g></svg>
+<figcaption>شکل ۱. دو کتاب همان پنج لایه را از دو سر مخالف می‌خوانند.</figcaption>
+</figure>
+<p>به نظر من هر دو حق دارند و اختلافشان سر این است که دانشجو اول به چه چیزی نیاز دارد. تننبام می‌خواهد هیچ‌چیز روی هوا نماند؛ وقتی به TCP می‌رسید، می‌دانید زیر پایش چه خبر است. کوروس می‌خواهد اول انگیزه بسازد، چرا که وقتی بدانیم مرورگر چه می‌خواهد، معلوم می‌شود لایه‌های پایین چرا این شکلی طراحی شده‌اند؛ خودش هم همین دلیل را می‌آورد <span class="ref">(کوروس، ص ۸۴)</span>. من ترتیب فصل‌ها را از کوروس می‌گیرم، چون بیشتر شما وب و برنامه‌نویسی را پیش از سیگنال و مدولاسیون دیده‌اید. عمق لایهٔ پیوند و لایهٔ فیزیکی را از تننبام می‌گیرم، چون کوروس فصل جدایی برای لایهٔ فیزیکی ندارد.</p>
+
+<h3>روش هر مبحث</h3>
+<p>در هر مبحث اول می‌گویم هر کتاب چه گفته و عین جمله‌اش را با شمارهٔ صفحه می‌آورم. بعد می‌گویم به نظر من منظورش چه بوده و چرا. سپس خود موضوع را درس می‌دهم. شمارهٔ صفحه‌ها همه‌جا شمارهٔ صفحهٔ فایل PDF است، نه شمارهٔ چاپی. صفحهٔ چاپی کوروس ۲۴ تا و صفحهٔ چاپی تننبام ۲۳ تا از آن کمتر است.</p>
+<p>کنار متن چهار جور بلوک نشان‌دار می‌بینید. «کارشناسی» یعنی این را برای امتحان و کار باید بلد باشید. «ارشد» چیزی است که بچه‌های ارشد علاوه بر آن لازم دارند. «عملی» در کارگاه و با دستگاه خودتان انجام می‌شود. «تمرین» هم سؤال همراه با پاسخ من است. متن بی‌نشان برای همه است.</p>
+
+<h2 id="uses">شبکه به چه درد می‌خورد</h2>
+<p>تننبام کتابش را با کاربرد شروع می‌کند و اولین کاربردش دسترسی به اطلاعات است:</p>
+<figure class="crop">
+<img src="../assets/img/ch01/tanenbaum-p25-access.png" alt="بریدهٔ صفحهٔ ۲۵ کتاب تننبام: 1.1.1 Access to Information. Access to information comes in many forms. A common method of accessing information via the Internet is using a Web browser, which allows a user to retrieve">
+<figcaption>شکل ۲. شروع بخش <bdi dir="ltr">1.1.1</bdi> از صفحهٔ ۲۵ کتاب تننبام.</figcaption>
+</figure>
+<p>جملهٔ اولش یعنی «دسترسی به اطلاعات شکل‌های زیادی دارد». کوروس همین فهرست را از زاویهٔ برنامه می‌بیند. او پیام‌رسان، نقشه با ترافیک زنده، پخش فیلم و بازی چندنفره را نام می‌برد و اسمشان را برنامهٔ توزیع‌شده (Distributed Application) می‌گذارد:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">The applications are said to be distributed applications, since they involve multiple end systems that exchange data with each other.</p><footer>کوروس، بخش <bdi dir="ltr">1.1.2</bdi>، صفحهٔ ۲۹</footer></blockquote>
+<p>به نظر من منظور هر دو یکی است: شبکه خودش هدف نیست، وسیله‌ای است که چند برنامه روی چند دستگاه با هم کار کنند. تننبام این را از چشم کاربر می‌گوید و کوروس از چشم برنامه‌نویس. این حرف مهم است چرا که هر تصمیم فنی این کتاب آخرش باید به نیاز یک برنامه جواب بدهد. تماس تصویری تأخیر کم می‌خواهد و چند بیت خراب را تحمل می‌کند؛ دانلود فایل برعکس است.</p>
+<p>تننبام پنج دستهٔ کاربرد را جدا می‌کند <span class="ref">(تننبام، ص ۲۵ تا ۳۰)</span>: دسترسی به اطلاعات، ارتباط آدم‌ها با هم، تجارت الکترونیکی، سرگرمی و اینترنت اشیا (Internet of Things). پشت این پنج دسته فقط دو الگوی ارتباط هست که باید فرقشان را بدانید.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">الگو</th><th scope="col">چه کسی شروع می‌کند</th><th scope="col">نمونه</th><th scope="col">نقطهٔ ضعف</th></tr></thead>
+<tbody>
+<tr><td>کارخواه و کارساز (Client–Server)</td><td>کارخواه درخواست می‌دهد و کارساز همیشه روشن است</td><td>وب، بانک، نقشه</td><td>اگر کارساز بیفتد، سرویس برای همه قطع می‌شود</td></tr>
+<tr><td>همتا به همتا (Peer-to-Peer)</td><td>هر عضو هم می‌گیرد و هم می‌دهد</td><td>BitTorrent</td><td>عضوها می‌آیند و می‌روند و پیدا کردن داده سخت‌تر است</td></tr>
+</tbody></table></div>
+<section data-track="bsc">
+<h3>در کارشناسی چه باید بدانید</h3>
+<p>برای هر برنامه‌ای که هر روز باز می‌کنید بتوانید بگویید کارخواه کجاست، کارساز کجاست، و برنامه به کدام‌یک حساس‌تر است: تأخیر، نرخ داده یا از دست رفتن بسته. مثلاً پخش فیلم به نرخ داده حساس است ولی یک ثانیه تأخیر شروع را کسی حس نمی‌کند، چون پخش‌کننده چند ثانیه فیلم را از قبل در حافظه نگه می‌دارد.</p>
+</section>
+<section data-track="msc">
+<h3>قانون متکف را با احتیاط بخوانید</h3>
+<p>تننبام از باب متکف (Bob Metcalfe) نقل می‌کند که ارزش شبکه با مربع تعداد کاربرها متناسب است <span class="ref">(تننبام، ص ۳۱)</span>. دلیلش شمردن جفت‌هاست: با <i>n</i> کاربر، <bdi dir="ltr" class="nb">n(n−1)/2</bdi> ارتباط ممکن داریم. بچه‌های ارشد باید بپرسند آیا همهٔ این ارتباط‌ها ارزش برابر دارند؟ شما با چند نفر از کاربرهای یک پیام‌رسان واقعاً حرف می‌زنید؟ پس <bdi dir="ltr" class="nb">n<sup>2</sup></bdi> را سقف رشد بگیرید، نه پیش‌بینی درآمد. خود تننبام هم آن را فرضیه می‌نامد: <q lang="en" dir="ltr">This hypothesis is known as ‘‘Metcalfe’s law.’’</q> <span class="ref">(تننبام، ص ۳۱)</span></p>
+</section>
+
+<h2 id="what-is">شبکه و اینترنت یعنی چه</h2>
+<p>این‌جا دو کتاب از دو جای متفاوت شروع می‌کنند. تننبام اول «شبکهٔ کامپیوتری» را تعریف می‌کند:</p>
+<figure class="crop">
+<img src="../assets/img/ch01/tanenbaum-p25-network.png" alt="بریدهٔ صفحهٔ ۲۵ کتاب تننبام: Throughout the book, we will use the term computer network to mean a collection of interconnected, autonomous computing devices. Two computers are said to be interconnected if they can exchange information.">
+<figcaption>شکل ۳. تعریف شبکهٔ کامپیوتری، صفحهٔ ۲۵ کتاب تننبام.</figcaption>
+</figure>
+<p>یعنی مجموعه‌ای از دستگاه‌های مستقل و به‌هم‌پیوسته، و «به‌هم‌پیوسته» یعنی بتوانند اطلاعات رد و بدل کنند. کوروس مستقیم سراغ اینترنت می‌رود:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">The Internet is a computer network that interconnects billions of computing devices throughout the world.</p><footer>کوروس، بخش <bdi dir="ltr">1.1.1</bdi>، صفحهٔ ۲۶</footer></blockquote>
+<p>یک صفحه بعد هم اضافه می‌کند که خود عبارت «شبکهٔ کامپیوتری» کمی قدیمی شده، چون ساعت و یخچال و ماشین هم به آن وصل‌اند: <q lang="en" dir="ltr">the term computer network is beginning to sound a bit dated</q> <span class="ref">(کوروس، ص ۲۷)</span></p>
+<p>به نظر من کلمهٔ کلیدی تعریف تننبام <i>autonomous</i> است، چرا که همین کلمه شبکه را از یک کامپیوتر بزرگ با چند صفحه‌کلید جدا می‌کند. هیچ دستگاهی رئیس دیگری نیست؛ هرکدام خودش روشن و خاموش می‌شود و باید با توافق کار کند. کوروس هم وقتی می‌گوید هر ISP جدا مدیریت می‌شود <span class="ref">(کوروس، ص ۲۸)</span> همین استقلال را یک پله بالاتر می‌برد. نتیجهٔ این استقلال، بحث بعدی ما یعنی پروتکل است.</p>
+
+<h3>اینترنت از دو زاویه</h3>
+<p>کوروس اینترنت را دو بار توصیف می‌کند. بار اول با پیچ و مهره‌ها: دستگاه‌های لبه را میزبان (Host) یا سیستم پایانی (End System) می‌نامد، آن‌ها را پیوندهای ارتباطی (Communication Link) به هم می‌رساند و بین راه سوئیچ‌های بسته (Packet Switch) هستند، یعنی روتر و سوئیچ لایهٔ پیوند. بار دوم با سرویس:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">an infrastructure that provides services to applications</p><footer>کوروس، بخش <bdi dir="ltr">1.1.2</bdi>، صفحهٔ ۲۹</footer></blockquote>
+<p>منظور این است که برای برنامه‌نویس، اینترنت یک زیرساخت تحویل داده است و راه استفاده از آن رابط سوکت (Socket Interface) است. همان‌جا جمله‌ای دارد که از آن سؤال امتحان درمی‌آید:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Internet applications run on end systems—they do not run in the packet switches in the network core.</p><footer>کوروس، بخش <bdi dir="ltr">1.1.2</bdi>، صفحهٔ ۲۹</footer></blockquote>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="fnt"><title id="fnt">خانه و دانشگاه از راه شبکهٔ دسترسی به هستهٔ شبکه وصل‌اند و مرکز داده در سوی دیگر است</title>
+<ellipse class="fig-fill" cx="210" cy="165" rx="82" ry="72"/>
+<path class="fig-line" d="M60 92L110 110M60 238L110 220M110 110L165 135M110 220L165 195M165 135L210 115M165 135L210 165M210 115L255 150M165 195L210 165M210 165L255 150M165 195L250 200M255 150L250 200M255 150L335 130M250 200L335 130M335 130L370 92M335 130L370 170"/>
+<g class="fig-node"><circle cx="165" cy="135" r="9"/><circle cx="210" cy="115" r="9"/><circle cx="210" cy="165" r="9"/><circle cx="165" cy="195" r="9"/><circle cx="255" cy="150" r="9"/><circle cx="250" cy="200" r="9"/><circle cx="110" cy="110" r="9"/><circle cx="110" cy="220" r="9"/><circle cx="335" cy="130" r="9"/></g>
+<g class="fig-box"><rect x="40" y="70" width="28" height="42" rx="4"/><rect x="34" y="222" width="42" height="28" rx="2"/><rect x="356" y="62" width="30" height="40"/><rect x="356" y="158" width="30" height="40"/></g>
+<g class="fig-text" text-anchor="middle"><text x="54" y="55">گوشی در خانه</text><text x="60" y="275">رایانه در دانشگاه</text><text x="210" y="80">هستهٔ شبکه</text><text x="210" y="262">روترها</text><text x="110" y="90">دسترسی</text><text x="366" y="48">مرکز داده</text><text x="366" y="222">کارسازها</text></g></svg>
+<figcaption>شکل ۴. اجزای اصلی: برنامه روی سیستم‌های پایانی اجرا می‌شود و هستهٔ شبکه فقط بسته جابه‌جا می‌کند.</figcaption>
+</figure>
+<p>چرا برنامه در هسته اجرا نمی‌شود؟ چون اگر هر برنامهٔ تازه لازم داشت روترهای دنیا عوض شوند، هیچ برنامهٔ تازه‌ای به دنیا نمی‌آمد. وب در سال‌های ۱۹۸۹ تا ۱۹۹۱ روی همان شبکه‌ای ساخته شد که پیش از آن برای ورود از راه دور و انتقال فایل به کار می‌رفت.</p>
+<section data-track="bsc">
+<h3>سه واژه که جابه‌جا به کار می‌روند</h3>
+<p>«شبکه» در این کتاب یعنی چند دستگاه به‌هم‌پیوسته، معمولاً با یک فناوری. «شبکهٔ به‌هم‌پیوسته» (internetwork یا internet با حرف کوچک) یعنی چند شبکه که به هم وصل شده‌اند: <q lang="en" dir="ltr">A collection of interconnected networks is called an internetwork or internet.</q> <span class="ref">(تننبام، ص ۴۸)</span> «اینترنت» با حرف بزرگ (Internet) یکی از این‌هاست؛ همان که همهٔ ما به آن وصلیم. وب (Web) هم خود اینترنت نیست، یک برنامه روی اینترنت است. ایمیل و بازی آنلاین هم روی اینترنت‌اند ولی وب نیستند.</p>
+</section>
+<section data-track="msc">
+<h3>استدلال سر به سر</h3>
+<p>جدا کردن لبهٔ باهوش از هستهٔ ساده یک انتخاب معماری است و پشتوانهٔ نظری دارد. سالتزر و همکارانش در سال ۱۹۸۴ نشان دادند بعضی کارها، مثل اطمینان از درست رسیدن فایل، را فقط دو سر ارتباط می‌توانند کامل انجام بدهند. تننبام هم در نقد OSI به همین مقاله تکیه می‌کند: <q lang="en" dir="ltr">to be effective, error control must be done in the highest layer</q> <span class="ref">(تننبام، ص ۸۸)</span></p>
+<p>مثالش را ببینید. فرض کنید هر پیوند مسیر خطای خودش را پیدا و جبران کند. باز هم اگر حافظهٔ یک روتر بیتی را خراب کند، هیچ پیوندی آن را نمی‌بیند. پس مقصد در هر حال باید کل داده را بررسی کند. کنترل خطا در میانه فقط برای کارایی می‌ماند، مثلاً روی WiFi که خطا زیاد است. از بچه‌های ارشد انتظار دارم برای هر قابلیت بپرسند: جایش لبه است یا هسته، و اگر هسته، چرا؟</p>
+</section>
+
+<h2 id="protocol">پروتکل</h2>
+<p>کوروس اول یک مثال آدمیزادی می‌زند: از کسی ساعت می‌پرسید. اول سلام می‌کنید، او هم سلام می‌کند، بعد می‌پرسید. اگر جواب سلام «مزاحم نشو» بود، دیگر نمی‌پرسید <span class="ref">(کوروس، ص ۳۱)</span>. بعد تعریف رسمی را می‌دهد:</p>
+<figure class="crop">
+<img src="../assets/img/ch01/kurose-p32-protocol.png" alt="بریدهٔ صفحهٔ ۳۲ کتاب کوروس: A protocol defines the format and the order of messages exchanged between two or more communicating entities, as well as the actions taken on the transmission and/or receipt of a message or other event.">
+<figcaption>شکل ۵. تعریف پروتکل، صفحهٔ ۳۲ کتاب کوروس.</figcaption>
+</figure>
+<p>تننبام تعریف را کوتاه‌تر می‌گوید و پروتکل را به لایه‌ها گره می‌زند:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Basically, a protocol is an agreement between the communicating parties on how communication is to proceed.</p><footer>تننبام، بخش <bdi dir="ltr">1.5.2</bdi>، صفحهٔ ۷۲</footer></blockquote>
+<p>یعنی پروتکل توافق دو طرف دربارهٔ روش گفت‌وگو است. به نظر من تعریف کوروس کامل‌تر است، چرا که توافق را به سه چیز قابل‌بررسی می‌شکند: قالب پیام، ترتیب پیام‌ها، و کاری که با فرستادن، رسیدن یا نرسیدن پیام باید کرد. بخش سوم را خیلی‌ها فراموش می‌کنند. اگر پیام نرسید چه؟ بیشتر پیچیدگی TCP جواب همین یک سؤال است.</p>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="fpt"><title id="fpt">چپ: گفت‌وگوی پرسیدن ساعت. راست: درخواست اتصال، پاسخ اتصال، درخواست صفحه و پاسخ صفحه میان مرورگر و کارساز وب</title>
+<path class="fig-dim" d="M30 50V280M180 50V280M240 50V280M390 50V280"/>
+<g class="fig-line"><path d="M30 70L178 88" marker-end="url(#ah)"/><path d="M180 118L32 136" marker-end="url(#ah)"/><path d="M30 166L178 184" marker-end="url(#ah)"/><path d="M180 214L32 232" marker-end="url(#ah)"/><path d="M240 70L388 88" marker-end="url(#ah)"/><path d="M390 118L242 136" marker-end="url(#ah)"/><path d="M240 166L388 184" marker-end="url(#ah)"/><path d="M390 214L242 232" marker-end="url(#ah)"/></g>
+<g class="fig-text" text-anchor="middle"><text x="30" y="36">من</text><text x="180" y="36">رهگذر</text><text x="105" y="68">سلام</text><text x="105" y="116">سلام</text><text x="105" y="164">ساعت چند است؟</text><text x="105" y="212">دو</text><text x="240" y="36">مرورگر</text><text x="385" y="36">کارساز</text><text x="315" y="68">درخواست اتصال</text><text x="315" y="116">قبول اتصال</text><text x="315" y="164">صفحه را بده</text><text x="315" y="212">صفحه</text><text x="210" y="290">زمان رو به پایین می‌رود</text></g></svg>
+<figcaption>شکل ۶. دو پروتکل کنار هم: پرسیدن ساعت و گرفتن یک صفحهٔ وب. در هر دو اول ارتباط برقرار می‌شود و بعد درخواست می‌آید.</figcaption>
+</figure>
+<section data-track="bsc">
+<h3>پروتکل را چطور توضیح بدهیم</h3>
+<p>در امتحان و مصاحبه برای هر پروتکل این پنج سؤال را جواب بدهید: چه مسئله‌ای را حل می‌کند؟ پیام‌هایش چه قالبی دارند؟ ترتیب معمول پیام‌ها چیست؟ اگر پیام گم یا خراب شد چه می‌شود؟ سندش کدام است؟ برای HTTP سند معنایی <bdi dir="ltr">RFC 9110</bdi> است، برای TCP سند <bdi dir="ltr">RFC 9293</bdi> و برای IPv4 سند <bdi dir="ltr">RFC 791</bdi>.</p>
+</section>
+<section data-track="msc">
+<h3>پروتکل به شکل ماشین حالت</h3>
+<p>در ارشد تعریف کلامی کافی نیست. «ترتیب پیام‌ها و کنش‌ها» را با ماشین حالت متناهی (Finite State Machine) می‌نویسیم تا بشود درباره‌اش چیزی ثابت کرد: بن‌بست ندارد، هر درخواست سرانجام جواب می‌گیرد، و بستهٔ قدیمی با تازه اشتباه نمی‌شود. تننبام نمونهٔ این دردسرها را با شش بستهٔ ساده نشان می‌دهد: اگر <code>CONNECT</code> پیش از <code>LISTEN</code> برسد یا بستهٔ شمارهٔ ۱ فایل قبلی دیر سر برسد چه؟ <span class="ref">(تننبام، ص ۸۱)</span>. ماشین حالت انتقال مطمئن را در فصل سوم کامل می‌سازیم.</p>
+</section>
+
+<h2 id="edge">لبهٔ شبکه و راه ورود به آن</h2>
+<p>کوروس شبکهٔ دسترسی (Access Network) را این‌طور تعریف می‌کند:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">the network that physically connects an end system to the first router (also known as the “edge router”) on a path from the end system to any other distant end system</p><footer>کوروس، بخش <bdi dir="ltr">1.2.1</bdi>، صفحهٔ ۳۵</footer></blockquote>
+<p>یعنی همان تکه‌ای که دستگاه شما را به اولین روتر می‌رساند. تننبام به همین تکه از چشم بازار نگاه می‌کند. او می‌گوید چند نوع دسترسی داریم که معمولاً با پهنای باند و قیمت از هم جدا می‌شوند، ولی مهم‌ترین ویژگی‌شان خود وصل بودن است:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">the most important attribute is connectivity</p><footer>تننبام، بخش <bdi dir="ltr">1.4.1</bdi>، صفحهٔ ۵۷</footer></blockquote>
+<p>به نظر من هر دو می‌خواهند بگویند کیفیت اینترنت شما را بیشتر همین تکهٔ اول تعیین می‌کند. چرا که پیوندهای ستون فقرات را گروه بزرگی از کاربرها با هم پر می‌کنند و ظرفیتشان زیاد است، ولی مایل آخر (Last Mile) فقط مال شما یا چند خانهٔ همسایه است و عوض کردنش گران تمام می‌شود. کوروس هم هشدار می‌دهد که هزینهٔ کارگری کابل‌کشی می‌تواند چند مرتبه از خود کابل بیشتر باشد <span class="ref">(کوروس، ص ۴۱)</span>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">فناوری</th><th scope="col">رسانه</th><th scope="col">مشترک یا اختصاصی</th><th scope="col">نرخی که کوروس می‌دهد</th></tr></thead>
+<tbody>
+<tr><td>DSL</td><td>سیم تلفن</td><td>خط تا مرکز مخابرات اختصاصی است</td><td>تا ۱ گیگابیت دریافت و ۵۰۰ مگابیت ارسال، فقط در فاصلهٔ کوتاه (ص ۳۶)</td></tr>
+<tr><td>کابل (HFC)</td><td>فیبر تا محله، کواکسیال تا خانه</td><td>مشترک بین خانه‌های محله</td><td>۱٫۲ گیگابیت دریافت و ۱۰۰ مگابیت ارسال با <bdi dir="ltr">DOCSIS 3.0</bdi> (ص ۳۷)</td></tr>
+<tr><td>فیبر تا خانه (FTTH)</td><td>فیبر نوری</td><td>در PON یک فیبر بین چند ده خانه تقسیم می‌شود</td><td>در حد گیگابیت (ص ۳۸)</td></tr>
+<tr><td>بی‌سیم ثابت (FWI)</td><td>رادیو، معمولاً 5G</td><td>مشترک</td><td>عدد مشخصی نمی‌دهد (ص ۳۸)</td></tr>
+<tr><td>ماهوارهٔ LEO</td><td>رادیو</td><td>مشترک</td><td>عدد مشخصی نمی‌دهد (ص ۳۹)</td></tr>
+<tr><td>Ethernet</td><td>زوج به‌هم‌تابیده</td><td>هر کاربر پورت خودش را روی سوئیچ دارد</td><td>۱۰۰ مگابیت تا ده‌ها گیگابیت (ص ۳۹)</td></tr>
+<tr><td>WiFi</td><td>رادیو، چند ده متر</td><td>مشترک</td><td>بیش از ۱۰۰ مگابیت (ص ۳۹)</td></tr>
+<tr><td>4G</td><td>رادیو، چند ده کیلومتر</td><td>مشترک</td><td>تا ۶۰ مگابیت در عمل (ص ۴۰)</td></tr>
+</tbody></table></div>
+<p>این عددها را حفظ نکنید، چون هر چند سال عوض می‌شوند. همین دو کتاب هم با هم نمی‌خوانند: تننبام برای <bdi dir="ltr">802.11ac</bdi> نرخ <bdi dir="ltr">3.5 Gbps</bdi> می‌نویسد <span class="ref">(تننبام، ص ۶۸)</span>، که بیشینهٔ نظری استاندارد است، ولی کوروس از نرخ واقعی مشترک حرف می‌زند. چیزی که باید یادتان بماند ستون سوم است. در رسانهٔ مشترک، سرعت شما به همسایه‌ها هم بستگی دارد.</p>
+<h3>رسانهٔ فیزیکی</h3>
+<p>کوروس رسانه‌ها را دو دسته می‌کند <span class="ref">(کوروس، ص ۴۱)</span>: هدایت‌شده (Guided) مثل زوج به‌هم‌تابیده، کواکسیال و فیبر؛ و هدایت‌نشده (Unguided) یعنی رادیو و ماهواره. تننبام همین را به یک فصل کامل کشانده که فصل هفتم ماست. فعلاً سه نکته کافی است:</p>
+<ul>
+<li>زوج به‌هم‌تابیده ارزان است. کابل <bdi dir="ltr">Cat 6a</bdi> تا صد متر نرخ <bdi dir="ltr">10 Gbps</bdi> می‌دهد <span class="ref">(کوروس، ص ۴۱)</span>. تاب خوردن سیم‌ها اثر تداخل زوج‌های کناری را کم می‌کند.</li>
+<li>فیبر به تداخل الکترومغناطیسی حساس نیست و تضعیفش تا حدود صد کیلومتر خیلی کم است <span class="ref">(کوروس، ص ۴۲)</span>. برای همین کابل‌های زیر دریا فیبرند.</li>
+<li>ماهوارهٔ زمین‌ثابت (Geostationary) در ارتفاع ۳۶٬۰۰۰ کیلومتری است و مسیر زمین، ماهواره، زمین حدود ۲۸۰ میلی‌ثانیه تأخیر دارد <span class="ref">(کوروس، ص ۴۳)</span>. ماهوارهٔ LEO پایین‌تر است و تأخیرش به حدود ۱۰ میلی‌ثانیه می‌رسد.</li>
+</ul>
+<section data-track="bsc">
+<h3>در کارشناسی چه باید بدانید</h3>
+<p>برای هر اتصال بتوانید سه چیز را بگویید: رسانه چیست، مشترک است یا اختصاصی، و دو سمتش متقارن است یا نه. DSL و کابل نامتقارن‌اند؛ دریافت تندتر از ارسال است، چون خانه‌ها بیشتر دریافت می‌کنند. اگر شب‌ها اینترنت کابلی یا موبایل کند می‌شود و صبح خوب است، اولین حدس شما باید رسانهٔ مشترک باشد.</p>
+</section>
+<section data-track="msc">
+<h3>حداقل تأخیر ماهواره را خودتان حساب کنید</h3>
+<p>نور در خلأ در هر میلی‌ثانیه حدود ۳۰۰ کیلومتر می‌رود. رفت و برگشت به ماهوارهٔ زمین‌ثابت یعنی ۷۲٬۰۰۰ کیلومتر، پس هیچ فناوری‌ای نمی‌تواند تأخیر یک‌طرفه را از <bdi dir="ltr" class="nb">72000/300 = 240</bdi> میلی‌ثانیه کمتر کند. بقیهٔ ۲۸۰ میلی‌ثانیهٔ کوروس سهم مسیر مورب و پردازش است. برای درخواست و پاسخ باید دو برابرش کنید. نتیجه‌اش این است که هر پروتکلی که چند بار رفت و برگشت لازم دارد روی این پیوند زجرآور است و راه‌حل، بالا بردن نرخ نیست؛ باید تعداد رفت و برگشت را کم کرد.</p>
+</section>
+
+<h2 id="types">شبکه‌ها از اندازهٔ اتاق تا اندازهٔ زمین</h2>
+<p>تننبام شبکه‌ها را با اندازه می‌چیند: شبکهٔ شخصی، محلی، شهری و گسترده، و آخر شبکهٔ به‌هم‌پیوسته <span class="ref">(تننبام، ص ۳۸ تا ۴۸)</span>. کوروس این دسته‌بندی را جدا نمی‌آورد و LAN و WAN را لابه‌لای بحث لبه و هسته می‌گوید. به نظر من منظور تننبام از این چیدن، خود عددِ متر و کیلومتر نبوده. او می‌خواهد نشان بدهد که اندازه، فناوری را تعیین می‌کند؛ چرا که در LAN بیشینهٔ زمان ارسال محدود و از قبل معلوم است و این دست طراح را باز می‌گذارد: <q lang="en" dir="ltr">LANs have limited size, which means that the worst-case transmission time is bounded and known in advance.</q> <span class="ref">(تننبام، ص ۴۰)</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">نوع</th><th scope="col">اندازه</th><th scope="col">نمونه</th><th scope="col">مالک معمول</th></tr></thead>
+<tbody>
+<tr><td>شخصی (PAN)</td><td>چند متر</td><td>Bluetooth بین گوشی و هدفون</td><td>خود شما</td></tr>
+<tr><td>محلی (LAN)</td><td>خانه، ساختمان، کارخانه</td><td>Ethernet و WiFi</td><td>خانه یا سازمان</td></tr>
+<tr><td>شهری (MAN)</td><td>یک شهر</td><td>شبکهٔ کابلی</td><td>شرکت ارتباطات</td></tr>
+<tr><td>گسترده (WAN)</td><td>کشور یا قاره</td><td>شبکهٔ یک ISP، اتصال شعبه‌های بانک</td><td>اپراتور</td></tr>
+<tr><td>شبکهٔ به‌هم‌پیوسته</td><td>هر اندازه</td><td>اینترنت</td><td>یک مالک ندارد</td></tr>
+</tbody></table></div>
+<p>تننبام دستهٔ دیگری هم دارد که بر اساس کار شبکه است، نه اندازه‌اش: شبکهٔ دسترسی پهن‌باند، موبایل، مرکز داده، CDN، شبکهٔ ترانزیت و شبکهٔ سازمانی <span class="ref">(تننبام، ص ۳۱ تا ۳۸)</span>. CDN (Content Delivery Network) مجموعه‌ای از کارسازهاست که در جغرافیا پخش شده‌اند تا محتوا نزدیک کاربر باشد <span class="ref">(تننبام، ص ۳۵)</span>.</p>
+<section data-track="bsc">
+<h3>سه معنای subnet را قاطی نکنید</h3>
+<p>تننبام وقتی می‌گوید <i>subnet</i>، منظورش مجموعهٔ روترها و خط‌هاست بدون میزبان‌ها <span class="ref">(تننبام، ص ۴۴)</span>. در فصل چهارم همین کلمه معنای دیگری دارد: یک بازهٔ آدرس IP مثل <code>192.0.2.0/24</code>. در کار روزمره هم گاهی به «همین شبکهٔ طبقهٔ دوم» می‌گویند subnet. هر جا این کلمه را دیدید، اول ببینید کدام معنا مد نظر است.</p>
+<p>مسیریابی (Routing) و هدایت بسته (Forwarding) هم یکی نیستند. تننبام می‌گوید الگوریتم مسیریابی تصمیم می‌گیرد کل مسیر چه باشد، و هدایت یعنی هر روتر بستهٔ بعدی را به کدام خط بدهد <span class="ref">(تننبام، ص ۴۵)</span>. اولی نقشه کشیدن است و دومی پیچیدن سر چهارراه.</p>
+</section>
+<h3>دو نمونهٔ مهم: موبایل و WiFi</h3>
+<p>تننبام همین فصل اول سراغ معماری <bdi dir="ltr">4G LTE</bdi> و WiFi هم می‌رود <span class="ref">(تننبام، ص ۵۹ تا ۷۰)</span>؛ کوروس این‌ها را برای فصل هفتمش گذاشته. من جزئیات را در فصل هشتم می‌گویم و این‌جا فقط مقایسه‌ای می‌آورم که به درد ادامهٔ همین فصل می‌خورد.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">ویژگی</th><th scope="col">شبکهٔ موبایل</th><th scope="col">WiFi</th></tr></thead>
+<tbody>
+<tr><td>طیف رادیویی</td><td>پروانه‌دار؛ اپراتور پولش را داده</td><td>بدون پروانه؛ با بقیهٔ دستگاه‌ها مشترک</td></tr>
+<tr><td>برد</td><td>کیلومترها</td><td>چند ده متر</td></tr>
+<tr><td>جابه‌جایی</td><td>تحویل (Handover) بین ایستگاه‌ها بدون قطع تماس</td><td>داخل یک ساختمان؛ بیشتر کاربر ثابت است</td></tr>
+<tr><td>هویت کاربر</td><td>سیم‌کارت و پایگاه HSS</td><td>رمز شبکه یا <bdi dir="ltr">802.1X</bdi></td></tr>
+</tbody></table></div>
+<section data-track="msc">
+<h3>دو جمله‌ای که باید اصلاح کنید</h3>
+<p>در معرفی LTE، تننبام می‌نویسد رابط رادیویی بر پایهٔ CDMA است: <q lang="en" dir="ltr">The air interface is based on CDMA</q> <span class="ref">(تننبام، ص ۶۰)</span> این برای 3G درست است. LTE و 5G بر پایهٔ OFDM هستند. شش صفحه بعد هم می‌گوید 4G باندهای فرکانسی تا <bdi dir="ltr">20 MHz</bdi> به کار می‌برد <span class="ref">(تننبام، ص ۶۶)</span>. آن <bdi dir="ltr">20 MHz</bdi> پهنای کانال است، نه فرکانس. خود کوروس در فصل هفتم پهنای کانال‌های 4G را ۱٫۴ تا ۲۰ مگاهرتز می‌نویسد <span class="ref">(کوروس، ص ۵۲۹)</span>. در 5G هم بازهٔ FR2 از حدود ۲۴ تا ۷۱ گیگاهرتز است و به «تا ۶ گیگاهرتز» کتاب محدود نمی‌شود.</p>
+<p>این‌ها را برای ایراد گرفتن از کتاب نمی‌گویم. دانشجوی ارشد باید عادت کند عدد کتاب درسی را با سند اصلی، این‌جا مشخصات 3GPP، مقایسه کند.</p>
+</section>
+
+<h2 id="core">هستهٔ شبکه: بسته یا مدار</h2>
+<p>حالا از لبه وارد هسته می‌شویم. داده از میان چند روتر می‌گذرد و دو راه برای بردنش هست. کوروس سوئیچینگ بسته‌ای (Packet Switching) را با یک قاعده تعریف می‌کند، ذخیره و ارسال (Store-and-Forward):</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Store-and-forward transmission means that the packet switch must receive the entire packet before it can begin to transmit the first bit of the packet onto the outbound link.</p><footer>کوروس، بخش <bdi dir="ltr">1.3.1</bdi>، صفحهٔ ۴۴</footer></blockquote>
+<p>تننبام هم همان را می‌گوید و اسم رقیبش را کنارش می‌گذارد: اگر گره پیش از رسیدن کامل پیام شروع به فرستادنش کند، نامش سوئیچینگ گذرا (Cut-Through) است <span class="ref">(تننبام، ص ۷۷)</span>.</p>
+<p>راه دوم سوئیچینگ مداری (Circuit Switching) است که شبکهٔ تلفن سنتی با آن کار می‌کرد. پیش از ارسال، در کل مسیر منبع رزرو می‌شود. کوروس مثال رستوران را می‌زند <span class="ref">(کوروس، ص ۴۸)</span>: رستورانی که میز رزرو می‌کند دردسر تلفن زدن دارد ولی وقتی رسیدید می‌نشینید؛ رستوران بی‌رزرو دردسر ندارد ولی شاید در صف بمانید. تننبام دعوای همین دو گروه را تعریف می‌کند <span class="ref">(تننبام، ص ۶۳ تا ۶۴)</span>: اینترنتی‌ها طرفدار بسته‌اند و تلفنی‌ها طرفدار مدار.</p>
+<p>به نظر من منظور هر دو این است که انتخاب بین بسته و مدار، انتخاب بین «اشتراک» و «تضمین» است. چرا که مدار منبع را حتی وقتی ساکتید برایتان نگه می‌دارد، ولی بسته فقط وقتی حرف می‌زنید منبع می‌گیرد. کوروس پیامد این اشتراک را صریح می‌نویسد:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">The Internet makes its best effort to deliver packets in a timely manner, but it does not make any guarantees.</p><footer>کوروس، بخش <bdi dir="ltr">1.3.2</bdi>، صفحهٔ ۴۹</footer></blockquote>
+<p>یعنی اینترنت تلاشش را می‌کند ولی قولی نمی‌دهد. اسم این سرویس «بهترین تلاش» (Best Effort) است.</p>
+<figure>
+<svg viewBox="0 0 420 320" role="img" aria-labelledby="fst"><title id="fst">نمودار زمان برای سه بسته از مبدأ به روتر و از روتر به مقصد. هر بسته پس از رسیدن کامل به روتر دوباره ارسال می‌شود</title>
+<path class="fig-dim" d="M70 50V290M220 50V290M370 50V290M58 60H70M58 110H70M58 160H70M58 210H70M58 260H70"/>
+<g class="fig-fill"><path d="M70 60L220 64V110L70 106z"/><path d="M70 110L220 114V160L70 156z"/><path d="M70 160L220 164V210L70 206z"/><path d="M220 114L370 118V164L220 160z"/><path d="M220 164L370 168V214L220 210z"/><path d="M220 214L370 218V264L220 260z"/></g>
+<g class="fig-text" text-anchor="middle"><text x="70" y="36">مبدأ</text><text x="220" y="36">روتر</text><text x="370" y="36">مقصد</text><text x="145" y="91">بستهٔ ۱</text><text x="145" y="141">بستهٔ ۲</text><text x="145" y="191">بستهٔ ۳</text><text x="295" y="145">بستهٔ ۱</text><text x="295" y="195">بستهٔ ۲</text><text x="295" y="245">بستهٔ ۳</text><text x="44" y="65">۰</text><text x="44" y="115">۱</text><text x="44" y="165">۲</text><text x="44" y="215">۳</text><text x="44" y="265">۴</text><text x="210" y="312">زمان رو به پایین، واحد L/R</text></g></svg>
+<figcaption>شکل ۷. ذخیره و ارسال سه بسته از دو پیوند هم‌نرخ. هر خانهٔ زمان <bdi dir="ltr" class="nb">L/R</bdi> است و از تأخیر انتشار چشم پوشیده‌ایم. آخرین بسته در زمان <bdi dir="ltr" class="nb">4L/R</bdi> می‌رسد.</figcaption>
+</figure>
+<h3>فرمول ذخیره و ارسال</h3>
+<p>بسته‌ای به طول <i>L</i> بیت روی پیوندی با نرخ <i>R</i> به اندازهٔ <bdi dir="ltr" class="nb">L/R</bdi> زمان می‌برد تا کامل روی سیم برود. اگر مسیر <i>N</i> پیوند هم‌نرخ داشته باشد، بسته <i>N</i> بار از اول روی سیم می‌رود:</p>
+<p class="eq"><i>d</i> = <i>N</i> · <i>L</i> / <i>R</i></p>
+<p>این معادلهٔ <bdi dir="ltr">1.1</bdi> کوروس است <span class="ref">(کوروس، ص ۴۵)</span>. برای <i>P</i> بستهٔ پشت سر هم، بستهٔ اول <bdi dir="ltr" class="nb">N·L/R</bdi> می‌برد و بعد از آن هر <bdi dir="ltr" class="nb">L/R</bdi> یک بستهٔ دیگر می‌رسد، پس جمعش <bdi dir="ltr" class="nb">(N+P−1)·L/R</bdi> می‌شود. در شکل بالا <bdi dir="ltr" class="nb">N=2</bdi> و <bdi dir="ltr" class="nb">P=3</bdi> است و چهار واحد زمان درآمده.</p>
+<h3>تقسیم پیوند در سوئیچینگ مداری</h3>
+<p>یک پیوند را دو جور بین مدارها تقسیم می‌کنند. در تقسیم فرکانسی (FDM) هر مدار همیشه یک باند باریک دارد، مثل ایستگاه‌های رادیو. در تقسیم زمانی (TDM) هر مدار در هر قاب (Frame) یک شکاف زمانی (Slot) دارد و در آن شکاف همهٔ پهنای باند مال اوست.</p>
+<figure>
+<svg viewBox="0 0 420 230" role="img" aria-labelledby="fmt"><title id="fmt">در FDM چهار نوار افقی پیوسته داریم و در TDM چهار شکاف که در هر قاب تکرار می‌شوند</title>
+<rect class="fig-band" fill-opacity="0.12" x="30" y="40" width="150" height="34"/>
+<rect class="fig-band" fill-opacity="0.32" x="30" y="74" width="150" height="34"/>
+<rect class="fig-band" fill-opacity="0.54" x="30" y="108" width="150" height="34"/>
+<rect class="fig-band" fill-opacity="0.78" x="30" y="142" width="150" height="34"/>
+<rect class="fig-band" fill-opacity="0.12" x="240" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.32" x="259" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.54" x="278" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.78" x="297" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.12" x="316" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.32" x="335" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.54" x="354" y="40" width="19" height="136"/>
+<rect class="fig-band" fill-opacity="0.78" x="373" y="40" width="19" height="136"/>
+<path class="fig-line" d="M30 40V176H188M240 40V176H400M316 34V182"/>
+<g class="fig-text" text-anchor="middle"><text x="105" y="24">FDM</text><text x="316" y="24">TDM</text><text x="105" y="198">زمان</text><text x="316" y="200">زمان</text><text x="278" y="220">قاب ۱</text><text x="354" y="220">قاب ۲</text><text x="105" y="220">محور عمودی: فرکانس</text></g></svg>
+<figcaption>شکل ۸. چهار مدار روی یک پیوند. چپ: هر مدار یک باند فرکانسی. راست: هر مدار یک شکاف در هر قاب.</figcaption>
+</figure>
+<p>مثال کوروس را با هم حل کنیم <span class="ref">(کوروس، ص ۵۰)</span>. فایلی ۶۴۰٬۰۰۰ بیتی داریم، پیوند TDM با ۲۴ شکاف و نرخ کل <bdi dir="ltr">1.536 Mbps</bdi>، و برقراری مدار ۵۰۰ میلی‌ثانیه طول می‌کشد. سهم هر مدار <bdi dir="ltr" class="nb">1.536 Mbps / 24 = 64 kbps</bdi> است. فرستادن فایل <bdi dir="ltr" class="nb">640000/64000 = 10</bdi> ثانیه می‌برد و با زمان برقراری ۱۰٫۵ ثانیه می‌شود. دقت کنید که تعداد پیوندها در جواب نیست، چون مدار بیت‌ها را بین راه ذخیره نمی‌کند.</p>
+<section data-track="bsc">
+<h3>چرا اینترنت بسته را انتخاب کرد</h3>
+<p>پیوندی <bdi dir="ltr">1 Mbps</bdi> داریم. هر کاربر وقتی فعال است <bdi dir="ltr">100 kbps</bdi> می‌فرستد ولی فقط ۱۰ درصد وقت‌ها فعال است <span class="ref">(کوروس، ص ۵۱)</span>. با مدار فقط ۱۰ کاربر جا می‌شوند. با بسته ۳۵ کاربر را روی همین پیوند بگذارید؛ احتمال این‌که ۱۱ نفر یا بیشتر هم‌زمان فعال باشند حدود <bdi dir="ltr">0.0004</bdi> است. من این عدد را دوباره حساب کردم و <bdi dir="ltr">0.000424</bdi> شد. پس سه و نیم برابر کاربر می‌گیریم و در ۹۹٫۹۶ درصد وقت‌ها کسی در صف نمی‌ماند. اسم این کار مالتی‌پلکس آماری (Statistical Multiplexing) است <span class="ref">(تننبام، ص ۷۱)</span>.</p>
+</section>
+<section data-track="msc">
+<h3>این معامله همیشه هم به این خوبی نیست</h3>
+<p>حساب بالا فرض کرده کاربرها مستقل از هم فعال می‌شوند. اگر همه ساعت ۹ صبح وارد سامانهٔ انتخاب واحد شوند، استقلال از بین می‌رود و توزیع دوجمله‌ای دیگر کار نمی‌کند. سؤال ارشد این است: با چه تعداد کاربر، احتمال سرریز از حد مجاز می‌گذرد؟ با همان <i>p</i> برابر ۰٫۱ و آستانهٔ ۱۰ کاربر فعال:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">تعداد کاربر</th><th scope="col">میانگین فعال</th><th scope="col">احتمال بیش از ۱۰ فعال</th></tr></thead>
+<tbody>
+<tr><td>۳۵</td><td>۳٫۵</td><td>۰٫۰۴۲ درصد</td></tr>
+<tr><td>۵۰</td><td>۵</td><td>۰٫۹ درصد</td></tr>
+<tr><td>۷۰</td><td>۷</td><td>۸٫۷ درصد</td></tr>
+<tr><td>۹۰</td><td>۹</td><td>۲۸٫۷ درصد</td></tr>
+</tbody></table></div>
+<p>میانگین هنوز از ظرفیت کمتر است ولی احتمال سرریز تند بالا می‌رود. به این می‌گویند بیش‌فروشی (Oversubscription) و هر ISP باید نقطهٔ قابل‌قبولش را پیدا کند.</p>
+</section>
+
+<h2 id="internet-structure">شبکهٔ شبکه‌ها: اینترنت را چه کسی به هم وصل می‌کند</h2>
+<p>کوروس جمله‌ای دارد که می‌گوید اگر همین را بفهمید، اینترنت را فهمیده‌اید:</p>
+<figure class="crop">
+<img src="../assets/img/ch01/kurose-p52-network-of-networks.png" alt="بریدهٔ صفحهٔ ۵۲ کتاب کوروس: To complete this puzzle, the access ISPs themselves must be interconnected. This is done by creating a network of networks—understanding this phrase is the key to understanding the Internet.">
+<figcaption>شکل ۹. «شبکهٔ شبکه‌ها»، صفحهٔ ۵۲ کتاب کوروس.</figcaption>
+</figure>
+<p>بعد پنج ساختار را پله‌پله می‌سازد. تننبام همان داستان را با دو عکس «قبل و بعد» می‌گوید: هرم دههٔ ۹۰ و ساختار پهن‌شدهٔ امروز <span class="ref">(تننبام، ص ۵۹ تا ۶۱)</span>. علت این پهن شدن را هم می‌نویسد:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">this hierarchy has evolved and ‘‘flattened’’ dramatically</p><footer>تننبام، بخش <bdi dir="ltr">1.4.1</bdi>، صفحهٔ ۵۹</footer></blockquote>
+<p>به نظر من حرف مشترکشان این است که شکل اینترنت را قرارداد و پول تعیین می‌کند، نه فقط فنّ شبکه. چرا که کوروس صریح می‌گوید تحول این ساختار را بیشتر اقتصاد و سیاست ملی جلو برده <span class="ref">(کوروس، ص ۵۲)</span> و تننبام می‌گوید مسیر بسته اغلب کوتاه‌ترین مسیر نیست، ممکن است ارزان‌ترین باشد <span class="ref">(تننبام، ص ۵۹)</span>.</p>
+<figure>
+<svg viewBox="0 0 420 350" role="img" aria-labelledby="fit"><title id="fit">دو ISP ردهٔ یک بالا، دو ISP منطقه‌ای در میان، چهار ISP دسترسی پایین، یک نقطهٔ تبادل و یک شبکهٔ محتوا که با ردهٔ پایین مستقیم همتا شده است</title>
+<path class="fig-line" d="M110 72L80 128M300 72L320 128M70 162L50 238M90 162L140 238M310 162L265 238M330 162L370 238M262 72L225 128"/>
+<path class="fig-line" stroke-dasharray="6 5" d="M165 55H245M130 145H155M255 145H270M205 162L150 238M215 162L255 238"/>
+<g class="fig-box"><rect x="55" y="38" width="110" height="34"/><rect x="245" y="38" width="110" height="34"/><rect x="30" y="128" width="100" height="34"/><rect x="270" y="128" width="110" height="34"/><rect x="14" y="238" width="76" height="34"/><rect x="104" y="238" width="76" height="34"/><rect x="226" y="238" width="76" height="34"/><rect x="330" y="238" width="76" height="34"/></g>
+<rect class="fig-fill" x="155" y="128" width="100" height="34"/>
+<g class="fig-text" text-anchor="middle"><text x="110" y="60">ردهٔ ۱</text><text x="300" y="60">ردهٔ ۱</text><text x="80" y="150">منطقه‌ای</text><text x="325" y="150">منطقه‌ای</text><text x="205" y="150">شبکهٔ محتوا</text><text x="52" y="260">دسترسی</text><text x="142" y="260">دسترسی</text><text x="264" y="260">دسترسی</text><text x="368" y="260">دسترسی</text><text x="210" y="300">خانه‌ها، دانشگاه‌ها و شرکت‌ها</text><text x="210" y="335">همتایی‌ها معمولاً داخل یک IXP انجام می‌شود</text></g></svg>
+<figcaption>شکل ۱۰. اینترنت امروز، ساده‌شده. خط پر یعنی مشتری به تأمین‌کننده پول می‌دهد و خط‌چین یعنی همتایی بدون پول.</figcaption>
+</figure>
+<ul>
+<li>ISP ردهٔ ۱ (Tier-1) بالای هرم است و به کسی برای ترانزیت پول نمی‌دهد. تعدادشان حدود دوازده‌تاست <span class="ref">(کوروس، ص ۵۳)</span>.</li>
+<li>ترانزیت (Transit) یعنی پول می‌دهید تا کسی شما را به همهٔ اینترنت برساند. همتایی (Peering) یعنی دو شبکه فقط ترافیک خودشان و مشتری‌هایشان را مستقیم و معمولاً بی‌پول رد و بدل می‌کنند.</li>
+<li>نقطهٔ تبادل اینترنت (IXP) ساختمانی است که شبکه‌ها در آن به هم می‌رسند. کوروس از بیش از ۶۰۰ نقطه خبر می‌دهد <span class="ref">(کوروس، ص ۵۴)</span>؛ تننبام می‌گوید بیش از ۸۰۰ ISP فقط به AMS-IX وصل‌اند <span class="ref">(تننبام، ص ۵۸)</span>.</li>
+<li>شبکهٔ تولیدکنندهٔ محتوا، مثل Google، شبکهٔ خصوصی جهانی دارد و تا بتواند مستقیم به ISP دسترسی وصل می‌شود.</li>
+</ul>
+<section data-track="bsc">
+<h3>در کارشناسی چه باید بدانید</h3>
+<p>فرق ترانزیت و همتایی را با یک مثال بلد باشید. دو ISP هم‌اندازه در یک شهر اگر همتا نباشند، هرکدام برای رساندن ترافیک به دیگری به تأمین‌کنندهٔ بالادست پول می‌دهد و بسته شاید تا شهر دیگری برود و برگردد. با همتایی هم پول کمتر می‌دهند و هم تأخیر کمتر می‌شود.</p>
+</section>
+<section data-track="msc">
+<h3>چرا همتا ترافیک شما را به دیگران نمی‌رساند</h3>
+<p>فرض کنید شبکهٔ A با B و B با C همتاست. A نمی‌تواند از راه B به C برسد. B از هیچ‌کدام پول نمی‌گیرد و دلیلی ندارد پیوندش را برای ترافیکی که نه مبدأش مال اوست و نه مقصدش پر کند. این قاعده در اعلان مسیرهای BGP پیاده می‌شود و در فصل پنجم به آن برمی‌گردیم. پس گراف فیزیکی اینترنت به‌تنهایی نمی‌گوید بسته از کجا رد می‌شود؛ باید نوع قرارداد روی هر یال را هم بدانید.</p>
+</section>
+<section data-track="lab">
+<h3>مسیر بسته را با traceroute ببینید</h3>
+<p>کوروس سازوکار <code>traceroute</code> را توضیح می‌دهد <span class="ref">(کوروس، ص ۶۲ تا ۶۳)</span>: مبدأ بسته‌هایی با عمر (TTL) یک، دو، سه و… می‌فرستد. هر روتر یکی از TTL کم می‌کند و وقتی صفر شد بسته را دور می‌اندازد و خبر می‌دهد. من این را در شبکهٔ کوچکی که در <a href="#lab">کارگاه فصل</a> می‌سازیم اجرا کردم:</p>
+<pre><code>lab# ip netns exec h1 traceroute -n 203.0.113.10
+traceroute to 203.0.113.10 (203.0.113.10), 30 hops max, 60 byte packets
+ 1  192.0.2.1  0.045 ms  0.011 ms  0.008 ms
+ 2  198.51.100.2  21.479 ms  22.253 ms  23.078 ms
+ 3  203.0.113.10  23.848 ms  24.644 ms  25.430 ms</code></pre>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="ftt"><title id="ftt">h1 سه کاوش می‌فرستد؛ اولی در r1، دومی در r2 و سومی در h2 تمام می‌شود و هر بار جواب برمی‌گردد</title>
+<path class="fig-dim" d="M50 45V285M155 45V285M265 45V285M370 45V285"/>
+<g class="fig-line"><path d="M50 72L153 80" marker-end="url(#ah)"/><path stroke-dasharray="5 4" d="M155 92L52 100" marker-end="url(#ah)"/><path d="M50 142L263 156" marker-end="url(#ah)"/><path stroke-dasharray="5 4" d="M265 168L52 182" marker-end="url(#ah)"/><path d="M50 222L368 240" marker-end="url(#ah)"/><path stroke-dasharray="5 4" d="M370 252L52 270" marker-end="url(#ah)"/></g>
+<g class="fig-text" text-anchor="middle"><text x="50" y="32">h1</text><text x="155" y="32">r1</text><text x="265" y="32">r2</text><text x="370" y="32">h2</text><text x="102" y="68">TTL=1</text><text x="102" y="138">TTL=2</text><text x="102" y="218">TTL=3</text></g></svg>
+<figcaption>شکل ۱۱. سه کاوش با TTL برابر ۱ و ۲ و ۳. جواب دو روتر پیام ICMP از نوع «زمان تمام شد» است و جواب مقصد «درگاه در دسترس نیست».</figcaption>
+</figure>
+<p>حالا همین دستور را روی دستگاه خودتان برای یک سایت دانشگاهی اجرا کنید و سه چیز را یادداشت کنید: تعداد گام‌ها، جایی که تأخیر ناگهان بالا می‌رود، و گام‌هایی که ستاره نشان می‌دهند. ستاره یعنی آن روتر جواب نداده؛ لزوماً خراب نیست. در ویندوز نام دستور <code>tracert</code> است.</p>
+<p>یک یادداشت دربارهٔ منبع: کوروس برای جزئیات به <bdi dir="ltr">RFC 1393</bdi> ارجاع می‌دهد <span class="ref">(کوروس، ص ۶۳)</span>. آن سند روش دیگری با یک گزینهٔ IP پیشنهاد کرده بود و امروز وضعیتش «تاریخی» است. روش رایج فقط به TTL و پیام Time Exceeded در <bdi dir="ltr">RFC 792</bdi> تکیه دارد.</p>
+</section>
+
+<h2 id="delay">تأخیر، اتلاف و گذردهی</h2>
+<p>این مهم‌ترین بخش فصل است و در همهٔ فصل‌های بعد به آن برمی‌گردیم. کوروس با یک آرزو شروع می‌کند: کاش می‌شد هر قدر داده خواستیم، فوری و بدون اتلاف جابه‌جا کنیم. بعد می‌گوید این آرزو در واقعیت دست‌یافتنی نیست <span class="ref">(کوروس، ص ۵۶)</span> و چهار تأخیر را نام می‌برد که بسته در هر گره با آن‌ها روبه‌روست:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">nodal processing delay, queuing delay, transmission delay, and propagation delay; together, these delays accumulate to give a total nodal delay</p><footer>کوروس، بخش <bdi dir="ltr">1.4.1</bdi>، صفحهٔ ۵۶</footer></blockquote>
+<p>تننبام در فصل اول بخش جدایی برای تأخیر ندارد. او همین مفهوم را در تعریف ذخیره و ارسال و بعد در تمرین‌هایش می‌آورد؛ کلاغی که طومار می‌برد، ماهواره و طول یک بیت روی کابل <span class="ref">(تننبام، ص ۱۰۶ تا ۱۰۹)</span>. به نظر من تننبام می‌خواسته دانشجو خودش به این تفکیک برسد و کوروس می‌خواسته ابزار را از روز اول دستش بدهد. من راه کوروس را می‌روم، چرا که بدون جدا کردن این چهار تأخیر نمی‌شود فهمید با خریدن اینترنت پرسرعت‌تر کدام مشکل حل می‌شود و کدام نمی‌شود.</p>
+<h3>اول واحدها</h3>
+<p>تننبام جایی روی واحدها پافشاری می‌کند که خیلی از جواب‌های غلط امتحان از همان‌جا می‌آید <span class="ref">(تننبام، ص ۱۰۳ تا ۱۰۴)</span>. نرخ ارسال با توان ده است: <bdi dir="ltr">1 Mbps</bdi> یعنی <bdi dir="ltr" class="nb">10<sup>6</sup></bdi> بیت بر ثانیه. حافظه و حجم فایل در کتاب او با توان دو است: <bdi dir="ltr">1 MB</bdi> یعنی <bdi dir="ltr" class="nb">2<sup>20</sup></bdi> بایت. حرف <i>b</i> کوچک بیت است و <i>B</i> بزرگ بایت. کوروس در مثال‌هایش یک میلیون بایت را همان <bdi dir="ltr" class="nb">10<sup>6</sup></bdi> می‌گیرد. من در حل تمرین هر کتاب قرارداد خودش را رعایت می‌کنم و اگر فرق کند می‌گویم.</p>
+<h3>چهار تأخیر در یک روتر</h3>
+<figure>
+<svg viewBox="0 0 420 190" role="img" aria-labelledby="fdlt"><title id="fdlt">بسته وارد روتر A می‌شود، پردازش می‌شود، در صف می‌ماند، ارسال می‌شود و روی پیوند تا روتر B انتشار می‌یابد</title>
+<rect class="fig-box" x="60" y="40" width="200" height="80" rx="6"/><rect class="fig-box" x="372" y="56" width="40" height="48" rx="6"/>
+<path class="fig-line" d="M10 80H58" marker-end="url(#ah)"/><path class="fig-line" d="M260 80H370" marker-end="url(#ah)"/>
+<circle class="fig-fill" cx="95" cy="80" r="17"/><g class="fig-fill"><rect x="140" y="66" width="18" height="28"/><rect x="162" y="66" width="18" height="28"/><rect x="184" y="66" width="18" height="28"/><rect x="222" y="66" width="28" height="28"/></g>
+<path class="fig-dim" d="M95 102V140M171 98V160M236 98V140M315 86V160"/>
+<g class="fig-text" text-anchor="middle"><text x="160" y="30">روتر A</text><text x="392" y="42">روتر B</text><text x="95" y="156">پردازش</text><text x="171" y="178">صف</text><text x="236" y="156">ارسال</text><text x="315" y="178">انتشار</text></g></svg>
+<figcaption>شکل ۱۲. راه بسته در یک گره. هر چهار تأخیر برای هر گام جدا حساب می‌شود.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">تأخیر</th><th scope="col">به چه بستگی دارد</th><th scope="col">فرمول</th><th scope="col">اندازهٔ معمول</th></tr></thead>
+<tbody>
+<tr><td>پردازش (Processing)</td><td>سرعت روتر در خواندن سرآیند و بررسی خطا</td><td>ندارد</td><td>میکروثانیه یا کمتر (ص ۵۷)</td></tr>
+<tr><td>صف (Queuing)</td><td>تعداد بسته‌های جلوتر در همان لحظه</td><td>تصادفی است</td><td>میکروثانیه تا میلی‌ثانیه (ص ۵۷)</td></tr>
+<tr><td>ارسال (Transmission)</td><td>اندازهٔ بسته و نرخ پیوند</td><td><bdi dir="ltr" class="nb">L/R</bdi></td><td>میکروثانیه تا میلی‌ثانیه (ص ۵۸)</td></tr>
+<tr><td>انتشار (Propagation)</td><td>طول پیوند و سرعت سیگنال</td><td><bdi dir="ltr" class="nb">d/s</bdi></td><td>در شبکهٔ گسترده، میلی‌ثانیه (ص ۵۸)</td></tr>
+</tbody></table></div>
+<p class="eq"><i>d</i><sub>nodal</sub> = <i>d</i><sub>proc</sub> + <i>d</i><sub>queue</sub> + <i>d</i><sub>trans</sub> + <i>d</i><sub>prop</sub></p>
+<p>سرعت سیگنال در رسانه‌های معمول بین <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi> تا <bdi dir="ltr" class="nb">3×10<sup>8</sup></bdi> متر بر ثانیه است <span class="ref">(کوروس، ص ۵۸)</span>. برای فیبر و مس اگر چیزی نگفته بودند <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi> بگیرید، یعنی ۵ میکروثانیه برای هر کیلومتر.</p>
+<h3>ارسال با انتشار فرق دارد</h3>
+<p>کوروس خودش می‌گوید تازه‌واردها این دو را اشتباه می‌گیرند: <q lang="en" dir="ltr">The difference is subtle but important.</q> <span class="ref">(کوروس، ص ۵۸)</span> مثالش کاروان ده ماشین است. عوارضی هر ۱۲ ثانیه یک ماشین راه می‌اندازد و ماشین‌ها با سرعت ۱۰۰ کیلومتر بر ساعت تا عوارضی بعدی در ۱۰۰ کیلومتری می‌روند <span class="ref">(کوروس، ص ۵۸ تا ۵۹)</span>. راه انداختن کاروان ۲ دقیقه می‌برد، که همان تأخیر ارسال است. راه رفتن ۶۰ دقیقه می‌برد، که تأخیر انتشار است. جمعش ۶۲ دقیقه می‌شود.</p>
+<p>حالا اگر متصدی عوارضی دو برابر تندتر شود، فقط یک دقیقه صرفه‌جویی کرده‌اید. خرید اینترنت پرسرعت‌تر هم دقیقاً همین کار را می‌کند: <bdi dir="ltr" class="nb">L/R</bdi> را کم می‌کند و به <bdi dir="ltr" class="nb">d/s</bdi> دست نمی‌زند. برای همین کسی که بازی آنلاین می‌کند و کارساز بازی در قارهٔ دیگری است، با دو برابر کردن سرعت اینترنت تقریباً هیچ فرقی حس نمی‌کند.</p>
+<figure class="tool" id="tool-link">
+<div class="tool-controls">
+<label>طول پیوند: <output data-o="d"></output><input type="range" data-i="d" min="0" max="100" value="62"></label>
+<label>نرخ پیوند: <output data-o="r"></output><input type="range" data-i="r" min="0" max="100" value="43"></label>
+<label>اندازهٔ بسته: <output data-o="l"></output><input type="range" data-i="l" min="64" max="1500" step="4" value="1500"></label>
+</div>
+<svg viewBox="0 0 420 110" role="img" aria-label="پیوندی میان فرستنده و گیرنده که بسته روی آن حرکت می‌کند"><path class="fig-line" d="M50 50H370"/><rect class="fig-bit" data-v="pkt" x="50" y="40" width="0" height="20"/><g class="fig-box"><rect x="14" y="32" width="36" height="36"/><rect x="370" y="32" width="36" height="36"/></g><g class="fig-text" text-anchor="middle"><text x="32" y="90">فرستنده</text><text x="386" y="90">گیرنده</text><text x="210" y="24" data-v="t"></text></g></svg>
+<p class="tool-out" data-v="out" aria-live="polite"></p>
+<button type="button" data-v="play">بسته را بفرست</button>
+<figcaption>شکل ۱۳. طول، نرخ و اندازهٔ بسته را عوض کنید و ببینید آخرین بیت زودتر از فرستنده جدا می‌شود یا اولین بیت زودتر به گیرنده می‌رسد. سرعت انتشار <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi> متر بر ثانیه است.</figcaption>
+</figure>
+<section data-track="bsc">
+<h3>یک مثال کامل</h3>
+<p>بسته‌ای ۱۵۰۰ بایتی از تهران به شهری در ۱۰۰۰ کیلومتری می‌رود. مسیر سه پیوند دارد: ۱ کیلومتر با نرخ <bdi dir="ltr">20 Mbps</bdi>، ۹۹۸ کیلومتر با <bdi dir="ltr">10 Gbps</bdi> و ۱ کیلومتر با <bdi dir="ltr">100 Mbps</bdi>. صف و پردازش را نادیده بگیرید.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">پیوند</th><th scope="col">ارسال، میکروثانیه</th><th scope="col">انتشار، میکروثانیه</th></tr></thead>
+<tbody>
+<tr><td>اول</td><td><bdi dir="ltr" class="nb">12000/(20×10<sup>6</sup>) = 600</bdi></td><td>۵</td></tr>
+<tr><td>دوم</td><td><bdi dir="ltr" class="nb">12000/10<sup>10</sup> = 1.2</bdi></td><td>۴۹۹۰</td></tr>
+<tr><td>سوم</td><td><bdi dir="ltr" class="nb">12000/10<sup>8</sup> = 120</bdi></td><td>۵</td></tr>
+</tbody></table></div>
+<p>جمعش ۵۷۲۱٫۲ میکروثانیه، یعنی حدود ۵٫۷ میلی‌ثانیه است. ۵ میلی‌ثانیه‌اش فاصله است و با پول کم نمی‌شود. از بقیه هم بیشترش سهم پیوند کند اول است. از شما می‌خواهم همیشه همین جدول را بکشید و بعد بگویید کدام خانه بزرگ‌تر است.</p>
+</section>
+<h3>تأخیر صف و شدت ترافیک</h3>
+<p>سه تأخیر دیگر برای یک بستهٔ مشخص تقریباً ثابت‌اند، ولی تأخیر صف از یک بسته به بستهٔ بعدی عوض می‌شود. اگر بسته‌ها با میانگین <i>a</i> بسته در ثانیه برسند، شدت ترافیک (Traffic Intensity) برابر <bdi dir="ltr" class="nb">La/R</bdi> است؛ یعنی نسبت بیتی که می‌رسد به بیتی که می‌توانیم بفرستیم. کوروس نصیحت معروفی دارد:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Design your system so that the traffic intensity is no greater than 1.</p><footer>کوروس، بخش <bdi dir="ltr">1.4.2</bdi>، صفحهٔ ۶۰</footer></blockquote>
+<p>یعنی سیستم را طوری بسازید که شدت ترافیک از ۱ بیشتر نشود. به نظر من منظورش هشدار است، نه اجازه. چرا که خود او یک صفحه بعد می‌گوید با نزدیک شدن شدت به ۱، صف مدام بلندتر می‌شود <span class="ref">(کوروس، ص ۶۱)</span>. وقتی زمان رسیدن بسته‌ها تصادفی باشد، در خود ۱ هم میانگین صف بی‌نهایت می‌شود. پس در عمل باید با فاصلهٔ امن زیر ۱ بمانیم. من این را آزمایش کردم؛ پیوندی با نرخ <bdi dir="ltr">1 Mbps</bdi> ساختم، با شدت‌های مختلف بار گذاشتم و هم‌زمان با <code>ping</code> تأخیر را سنجیدم:</p>
+<figure>
+<svg viewBox="0 0 420 284" role="img" aria-labelledby="frt"><title id="frt">میانگین زمان رفت و برگشت بر حسب شدت ترافیک؛ تا ۰٫۵ تقریباً ثابت است و نزدیک ۱ تند بالا می‌رود</title>
+<path class="fig-dim" d="M45 20V230H400"/>
+<path class="fig-grid" d="M45 214.6H400"/>
+<path class="fig-grid" d="M45 153.1H400"/>
+<path class="fig-grid" d="M45 91.5H400"/>
+<path class="fig-grid" d="M45 30.0H400"/>
+<path class="fig-dim" stroke-dasharray="4 4" d="M388.0 20V230"/>
+<path class="fig-trace" d="M45.0 209.8L48.4 209.7L51.9 209.5L55.3 209.4L58.7 209.3L62.1 209.1L65.6 209.0L69.0 208.8L72.4 208.7L75.9 208.5L79.3 208.4L82.7 208.2L86.2 208.0L89.6 207.9L93.0 207.7L96.4 207.5L99.9 207.3L103.3 207.2L106.7 207.0L110.2 206.8L113.6 206.6L117.0 206.4L120.5 206.2L123.9 206.0L127.3 205.7L130.8 205.5L134.2 205.3L137.6 205.0L141.0 204.8L144.5 204.6L147.9 204.3L151.3 204.0L154.8 203.8L158.2 203.5L161.6 203.2L165.1 202.9L168.5 202.6L171.9 202.3L175.3 201.9L178.8 201.6L182.2 201.2L185.6 200.9L189.1 200.5L192.5 200.1L195.9 199.7L199.4 199.3L202.8 198.9L206.2 198.4L209.6 198.0L213.1 197.5L216.5 197.0L219.9 196.4L223.4 195.9L226.8 195.3L230.2 194.7L233.7 194.1L237.1 193.5L240.5 192.8L243.9 192.1L247.4 191.3L250.8 190.6L254.2 189.7L257.7 188.9L261.1 188.0L264.5 187.0L268.0 186.0L271.4 184.9L274.8 183.8L278.2 182.5L281.7 181.2L285.1 179.9L288.5 178.4L292.0 176.8L295.4 175.1L298.8 173.3L302.3 171.3L305.7 169.2L309.1 166.9L312.5 164.3L316.0 161.5L319.4 158.5L322.8 155.1L326.3 151.4L329.7 147.2L333.1 142.5L336.6 137.1L340.0 131.0L343.4 124.0L346.8 115.7L350.3 106.0L353.7 94.4L357.1 80.1L360.6 62.3L364.0 39.4"/>
+<circle class="fig-dot" cx="79.3" cy="208.7" r="5"/>
+<circle class="fig-dot" cx="147.9" cy="203.4" r="5"/>
+<circle class="fig-dot" cx="216.5" cy="197.5" r="5"/>
+<circle class="fig-dot" cx="285.1" cy="182.0" r="5"/>
+<circle class="fig-dot" cx="319.4" cy="152.7" r="5"/>
+<circle class="fig-dot" cx="353.7" cy="83.4" r="5"/>
+<g class="fig-text" text-anchor="middle">
+<text x="24" y="219.6">۲۰</text>
+<text x="24" y="158.1">۴۰</text>
+<text x="24" y="96.5">۶۰</text>
+<text x="24" y="35.0">۸۰</text>
+<text x="45.0" y="250">۰</text>
+<text x="113.6" y="250">۰٫۲</text>
+<text x="182.2" y="250">۰٫۴</text>
+<text x="250.8" y="250">۰٫۶</text>
+<text x="319.4" y="250">۰٫۸</text>
+<text x="388.0" y="250">۱</text>
+<text x="220" y="274">شدت ترافیک</text><text x="150" y="16">میانگین رفت و برگشت، میلی‌ثانیه</text></g></svg>
+<figcaption>شکل ۱۴. نقطه‌ها میانگین ۲۵۰ اندازه‌گیری واقعی‌اند و منحنی پیش‌بینی نظری است. از شدت ۰٫۸ به بعد، زیاد شدن کمی بار تأخیر را چند برابر می‌کند.</figcaption>
+</figure>
+<figure class="tool" id="tool-queue">
+<div class="tool-controls">
+<label>شدت ترافیک: <output data-o="rho"></output><input type="range" data-i="rho" min="10" max="150" step="5" value="80"></label>
+<label>ظرفیت صف: <output data-o="cap"></output><input type="range" data-i="cap" min="2" max="60" value="20"></label>
+</div>
+<svg viewBox="0 0 420 136" role="img" aria-label="طول صف در طول زمان"><path class="fig-dim" d="M30 10V110H410"/><path class="fig-dim" stroke-dasharray="4 4" data-v="limit" d=""/><path class="fig-trace" data-v="trace" d=""/><g class="fig-text" text-anchor="middle"><text x="220" y="127">زمان</text></g></svg>
+<p class="tool-out" data-v="out" aria-live="polite"></p>
+<button type="button" data-v="run">دوباره اجرا کن</button>
+<figcaption>شکل ۱۵. شبیه‌سازی ۳۰۰۰ بسته با ورود تصادفی پواسون و اندازهٔ ثابت. محور عمودی تعداد بسته در روتر و خط‌چین سقف صف است. با هر اجرا عددها کمی فرق می‌کنند؛ چرا؟</figcaption>
+</figure>
+<h3>اتلاف بسته</h3>
+<p>صف واقعی سقف دارد. بسته‌ای که به صف پر برسد دور ریخته می‌شود و فرستنده خبردار نمی‌شود؛ باید خودش از نرسیدن تأیید بفهمد. در آزمایش بالا با شدت ۱٫۲ از ۵۷۴۴ بسته ۹۲۱ تا دور ریخته شد، یعنی ۱۶٫۰ درصد. حساب سرانگشتی هم همین را می‌گوید: از ۱٫۲ واحد ورودی فقط ۱ واحد می‌تواند خارج شود، پس <bdi dir="ltr" class="nb">1−1/1.2</bdi> یعنی ۱۶٫۷ درصد باید گم شود.</p>
+<h3>گذردهی و گلوگاه</h3>
+<p>گذردهی (Throughput) نرخی است که گیرنده واقعاً داده می‌گیرد. کوروس می‌گوید بیت‌ها را آب و پیوندها را لوله فرض کنید. باریک‌ترین لوله نرخ را تعیین می‌کند و اسمش گلوگاه (Bottleneck) است:</p>
+<p class="eq">گذردهی = min(<i>R</i><sub>1</sub>, <i>R</i><sub>2</sub>, …, <i>R<sub>N</sub></i>)</p>
+<p>اگر ده کاربر هم‌زمان از یک پیوند مشترک <bdi dir="ltr">5 Mbps</bdi> دانلود کنند و بقیهٔ پیوندها تندتر باشند، سهم هرکدام <bdi dir="ltr">500 kbps</bdi> است <span class="ref">(کوروس، ص ۶۶ تا ۶۷)</span>. دقت کنید که گذردهی و تأخیر دو چیزند. کامیونی پر از هارددیسک گذردهی خیلی زیاد و تأخیر خیلی زیاد دارد. تمرین <bdi dir="ltr">P24</bdi> کوروس و تمرین ۱ تننبام همین را حساب می‌کنند.</p>
+<section data-track="msc">
+<h3>از کجا می‌دانیم منحنی صف این شکلی است</h3>
+<p>کوروس در تمرین <bdi dir="ltr">P14</bdi> تأخیر صف را <bdi dir="ltr" class="nb">I·L/(R(1−I))</bdi> می‌دهد <span class="ref">(کوروس، ص ۸۹)</span> و نمی‌گوید از کجا آمده. این فرمول صف <bdi dir="ltr">M/M/1</bdi> است: ورود پواسون، زمان سرویس نمایی، یک کارگزار. اگر <bdi dir="ltr" class="nb">ρ = La/R</bdi> و <bdi dir="ltr" class="nb">S = L/R</bdi> باشد، میانگین انتظار این می‌شود:</p>
+<p class="eq"><i>W</i><sub>M/M/1</sub> = <i>ρS</i> / (1 − <i>ρ</i>)   ،   <i>W</i><sub>M/D/1</sub> = <i>ρS</i> / (2(1 − <i>ρ</i>))</p>
+<p>دومی برای وقتی است که همهٔ بسته‌ها هم‌اندازه باشند. انتظار نصف می‌شود چون یکی از دو منبع تصادف حذف شده است. آزمایش من بستهٔ هم‌اندازه داشت، پس منحنی شکل بالا <bdi dir="ltr">M/D/1</bdi> است. با <i>S</i> برابر ۸٫۳۳۶ میلی‌ثانیه و تأخیر پایهٔ ۲۱٫۵۷ میلی‌ثانیه:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">شدت</th><th scope="col">پیش‌بینی <bdi dir="ltr">M/D/1</bdi></th><th scope="col">اندازه‌گیری</th></tr></thead>
+<tbody>
+<tr><td>۰٫۵</td><td>۲۵٫۷</td><td>۲۵٫۶</td></tr>
+<tr><td>۰٫۷</td><td>۳۱٫۳</td><td>۳۰٫۶</td></tr>
+<tr><td>۰٫۸</td><td>۳۸٫۲</td><td>۴۰٫۱</td></tr>
+<tr><td>۰٫۹</td><td>۵۹٫۱</td><td>۶۲٫۶</td></tr>
+</tbody></table></div>
+<p>عددها به میلی‌ثانیه‌اند. ترافیک واقعی از پواسون انفجاری‌تر است و صف بدتری می‌سازد، پس این منحنی را کران خوش‌بینانه بگیرید. میانگین هم کافی نیست؛ در گزارش پژوهشی صدک ۹۵ یا ۹۹ تأخیر را هم بنویسید.</p>
+<h3>حاصل‌ضرب پهنای باند در تأخیر</h3>
+<p><bdi dir="ltr" class="nb">R·d<sub>prop</sub></bdi> تعداد بیتی است که هم‌زمان داخل پیوند جا می‌گیرد. پیوندی با نرخ <bdi dir="ltr">1 Gbps</bdi> و زمان رفت و برگشت ۱۰۰ میلی‌ثانیه، ۱۰۰ مگابیت یعنی ۱۲٫۵ مگابایت دادهٔ در راه دارد. اگر فرستنده بعد از هر ۶۴ کیلوبایت منتظر تأیید بماند، گذردهی‌اش فقط <bdi dir="ltr" class="nb">65536×8/0.1 ≈ 5.2</bdi> مگابیت بر ثانیه می‌شود؛ نیم درصد ظرفیت پیوند. کل طراحی پنجره در فصل سوم از همین عدد شروع می‌شود.</p>
+</section>
+<section data-track="lab">
+<h3>فرمول را با ping امتحان کنید</h3>
+<p>در شبکهٔ <a href="#lab">کارگاه فصل</a> پیوند وسط نرخ <bdi dir="ltr">1 Mbps</bdi> و تأخیر انتشار ۱۰ میلی‌ثانیه دارد. با سه اندازهٔ داده <code>ping</code> گرفتم. روی سیم ۸ بایت سرآیند ICMP، بیست بایت IPv4 و ۱۴ بایت Ethernet هم اضافه می‌شود.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">دستور</th><th scope="col">روی سیم، بایت</th><th scope="col">محاسبه، میلی‌ثانیه</th><th scope="col">اندازه‌گیری</th></tr></thead>
+<tbody>
+<tr><td><code>ping -s 56</code></td><td>۹۸</td><td><bdi dir="ltr" class="nb">2(0.784+10) = 21.57</bdi></td><td>۲۱٫۶ تا ۲۱٫۸</td></tr>
+<tr><td><code>ping -s 1000</code></td><td>۱۰۴۲</td><td><bdi dir="ltr" class="nb">2(8.336+10) = 36.67</bdi></td><td>۳۶٫۸ تا ۳۶٫۹</td></tr>
+<tr><td><code>ping -s 1472</code></td><td>۱۵۱۴</td><td><bdi dir="ltr" class="nb">2(12.112+10) = 44.22</bdi></td><td>۴۴٫۳ تا ۴۴٫۵</td></tr>
+</tbody></table></div>
+<p>پس از روی دو اندازه می‌شود نرخ پیوند ناشناس را هم حدس زد: شیب خط تأخیر بر حسب اندازه، <bdi dir="ltr" class="nb">2/R</bdi> است. خودتان با دو سطر اول جدول امتحان کنید؛ باید نزدیک <bdi dir="ltr">1 Mbps</bdi> بشود.</p>
+</section>
+
+<h2 id="layers">لایه‌ها، سرویس و پروتکل</h2>
+<p>تا این‌جا ده‌ها مفهوم ریختیم وسط. لایه‌بندی راه مرتب کردنشان است. تننبام دلیلش را در یک جمله می‌گوید:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">To reduce their design complexity, most networks are organized as a stack of layers or levels, each one built upon the one below it.</p><footer>تننبام، بخش <bdi dir="ltr">1.5.2</bdi>، صفحهٔ ۷۲</footer></blockquote>
+<p>کوروس مثال فرودگاه را می‌آورد: بلیت، چمدان، گیت، باند و پرواز هرکدام یک لایه‌اند و هر لایه از سرویس لایهٔ زیرش استفاده می‌کند <span class="ref">(کوروس، ص ۶۷ تا ۶۹)</span>. نتیجه‌ای که می‌گیرد پیمانه‌ای بودن (Modularity) است: تا وقتی سرویس عوض نشود، می‌شود داخل یک لایه را عوض کرد و بقیه خبردار نشوند. تننبام مثال دو فیلسوف و مترجم و منشی را می‌زند <span class="ref">(تننبام، ص ۷۴)</span>؛ مترجم‌ها می‌توانند زبان واسط را از هلندی به فنلاندی عوض کنند و فیلسوف‌ها متوجه نمی‌شوند.</p>
+<p>به نظر من منظور هر دو یک چیز است: لایه‌بندی برای پنهان کردن جزئیات است تا بشود یک تکه را جدا فهمید، جدا ساخت و جدا عوض کرد. شاهدش جلوی چشم ماست. WiFi سال‌ها بعد از وب آمد و هیچ مرورگری برایش بازنویسی نشد، چرا که مرورگر فقط سرویس لایهٔ انتقال را می‌بیند.</p>
+<h3>سرویس با پروتکل یکی نیست</h3>
+<figure class="crop">
+<img src="../assets/img/ch01/tanenbaum-p82-service.png" alt="بریدهٔ صفحهٔ ۸۲ کتاب تننبام: To repeat this crucial point, services relate to the interfaces between layers. In contrast, protocols relate to the packets sent between peer entities on different machines. It is very important not to confuse the two.">
+<figcaption>شکل ۱۶. تأکید تننبام بر فرق سرویس و پروتکل، صفحهٔ ۸۲.</figcaption>
+</figure>
+<p>سرویس عمودی است: لایهٔ پایین به لایهٔ بالای خودش در همان دستگاه چه می‌دهد. پروتکل افقی است: دو لایهٔ هم‌شماره در دو دستگاه چطور با هم حرف می‌زنند. کوروس این جدایی را با همین شدت جلو نمی‌کشد و از «مدل سرویس» هر لایه حرف می‌زند <span class="ref">(کوروس، ص ۶۹)</span>. من طرف تننبام هستم، چرا که بیشتر سردرگمی دانشجوها در فصل انتقال از همین‌جا می‌آید. «تحویل مطمئن» سرویس TCP است؛ شمارهٔ ترتیب و تأیید، پروتکلی است که این سرویس را می‌سازد.</p>
+<figure>
+<svg viewBox="0 0 420 240" role="img" aria-labelledby="fsvt"><title id="fsvt">در هر دستگاه لایهٔ k به لایهٔ k+1 سرویس می‌دهد و لایه‌های k دو دستگاه با پروتکل حرف می‌زنند</title>
+<g class="fig-box"><rect x="30" y="30" width="120" height="40"/><rect x="270" y="30" width="120" height="40"/><rect x="30" y="170" width="120" height="40"/><rect x="270" y="170" width="120" height="40"/></g><g class="fig-fill"><rect x="30" y="100" width="120" height="40"/><rect x="270" y="100" width="120" height="40"/></g>
+<path class="fig-line" d="M90 100V72" marker-end="url(#ah)"/><path class="fig-line" d="M330 100V72" marker-end="url(#ah)"/><path class="fig-line" d="M90 170V142" marker-end="url(#ah)"/><path class="fig-line" d="M330 170V142" marker-end="url(#ah)"/><path class="fig-line" stroke-dasharray="6 5" d="M153 120H267" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<g class="fig-text" text-anchor="middle"><text x="90" y="55">لایهٔ k+1</text><text x="330" y="55">لایهٔ k+1</text><text x="90" y="125">لایهٔ k</text><text x="330" y="125">لایهٔ k</text><text x="90" y="195">لایهٔ k−1</text><text x="330" y="195">لایهٔ k−1</text><text x="210" y="110">پروتکل</text><text x="124" y="91">سرویس</text><text x="364" y="91">سرویس</text></g></svg>
+<figcaption>شکل ۱۷. پیکان عمودی سرویس است و پیکان افقی پروتکل.</figcaption>
+</figure>
+<h3>اتصال‌گرا یا بی‌اتصال، مطمئن یا نامطمئن</h3>
+<p>تننبام دو محور را از هم جدا می‌کند <span class="ref">(تننبام، ص ۷۶ تا ۷۹)</span>. محور اول: آیا پیش از داده باید اتصال برقرار شود؟ سرویس اتصال‌گرا (Connection-Oriented) مثل تلفن است و بی‌اتصال (Connectionless) مثل پست. محور دوم: آیا سرویس گم شدن داده را جبران می‌کند؟ این دو محور مستقل‌اند و از ترکیبشان شش نمونه می‌سازد:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">سرویس</th><th scope="col">اتصال</th><th scope="col">نمونهٔ تننبام (ص ۷۹)</th></tr></thead>
+<tbody>
+<tr><td>جریان پیام مطمئن</td><td>دارد</td><td>صفحه‌های پشت سر هم یک کتاب</td></tr>
+<tr><td>جریان بایت مطمئن</td><td>دارد</td><td>دانلود فیلم</td></tr>
+<tr><td>اتصال نامطمئن</td><td>دارد</td><td>صدا روی IP</td></tr>
+<tr><td>داده‌گرام نامطمئن</td><td>ندارد</td><td>هرزنامه</td></tr>
+<tr><td>داده‌گرام با تأیید</td><td>ندارد</td><td>پیامک</td></tr>
+<tr><td>درخواست و پاسخ</td><td>ندارد</td><td>پرس‌وجوی پایگاه داده</td></tr>
+</tbody></table></div>
+<p>سؤال همیشگی کلاس: چه کسی سرویس نامطمئن می‌خواهد؟ تننبام دو جواب دارد <span class="ref">(تننبام، ص ۷۸)</span>. یا لایهٔ زیر اصلاً چیز بهتری نمی‌دهد، مثل Ethernet. یا انتظار برای تأیید از خود خطا بدتر است، مثل تماس صوتی؛ یک تق کوتاه قابل‌تحمل است ولی مکث نیم‌ثانیه‌ای نه.</p>
+<section data-track="bsc">
+<h3>بسته‌بندی در هر لایه</h3>
+<p>هر لایه سرآیند (Header) خودش را جلوی دادهٔ لایهٔ بالا می‌گذارد. به این کار می‌گویند کپسوله‌سازی (Encapsulation). نام بسته در هر لایه فرق دارد <span class="ref">(کوروس، ص ۷۰ تا ۷۱)</span>: در کاربرد پیام (Message)، در انتقال قطعه (Segment)، در شبکه داده‌گرام (Datagram) و در پیوند قاب (Frame).</p>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="fet"><title id="fet">مسیر داده از لایهٔ کاربرد میزبان اول پایین می‌آید، در سوئیچ تا لایهٔ پیوند و در روتر تا لایهٔ شبکه بالا می‌رود و در مقصد به کاربرد می‌رسد</title><g class="fig-fill">
+<rect x="8" y="198" width="92" height="32"/>
+<rect x="8" y="166" width="92" height="32"/>
+<rect x="8" y="134" width="92" height="32"/>
+<rect x="8" y="102" width="92" height="32"/>
+<rect x="8" y="70" width="92" height="32"/>
+<rect x="112" y="198" width="92" height="32"/>
+<rect x="112" y="166" width="92" height="32"/>
+<rect x="216" y="198" width="92" height="32"/>
+<rect x="216" y="166" width="92" height="32"/>
+<rect x="216" y="134" width="92" height="32"/>
+<rect x="320" y="198" width="92" height="32"/>
+<rect x="320" y="166" width="92" height="32"/>
+<rect x="320" y="134" width="92" height="32"/>
+<rect x="320" y="102" width="92" height="32"/>
+<rect x="320" y="70" width="92" height="32"/>
+</g>
+<path class="fig-trace" d="M20 86.0V246H124V170H192V246H228V138H296V246H400V86.0" marker-end="url(#ah)"/><g class="fig-text" text-anchor="middle">
+<text x="54.0" y="60">میزبان</text>
+<text x="54.0" y="219">فیزیکی</text>
+<text x="54.0" y="187">پیوند</text>
+<text x="54.0" y="155">شبکه</text>
+<text x="54.0" y="123">انتقال</text>
+<text x="54.0" y="91">کاربرد</text>
+<text x="158.0" y="156">سوئیچ</text>
+<text x="158.0" y="219">فیزیکی</text>
+<text x="158.0" y="190">پیوند</text>
+<text x="262.0" y="124">روتر</text>
+<text x="262.0" y="219">فیزیکی</text>
+<text x="262.0" y="187">پیوند</text>
+<text x="262.0" y="158">شبکه</text>
+<text x="366.0" y="60">میزبان</text>
+<text x="366.0" y="219">فیزیکی</text>
+<text x="366.0" y="187">پیوند</text>
+<text x="366.0" y="155">شبکه</text>
+<text x="366.0" y="123">انتقال</text>
+<text x="366.0" y="91">کاربرد</text>
+<text x="210" y="280">داده در هر گام تا لایه‌ای بالا می‌رود که آن دستگاه دارد</text></g></svg>
+<figcaption>شکل ۱۸. سوئیچ تا لایهٔ ۲، روتر تا لایهٔ ۳ و میزبان تا لایهٔ ۵ بالا می‌رود.</figcaption>
+</figure>
+<p>از این شکل یک قاعده بیرون می‌آید که باید حفظ باشید. روتر قاب را باز می‌کند، داده‌گرام را نگاه می‌کند و آن را در قاب تازه‌ای برای پیوند بعدی می‌گذارد. پس آدرس لایهٔ ۲ در هر گام عوض می‌شود ولی آدرس IP مبدأ و مقصد تا آخر همان می‌ماند، مگر NAT بین راه باشد.</p>
+</section>
+<section data-track="msc">
+<h3>هزینهٔ لایه‌بندی</h3>
+<p>کوروس دو ایراد لایه‌بندی را کوتاه می‌گوید: کار تکراری در لایه‌ها، و نیاز یک لایه به اطلاعاتی که فقط لایهٔ دیگر دارد <span class="ref">(کوروس، ص ۷۰)</span>. برای مزیت لایه‌بندی هم به <bdi dir="ltr">RFC 3439</bdi> ارجاع می‌دهد. اگر خود آن سند را باز کنید، می‌بینید عنوان بخش سومش <bdi dir="ltr">Layering Considered Harmful</bdi> است. سند مزیت را قبول دارد ولی حرف اصلی‌اش این است که جدا کردن سخت‌گیرانهٔ لایه‌ها جلوی بهینه‌سازی را می‌گیرد.</p>
+<p>نمونهٔ امروزی‌اش QUIC است (<bdi dir="ltr">RFC 9000</bdi>). در ترکیب TCP و TLS، اول یک دست‌دهی برای اتصال و بعد یکی برای رمز لازم است، چون دو لایه از هم خبر ندارند. QUIC این دو را در یک پروتکل یکی کرد و یک رفت و برگشت کم شد. از یک دانشجوی ارشد می‌خواهم هر بار که کسی لایه‌ای را دور می‌زند، هم سودش را بگوید و هم چیزی را که از پیمانه‌ای بودن از دست می‌رود.</p>
+</section>
+<section data-track="lab">
+<h3>لایه‌ها را در یک قاب واقعی پیدا کنید</h3>
+<p>این قاب را در کارگاه فصل هنگام گرفتن یک صفحهٔ وب ضبط کردم. کل قاب ۱۴۲ بایت است.</p>
+<pre class="hex"><code><span class="h-eth">9ab2 0141 4d96 aa04 e077 83e6 0800</span> <span class="h-ip">4500
+0080 be94 4000 4006 7dce c000 020a cb00
+710a</span> <span class="h-tcp">df6a 0050 37ee 6474 afa8 a3ff 8018
+003f fe87 0000 0101 080a 2930 6569 ed1f
+19d6</span> <span class="h-app">4745 5420 2f20 4854 5450 2f31 2e31
+0d0a 486f 7374 3a20 3230 332e 302e 3131
+332e 3130 0d0a 5573 6572 2d41 6765 6e74
+3a20 6375 726c 2f38 2e31 382e 300d 0a41
+6363 6570 743a 202a 2f2a 0d0a 0d0a</span></code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">بخش</th><th scope="col">بایت</th><th scope="col">چه می‌خوانیم</th></tr></thead>
+<tbody>
+<tr><td><span class="h-eth">Ethernet</span></td><td>۱۴</td><td>۶ بایت آدرس مقصد، ۶ بایت مبدأ، و <code>0800</code> یعنی داخلش IPv4 است</td></tr>
+<tr><td><span class="h-ip">IPv4</span></td><td>۲۰</td><td><code>45</code> یعنی نسخهٔ ۴ و سرآیند ۵ کلمه‌ای؛ <code>40</code> یعنی TTL برابر ۶۴؛ <code>06</code> یعنی TCP؛ <code>c000020a</code> همان <code>192.0.2.10</code> است</td></tr>
+<tr><td><span class="h-tcp">TCP</span></td><td>۳۲</td><td>درگاه مبدأ <code>df6a</code> یعنی ۵۷۱۹۴ و مقصد <code>0050</code> یعنی ۸۰</td></tr>
+<tr><td><span class="h-app">HTTP</span></td><td>۷۶</td><td><code>4745 5420</code> همان حروف GET و یک فاصله است</td></tr>
+</tbody></table></div>
+<p>سهم سرآیندها <bdi dir="ltr" class="nb">66/142</bdi> یعنی ۴۶ درصد است. برای بستهٔ ۱۵۱۴ بایتی پر، همین ۶۶ بایت فقط ۴٫۴ درصد می‌شود. حالا معلوم است چرا فرستادن داده در تکه‌های خیلی کوچک اسراف است.</p>
+<figure>
+<a href="../assets/img/ch01/wireshark-http-get.png"><img src="../assets/img/ch01/wireshark-http-get.png" width="1000" height="640" loading="lazy" alt="پنجرهٔ Wireshark با پالایهٔ tcp: ده بستهٔ یک گفت‌وگوی HTTP، قاب شمارهٔ ۴۵ با درخواست GET انتخاب شده و بایت‌هایش در پایین راست دیده می‌شود"></a>
+<figcaption>شکل ۱۹. همان قاب در Wireshark. بالا فهرست بسته‌هاست، پایین چپ لایه‌ها و پایین راست بایت‌ها. فایل ضبط در <a href="../labs/ch01/ch01.pcap"><code>labs/ch01/ch01.pcap</code></a> است؛ بازش کنید و روی هر لایه کلیک کنید تا بایت‌های همان لایه پررنگ شود.</figcaption>
+</figure>
+
+</section>
+
+<h2 id="models">مدل OSI و مدل TCP/IP</h2>
+<p>تننبام شش صفحه برای مدل‌های مرجع وقت می‌گذارد و بعد هر دو را نقد می‌کند <span class="ref">(تننبام، ص ۸۲ تا ۹۰)</span>. کوروس در متن فصل اول اصلاً هفت لایهٔ OSI را درس نمی‌دهد و یک‌راست سراغ پشتهٔ پنج‌لایهٔ اینترنت می‌رود <span class="ref">(کوروس، ص ۷۰ تا ۷۲)</span>. تننبام حکمش را این‌طور می‌دهد: قوت OSI در خود مدل است و قوت TCP/IP در پروتکل‌ها <span class="ref">(تننبام، ص ۹۰)</span>. بعد هم مدل پنج‌لایهٔ ترکیبی خودش را برمی‌دارد که همان مدل کوروس است.</p>
+<p>به نظر من منظورش این بوده که OSI را مثل یک زبان مشترک یاد بگیرید، نه مثل چیزی که روی دستگاهتان نصب است. چرا که مهندس‌ها هر روز می‌گویند «مشکل لایهٔ ۲ است» یا «فایروال لایهٔ ۷»، و این شماره‌ها شمارهٔ OSI است. ولی هیچ بسته‌ای در اینترنت سرآیند لایهٔ نشست ندارد.</p>
+<figure>
+<svg viewBox="0 0 420 320" role="img" aria-labelledby="fmot"><title id="fmot">مقایسهٔ OSI هفت‌لایه، مدل پنج‌لایهٔ دو کتاب و مدل چهارلایهٔ TCP/IP</title>
+<g class="fig-box"><rect x="34" y="254" width="112" height="36"/><rect x="34" y="218" width="112" height="36"/><rect x="34" y="182" width="112" height="36"/><rect x="34" y="146" width="112" height="36"/><rect x="34" y="110" width="112" height="36"/><rect x="34" y="74" width="112" height="36"/><rect x="34" y="38" width="112" height="36"/></g><g class="fig-fill">
+<rect x="160" y="254" width="116" height="36"/>
+<rect x="160" y="218" width="116" height="36"/>
+<rect x="160" y="182" width="116" height="36"/>
+<rect x="160" y="146" width="116" height="36"/>
+<rect x="160" y="38" width="116" height="108"/>
+<rect x="290" y="218" width="116" height="36"/>
+<rect x="290" y="182" width="116" height="36"/>
+<rect x="290" y="146" width="116" height="36"/>
+<rect x="290" y="38" width="116" height="108"/>
+</g><g class="fig-text" text-anchor="middle"><text x="90" y="24">OSI</text><text x="218" y="24">مدل دو کتاب</text><text x="348" y="24">TCP/IP</text>
+<text x="90" y="277">فیزیکی</text><text x="18" y="277">۱</text>
+<text x="90" y="241">پیوند داده</text><text x="18" y="241">۲</text>
+<text x="90" y="205">شبکه</text><text x="18" y="205">۳</text>
+<text x="90" y="169">انتقال</text><text x="18" y="169">۴</text>
+<text x="90" y="133">نشست</text><text x="18" y="133">۵</text>
+<text x="90" y="97">نمایش</text><text x="18" y="97">۶</text>
+<text x="90" y="61">کاربرد</text><text x="18" y="61">۷</text>
+<text x="218" y="277.0">فیزیکی</text>
+<text x="218" y="241.0">پیوند</text>
+<text x="218" y="205.0">شبکه</text>
+<text x="218" y="169.0">انتقال</text>
+<text x="218" y="97.0">کاربرد</text>
+<text x="348" y="241.0">پیوند</text>
+<text x="348" y="205.0">اینترنت</text>
+<text x="348" y="169.0">انتقال</text>
+<text x="348" y="97.0">کاربرد</text>
+</g></svg>
+<figcaption>شکل ۲۰. سه نگاه به یک پشته. در TCP/IP کار نشست و نمایش با خود برنامه است و لایهٔ فیزیکی در تعریفش نیست.</figcaption>
+</figure>
+<section data-track="bsc">
+<h3>هر لایه یک سؤال</h3>
+<ul>
+<li>کاربرد: دو برنامه چه پیامی رد و بدل می‌کنند؟ HTTP، DNS، SMTP</li>
+<li>انتقال: داده به کدام برنامه و با چه تضمینی می‌رسد؟ TCP، UDP</li>
+<li>شبکه: بسته از چه مسیری از این میزبان به آن میزبان می‌رود؟ IP، ICMP</li>
+<li>پیوند: قاب چطور از این گره به گرهٔ کناری می‌رسد؟ Ethernet، WiFi</li>
+<li>فیزیکی: بیت چطور به ولتاژ، نور یا موج تبدیل می‌شود؟</li>
+</ul>
+<p>دو لایهٔ اضافهٔ OSI را هم بشناسید. نمایش (Presentation) با قالب و معنای داده کار دارد و نشست (Session) با هماهنگی گفت‌وگو. در عیب‌یابی از پایین به بالا بروید: کابل، آدرس لایهٔ ۲، آدرس IP، درگاه، برنامه.</p>
+</section>
+<section data-track="msc">
+<h3>چرا OSI شکست خورد</h3>
+<p>تننبام چهار دلیل می‌شمارد <span class="ref">(تننبام، ص ۸۷ تا ۸۹)</span>: زمان بد، طراحی بد، پیاده‌سازی بد و سیاست بد. زمان بد را با نظریهٔ دیوید کلارک توضیح می‌دهد که نامش «آخرالزمان دو فیل» است.</p>
+<figure>
+<svg viewBox="0 0 420 210" role="img" aria-labelledby="felt"><title id="felt">دو موج فعالیت در طول زمان: پژوهش و سپس سرمایه‌گذاری، و استاندارد در گودی میان آن دو</title>
+<path class="fig-dim" d="M30 170H405M30 170V20"/><path class="fig-fill" d="M40 170C70 170 75 70 115 70S160 160 205 162S260 40 315 40S370 170 395 170z"/><path class="fig-line" d="M207 105V152" marker-end="url(#ah)"/>
+<g class="fig-text" text-anchor="middle"><text x="115" y="130">پژوهش</text><text x="315" y="115">سرمایه‌گذاری</text><text x="207" y="96">استاندارد</text><text x="215" y="195">زمان</text><text x="62" y="28">فعالیت</text></g></svg>
+<figcaption>شکل ۲۱. استاندارد باید در گودی میان موج پژوهش و موج سرمایه‌گذاری نوشته شود.</figcaption>
+</figure>
+<p>زودتر بنویسید، موضوع هنوز خوب فهمیده نشده؛ دیرتر بنویسید، شرکت‌ها راه خودشان را رفته‌اند. وقتی پروتکل‌های OSI رسیدند، دانشگاه‌ها TCP/IP را با Berkeley UNIX رایگان داشتند. تننبام به TCP/IP هم رحم نمی‌کند <span class="ref">(تننبام، ص ۸۹ تا ۹۰)</span>: سرویس و رابط و پروتکل را جدا نکرده، فقط خودش را توصیف می‌کند، و لایهٔ پیوندش بیشتر یک رابط است تا لایه. تمرین ذهنی: این نظریه را روی IPv6 امتحان کنید. کدام فیل زودتر رسید؟</p>
+</section>
+
+<h2 id="security">امنیت و فضای مجازی</h2>
+<p>هر دو کتاب در فصل اول سراغ امنیت می‌روند، ولی از دو جای متفاوت. کوروس می‌پرسد آدم‌های بد چه کار می‌توانند بکنند و جوابش را با ریشهٔ مشکل تمام می‌کند. اینترنت اولیه برای این جمع طراحی شده بود:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">a group of mutually trusting users attached to a transparent network</p><footer>کوروس، بخش <bdi dir="ltr">1.6</bdi>، صفحهٔ ۷۷</footer></blockquote>
+<p>یعنی گروهی کاربر که به هم اعتماد دارند و به شبکه‌ای شفاف وصل‌اند. تننبام امنیت را کنار مسئله‌های سیاسی و اجتماعی می‌گذارد و می‌گوید همین باز بودن طراحی هم نوآوری آورد و هم حمله:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">This open design not only spurred a wave of innovation, but it also has made the Internet a platform for attacks of unprecedented scale and scope.</p><footer>تننبام، بخش <bdi dir="ltr">1.8.3</bdi>، صفحهٔ ۱۰۰</footer></blockquote>
+<p>به نظر من منظور هر دو این است که ناامنی اینترنت نتیجهٔ یک تصمیم طراحی است و با یک وصله حل نمی‌شود. چرا که در IP هر کسی می‌تواند به هر کسی بسته بفرستد و نشانی فرستنده را هم خودش می‌نویسد. پس هر دفاعی که در این درس یاد می‌گیریم چیزی است که بعداً روی این طراحی سوار شده است.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">تهدید</th><th scope="col">چطور کار می‌کند</th><th scope="col">کدام ویژگی از بین می‌رود</th><th scope="col">دفاع مقدماتی</th></tr></thead>
+<tbody>
+<tr><td>بدافزار و بات‌نت</td><td>دستگاه آلوده می‌شود و از راه دور فرمان می‌گیرد</td><td>هر سه</td><td>به‌روزرسانی، کمترین دسترسی، پشتیبان</td></tr>
+<tr><td>منع سرویس (DoS و DDoS)</td><td>بستهٔ مخرب، پر کردن پهنای باند یا پر کردن اتصال‌ها <span class="ref">(کوروس، ص ۷۴ تا ۷۵)</span></td><td>دسترس‌پذیری</td><td>فیلتر در بالادست، ظرفیت اضافه، محدود کردن نرخ</td></tr>
+<tr><td>شنود بسته (Sniffing)</td><td>گیرندهٔ منفعل از بسته‌ها کپی می‌گیرد <span class="ref">(کوروس، ص ۷۶)</span></td><td>محرمانگی</td><td>رمزنگاری، مثل TLS</td></tr>
+<tr><td>جعل نشانی (IP Spoofing)</td><td>نشانی مبدأ دروغ نوشته می‌شود <span class="ref">(کوروس، ص ۷۶)</span></td><td>اصالت</td><td>احراز هویت، فیلتر مبدأ در لبه</td></tr>
+<tr><td>فیشینگ</td><td>پیامی که خود را بانک جا می‌زند <span class="ref">(تننبام، ص ۱۰۱)</span></td><td>محرمانگی و اصالت</td><td>آموزش، ورود چندعاملی</td></tr>
+</tbody></table></div>
+<section data-track="bsc">
+<h3>سه ویژگی‌ای که از آن‌ها دفاع می‌کنیم</h3>
+<p>محرمانگی (Confidentiality): فقط گیرنده بخواند. صحت (Integrity): کسی بین راه عوضش نکند. دسترس‌پذیری (Availability): سرویس سر جایش باشد. به این‌ها اصالت (Authentication) را هم اضافه کنید: بدانیم طرف مقابل واقعاً همان است که می‌گوید. برای هر حمله باید بتوانید بگویید کدام‌یک را می‌زند. شنود به محرمانگی می‌زند ولی DoS حتی یک بیت هم نمی‌خواند.</p>
+</section>
+<section data-track="msc">
+<h3>حملهٔ توزیع‌شده را با فرمول تأخیر ببینید</h3>
+<p>کوروس می‌گوید مهاجم برای از کار انداختن کارسازی با پیوند <i>R</i> باید با نرخی نزدیک <i>R</i> ترافیک بفرستد <span class="ref">(کوروس، ص ۷۵)</span>. حالا منحنی صف را یادتان بیاورید. اگر ترافیک عادی شدت ۰٫۶ می‌سازد، مهاجم فقط باید ۰٫۴ واحد دیگر بیاورد تا شدت به ۱ برسد و صف منفجر شود. از آن بدتر، اگر صف بین کاربر و مهاجم فرق نگذارد، هر دو به یک نسبت بسته از دست می‌دهند و کاربر واقعی با TCP کنار می‌کشد، ولی مهاجم نه. سؤال پژوهشی این است که چطور با اطلاعات کم و در سرعت خط، ترافیک خوب را از بد جدا کنیم.</p>
+</section>
+<h3>حقوق و جامعه</h3>
+<p>کوروس در فصل اول وارد این بحث نمی‌شود. تننبام پنج موضوع را باز می‌کند <span class="ref">(تننبام، ص ۹۸ تا ۱۰۳)</span> و من هم فقط در حد آشنایی دانشگاهی می‌گویم:</p>
+<ul>
+<li>گفتار آنلاین: پلتفرم چقدر مسئول محتوای کاربر است؟ اگر حذف خودکار را اجبار کنید، خطای الگوریتم عملاً به سانسور تبدیل می‌شود.</li>
+<li>بی‌طرفی شبکه (Net Neutrality): ISP نباید بر اساس فرستنده یا محتوا ترافیک را مسدود یا کند کند یا برای اولویت پول بگیرد. اولویت دادن به نوع ترافیک، مثلاً تماس زنده، با شفافیت مجاز شمرده می‌شود.</li>
+<li>امنیت: دستگاه‌های ارزان اینترنت اشیا که کسی به‌روزشان نمی‌کند، سرباز حملهٔ بعدی می‌شوند.</li>
+<li>حریم خصوصی: کوکی، اثر انگشت مرورگر و جای گوشی. VPN ترافیک را از چشم ISP پنهان می‌کند ولی صاحب VPN جای او را می‌گیرد <span class="ref">(تننبام، ص ۱۰۲)</span>.</li>
+<li>اطلاعات نادرست: تشخیصش سخت است و تعریفش از آن سخت‌تر.</li>
+</ul>
+<p>یک جای متن کتاب هم کهنه شده است. تننبام لغو بی‌طرفی شبکه در آمریکا را در ژوئن ۲۰۱۸ گزارش می‌کند <span class="ref">(تننبام، ص ۱۰۰)</span>. بعد از چاپ کتاب، FCC در ۲۰۲۴ دوباره قاعده گذاشت و دادگاه تجدیدنظر حوزهٔ ششم آن را در ۲ ژانویهٔ ۲۰۲۵ باطل کرد.</p>
+<section data-track="lab">
+<h3>قاعدهٔ کارگاه</h3>
+<p>هر شنود، پویش و آزمایش بار فقط روی شبکه‌ای که خودتان ساخته‌اید یا اجازهٔ کتبی‌اش را دارید. وای‌فای خوابگاه، سامانهٔ دانشگاه و سایت دیگران «محیط تمرین» نیستند، حتی اگر ابزارش روی لپ‌تاپ شما نصب باشد. همهٔ آزمایش‌های این کتاب در شبکهٔ جداشدهٔ داخل دستگاه خودتان اجرا می‌شود.</p>
+</section>
+
+<h2 id="history">تاریخ و استانداردها</h2>
+<p>کوروس تاریخ را دوره به دوره می‌گوید <span class="ref">(کوروس، ص ۷۷ تا ۸۲)</span> و تننبام قصه‌گوتر است <span class="ref">(تننبام، ص ۵۰ تا ۵۶)</span>. اختلاف جالبشان سر نقطهٔ شروع است. تننبام با جنگ سرد شروع می‌کند؛ وزارت دفاع آمریکا شبکه‌ای می‌خواست که از جنگ هسته‌ای جان به در ببرد و پل برن (Paul Baran) طرح توزیع‌شده‌اش را داد. کوروس با نظریهٔ صف لئونارد کلاینراک در ۱۹۶۱ شروع می‌کند.</p>
+<p>به نظر من هر دو روایت درست است و باید کنار هم گذاشته شود، چرا که سه گروه تقریباً هم‌زمان و جدا از هم به سوئیچینگ بسته‌ای رسیدند: کلاینراک در MIT، برن در RAND و دانلد دیویس در NPL انگلستان. تننبام خودش می‌نویسد رابرتس در ۱۹۶۷ تازه در یک کنفرانس فهمید دیویس نمونهٔ کارکرده دارد <span class="ref">(تننبام، ص ۵۱)</span>. وقتی چند نفر جدا از هم به یک ایده می‌رسند، یعنی مسئله رسیده بوده است.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">سال</th><th scope="col">رویداد</th><th scope="col">چرا مهم است</th></tr></thead>
+<tbody>
+<tr><td>۱۹۶۱ تا ۱۹۶۷</td><td>کلاینراک، برن و دیویس</td><td>ایدهٔ سوئیچینگ بسته‌ای</td></tr>
+<tr><td>۱۹۶۹</td><td>ARPANET با چهار گره</td><td>اولین شبکهٔ بسته‌ای ذخیره و ارسال در مقیاس کشور</td></tr>
+<tr><td>۱۹۷۴</td><td>مقالهٔ سرف و کان</td><td>وصل کردن شبکه‌های ناهم‌جنس؛ ریشهٔ TCP/IP</td></tr>
+<tr><td>۱۹۸۳</td><td>گذار ARPANET به TCP/IP در اول ژانویه</td><td>همه در یک روز پروتکل را عوض کردند</td></tr>
+<tr><td>۱۹۸۶ تا ۱۹۹۵</td><td>NSFNET</td><td>ستون فقرات دانشگاهی و بعد واگذاری به شرکت‌ها</td></tr>
+<tr><td>۱۹۸۹ تا ۱۹۹۱</td><td>وب در CERN</td><td>اینترنت از دانشگاه به خانه رسید</td></tr>
+</tbody></table></div>
+<p>اولین پیام ARPANET هم ماجرا دارد. کلاینراک در گفت‌وگوی آخر فصل کوروس تعریف می‌کند که می‌خواستند بنویسند <code>login</code>. حرف <code>l</code> رسید، <code>o</code> رسید و با <code>g</code> کامپیوتر آن طرف از کار افتاد <span class="ref">(کوروس، ص ۹۵)</span>. پس اولین پیام شبکه‌ای که پدر اینترنت شد <code>lo</code> بود.</p>
+<h3>چه کسی استاندارد می‌نویسد</h3>
+<p>کوروس در یک بند می‌گوید استانداردهای اینترنت را IETF می‌نویسد و اسمشان RFC است <span class="ref">(کوروس، ص ۲۹)</span>. تننبام یک بخش کامل می‌دهد و نکتهٔ مهمی دارد:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Standards define what is needed for interoperability: no more, no less.</p><footer>تننبام، بخش <bdi dir="ltr">1.7.1</bdi>، صفحهٔ ۹۱</footer></blockquote>
+<p>یعنی استاندارد فقط چیزی را می‌گوید که برای کار کردن دستگاه‌های مختلف با هم لازم است، نه کمتر و نه بیشتر. به نظر من این جمله جواب سؤالی است که دانشجوها زیاد می‌پرسند: چرا دو مودم WiFi با یک استاندارد، دو سرعت متفاوت می‌دهند؟ چون استاندارد می‌گوید چه نرخ‌هایی مجاز است، ولی انتخاب لحظه‌ای نرخ با سازنده است.</p>
+<section data-track="bsc">
+<h3>چهار نهاد را بشناسید</h3>
+<p>IETF پروتکل‌های اینترنت را در قالب RFC می‌نویسد و شعار معروفش «اجماع نسبی و کد در حال اجرا» است <span class="ref">(تننبام، ص ۹۶)</span>. IEEE خانوادهٔ ۸۰۲ را دارد، مثل <bdi dir="ltr">802.3</bdi> برای Ethernet و <bdi dir="ltr">802.11</bdi> برای WiFi. ITU زیر نظر سازمان ملل است و مخابرات و طیف رادیویی را هماهنگ می‌کند. ISO سازمان بین‌المللی استاندارد است و OSI از آن‌جا آمد. وب را هم W3C دنبال می‌کند.</p>
+</section>
+<section data-track="msc">
+<h3>RFC را درست بخوانید</h3>
+<p>هر RFC استاندارد نیست. بالای سند دنبال رده (Category) بگردید: Standards Track، Best Current Practice، Informational، Experimental یا Historic. بعد ببینید با سند تازه‌تری منسوخ (Obsoleted) شده یا نه. مثلاً <bdi dir="ltr">RFC 793</bdi> سال‌ها سند TCP بود و حالا جایش <bdi dir="ltr">RFC 9293</bdi> است. روند سه‌مرحله‌ای کتاب تننبام با مرحلهٔ Draft Standard <span class="ref">(تننبام، ص ۹۷)</span> هم از ۲۰۱۱ با <bdi dir="ltr">RFC 6410</bdi> دومرحله‌ای شده: Proposed Standard و Internet Standard.</p>
+<p>عدد RFCها در دو کتاب با هم فرق دارد: تننبام بیش از ۸۰۰۰ <span class="ref">(تننبام، ص ۹۷)</span> و کوروس نزدیک ۹۰۰۰ <span class="ref">(کوروس، ص ۲۹)</span>. من فهرست رسمی را در دسامبر ۲۰۲۶ شمردم؛ ۹۸۸۲ سند منتشر شده و آخرین شماره ۱۰۱۰۷ است. شماره‌ها پشت سر هم نیستند، چون بعضی هیچ‌وقت منتشر نشده‌اند.</p>
+</section>
+
+<h2 id="errata">جاهایی از دو کتاب که باید با احتیاط بخوانید</h2>
+<p>کتاب خوب هم اشتباه و عدد کهنه دارد. این‌ها را موقع خواندن فصل اول پیدا کردم و با منبع مقایسه کردم:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">کجا</th><th scope="col">کتاب چه می‌گوید</th><th scope="col">درستش</th></tr></thead>
+<tbody>
+<tr><td><span class="ref">(کوروس، ص ۴۳)</span></td><td>ماهواره‌های زمین‌ثابت جزء اصلی GPS هستند</td><td>ماهواره‌های GPS در مدار میانی، ارتفاع حدود ۲۰٬۲۰۰ کیلومتر، روزی دو بار دور زمین می‌چرخند (سایت رسمی <bdi dir="ltr">gps.gov</bdi>)</td></tr>
+<tr><td><span class="ref">(کوروس، ص ۶۰)</span></td><td>شدت ترافیک از ۱ بیشتر نشود</td><td>با ورود تصادفی باید اکیداً کمتر از ۱ باشد</td></tr>
+<tr><td><span class="ref">(کوروس، ص ۶۳)</span></td><td><bdi dir="ltr">RFC 1393</bdi> توضیح کامل traceroute است</td><td>روش دیگری با گزینهٔ IP را توضیح می‌دهد و وضعیتش تاریخی است</td></tr>
+<tr><td><span class="ref">(کوروس، ص ۸۹)</span></td><td>داده‌های تمرین <bdi dir="ltr">P16</bdi></td><td>با هم ناسازگارند؛ نرخ ورود از ظرفیت پیوند بیشتر درمی‌آید. توضیحش در پاسخ همان تمرین است</td></tr>
+<tr><td><span class="ref">(تننبام، ص ۵۴)</span></td><td>رشد TCP/IP در میانهٔ دههٔ ۱۹۷۰</td><td>میانهٔ دههٔ ۱۹۸۰؛ خود متن آن را نتیجهٔ <bdi dir="ltr">4.2BSD</bdi> می‌داند که در ۱۹۸۳ آمد</td></tr>
+<tr><td><span class="ref">(تننبام، ص ۶۰)</span></td><td>رابط رادیویی LTE بر پایهٔ CDMA</td><td>OFDM؛ نوع CDMA مال 3G است</td></tr>
+<tr><td><span class="ref">(تننبام، ص ۶۶)</span></td><td>4G باندهایی تا <bdi dir="ltr">20 MHz</bdi> دارد و 5G تا <bdi dir="ltr">6 GHz</bdi></td><td>۲۰ مگاهرتز پهنای کانال است؛ 5G در بازهٔ FR2 تا ۷۱ گیگاهرتز می‌رود</td></tr>
+</tbody></table></div>
+
+<h2 id="news">خبرهای تازه، با عینک همین فصل</h2>
+<p>کتاب هر چند سال یک بار نو می‌شود و شبکه هر هفته. من می‌خواهم عادت کنید خبر فنی را مثل یک تمرین بخوانید: کدام مفهوم فصل در آن است و عددش با محاسبهٔ ما می‌خواند یا نه؟ این‌ها را ۲۶ آذر ۱۴۰۵ (۱۷ دسامبر ۲۰۲۶) جمع کردم. برای دیدن اصل خبر به اینترنت نیاز دارید.</p>
+<ul class="news">
+<li><b>کابل پاره شد، شبکه کند شد.</b> از ۴ سپتامبر ۲۰۲۶ هر دو کابل مستقیم پرت به سنگاپور قطع بود. زمان رفت و برگشت استرالیا تا سنگاپور از ۹۲ به ۱۶۳ میلی‌ثانیه رسید و میانهٔ نوامبر برگشت. <a href="https://ipinfo.io/blog/state-of-the-internet-2026">گزارش IPinfo</a>، <a href="https://news.ycombinator.com/item?id=50822310">بحث در Hacker News</a>.</li>
+<li><b>کابل‌های زیردریا چقدر شکننده‌اند؟</b> سالی حدود ۲۰۰ خرابی گزارش می‌شود و ۸۶ درصدش احتمالاً کار تور ماهیگیری و لنگر است. <a href="https://blog.apnic.net/2026/10/14/submarine-cable-resilience/">وبلاگ APNIC، ۱۴ اکتبر</a>، <a href="https://news.ycombinator.com/item?id=50089229">بحث</a>.</li>
+<li><b>ده روز زیر حملهٔ DDoS.</b> سایت Read the Docs در ژوئن ۲۰۲۶ تا ۵٫۵ میلیون درخواست در دقیقه گرفت، از میلیون‌ها نشانی IP. مهاجم عمداً صفحه‌هایی را می‌خواست که در حافظهٔ نهان نبود. <a href="https://about.readthedocs.com/blog/2026/09/2026-ddos-attack/">شرح خود تیم</a>، <a href="https://news.ycombinator.com/item?id=49628614">بحث</a>.</li>
+<li><b>گیرندهٔ تلویزیونی که از کارخانه آلوده بود.</b> گوگل گفت یک سازندهٔ دستگاه اندرویدی روی ۱٫۳ میلیون دستگاه در پشتی گذاشته و از آن‌ها بات‌نت ساخته است. <a href="https://www.theverge.com/1024807/google-botnet-android-tv-shut-down">The Verge، ۲ نوامبر</a>، <a href="https://news.ycombinator.com/item?id=50345977">بحث</a>.</li>
+<li><b>بات‌نت RustDuck.</b> روتر خانگی و دوربین را با رمز پیش‌فرض و ضعف‌های چندسالهٔ وصله‌نشده می‌گیرد. <a href="https://thehackernews.com/2026/06/rustduck-botnet-rebuilds-in-rust-to.html">The Hacker News، ۳۰ ژوئن</a>.</li>
+<li><b>ضعف ۲۱ ساله در فایروال لینوکس.</b> اگر سرآیندهای اضافی IPv6 از ۲۵۵ بایت رد شود، یک شمارندهٔ یک‌بایتی صفر می‌شود و فایروال درگاهی را می‌بیند که با درگاه واقعی فرق دارد. هسته را به‌روز کنید. <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">شرح Orca دربارهٔ CVE-2026-139281</a>، <a href="https://news.ycombinator.com/item?id=50800830">بحث</a>.</li>
+<li><b>خروج <bdi dir="ltr">1.1.1.1</bdi> از بلژیک.</b> کلودفلر پس از حکم دادگاه برای مسدود کردن سایت‌ها در DNS، اعلام کرد این سرویس را از ۹ ژانویهٔ ۲۰۲۷ در بلژیک نمی‌دهد. این روایت خود شرکت است؛ نظر شاکی را هم بخوانید. <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">وبلاگ Cloudflare</a>، <a href="https://news.ycombinator.com/item?id=50836021">بحث</a>.</li>
+<li><b>وینت سرف: چرا TCP/IP ثبت اختراع نشد.</b> می‌گوید نمی‌دانستیم متحدان ۲۵ سال بعدمان چه کسانی‌اند، پس بازش گذاشتیم. <a href="https://seremot.com/p/vint-cerf-on-why-tcpip-was-never">گفت‌وگو، ۱۹ نوامبر</a>، <a href="https://news.ycombinator.com/item?id=50568861">بحث</a>.</li>
+</ul>
+<section data-track="exercise">
+<h3>خبر را حساب کنید</h3>
+<p>در خبر اول، اگر کل زیاد شدن تأخیر از مسیر طولانی‌تر باشد، مسیر جایگزین هر طرف چند کیلومتر بلندتر است؟ در خبر سوم، حمله چند درخواست در ثانیه بود؟ و خبر ششم کدام اصل فصل را یادآوری می‌کند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>رفت و برگشت <bdi dir="ltr" class="nb">163−92 = 71</bdi> میلی‌ثانیه زیاد شده، پس هر طرف ۳۵٫۵ میلی‌ثانیه. با سرعت <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi> متر بر ثانیه می‌شود ۷۱۰۰ کیلومتر. این سقف است، چون بخشی از تأخیر اضافه ممکن است از صف کابل‌هایی باشد که بار اضافه گرفته‌اند. با کمینهٔ <code>ping</code> در ساعت خلوت می‌شود این دو را جدا کرد.</p>
+<p><bdi dir="ltr" class="nb">5.5×10<sup>6</sup>/60 ≈ 92000</bdi> درخواست در ثانیه. خود تیم می‌گوید صد برابر ترافیک عادی بوده است.</p>
+<p>خبر ششم می‌گوید فایروال و میزبان باید یک بسته را یک‌جور بخوانند. فایروال لایهٔ ۴ باید سرآیند لایهٔ ۳ را کامل رد کند تا به شمارهٔ درگاه برسد. وقتی دو برنامه یک قالب را دو جور تفسیر کنند، بین آن دو شکاف امنیتی باز می‌شود. این همان جزء «قالب» در تعریف پروتکل است.</p>
+</details>
+</section>
+<section data-track="msc">
+<h3>از کجا دنبال کنم</h3>
+<p>دو سایت اسم شبیه هم دارند. <bdi dir="ltr">Hacker News</bdi> در <bdi dir="ltr">news.ycombinator.com</bdi> تابلوی بحث برنامه‌نویس‌هاست و گاهی خود نویسندهٔ مقاله زیر خبر جواب می‌دهد. <bdi dir="ltr">The Hacker News</bdi> در <bdi dir="ltr">thehackernews.com</bdi> رسانهٔ خبر امنیتی است. هر دو سرنخ‌اند؛ برای گزارش و پایان‌نامه به منبع اصلی ارجاع بدهید: مقاله، گزارش فنی، یا شمارهٔ CVE. برای اندازه‌گیری اینترنت وبلاگ APNIC و RIPE Labs را ببینید و برای قطعی‌ها <bdi dir="ltr">Cloudflare Radar</bdi>.</p>
+</section>
+
+<h2 id="lab">کارگاه فصل: یک اینترنت کوچک در لپ‌تاپ</h2>
+<p>هیچ‌کدام از دو کتاب در فصل اول شبکه نمی‌سازند. کوروس یک آزمایش Wireshark دارد <span class="ref">(کوروس، ص ۹۲ تا ۹۳)</span> و تننبام چند تمرین با <code>ping</code> و مرورگر. من می‌خواهم از همین فصل شبکه‌ای داشته باشید که کاملاً در اختیار شماست، چرا که روی اینترنت واقعی نرخ و فاصله را نمی‌دانید و نمی‌توانید محاسبه را با اندازه‌گیری مقایسه کنید.</p>
+<section data-track="lab">
+<h3>ساختن شبکه</h3>
+<p>ابزار کار فضای نام شبکه (Network Namespace) لینوکس است. هر فضای نام یک پشتهٔ شبکهٔ جدا دارد، انگار یک دستگاه دیگر است. به یک لینوکس معمولی با بسته‌های <code>iproute2</code>، <code>traceroute</code> و <code>tcpdump</code>، و برای گام‌های آخر به Wireshark و Java نسخهٔ ۱۷ یا بالاتر نیاز دارید. در ویندوز WSL2 کافی است. گام ۱ تا ۳ در یک جلسهٔ ۹۰ دقیقه‌ای جا می‌شود و گام ۴ و ۵ در جلسهٔ دوم.</p>
+<figure>
+<svg viewBox="0 0 420 170" role="img" aria-labelledby="flt"><title id="flt">h1 به r1، r1 به r2 و r2 به h2 وصل است. پیوند میان r1 و r2 نرخ یک مگابیت و تأخیر ده میلی‌ثانیه دارد</title>
+<path class="fig-line" d="M62 60H118M172 60H248M302 60H358"/>
+<g class="fig-box"><rect x="14" y="40" width="48" height="40"/><rect x="358" y="40" width="48" height="40"/></g><g class="fig-fill"><circle cx="145" cy="60" r="27"/><circle cx="275" cy="60" r="27"/></g>
+<g class="fig-text" text-anchor="middle"><text x="38" y="65">h1</text><text x="145" y="65">r1</text><text x="275" y="65">r2</text><text x="382" y="65">h2</text><text x="210" y="24" direction="ltr">1 Mbps, 10 ms</text><text x="70" y="118">192.0.2.0/24</text><text x="210" y="142">198.51.100.0/24</text><text x="345" y="118">203.0.113.0/24</text></g><path class="fig-dim" d="M90 66V100M210 66V124M330 66V100"/></svg>
+<figcaption>شکل ۲۲. شبکهٔ کارگاه. هر پیوند یک زیرشبکه از بازه‌های مستندسازی <bdi dir="ltr">RFC 5737</bdi> دارد. فقط پیوند وسط کند شده است.</figcaption>
+</figure>
+<p>فایل کامل در پوشهٔ کتاب است: <a href="../labs/ch01/net.sh"><code>labs/ch01/net.sh</code></a>. بخش اصلی‌اش این است:</p>
+<pre><code>for n in h1 r1 r2 h2; do ip netns add $n; ip -n $n link set lo up; done
+
+link h1 192.0.2.10/24    r1 192.0.2.1/24
+link r1 198.51.100.1/24  r2 198.51.100.2/24
+link r2 203.0.113.1/24   h2 203.0.113.10/24
+
+tc -n r1 qdisc add dev r1-r2 root netem rate 1mbit delay 10ms limit 20
+tc -n r2 qdisc add dev r2-r1 root netem rate 1mbit delay 10ms limit 20</code></pre>
+<p>اجرایش به <code>sudo</code> نیاز ندارد و شبکهٔ خود دستگاه را دست نمی‌زند. با <code>exit</code> همه‌چیز پاک می‌شود.</p>
+<pre><code>$ cd labs/ch01
+$ unshare -Urnm bash net.sh
+lab# ip netns exec h1 ping -c 3 203.0.113.10</code></pre>
+<p>اگر توزیع شما فضای نام کاربر را بسته بود، همین را با <code>sudo unshare -nm bash net.sh</code> اجرا کنید.</p>
+<h3>گام ۱: تأخیر را پیش‌بینی کنید، بعد بسنجید</h3>
+<p>پیش از اجرا، زمان رفت و برگشت <code>ping -s 500</code> را با فرمول حساب کنید. اندازهٔ روی سیم ۵۴۲ بایت است. باید <bdi dir="ltr" class="nb">2(4.336+10) = 28.67</bdi> میلی‌ثانیه به دست بیاورید. بعد اجرا کنید. جواب اول حدود ۲۱ میلی‌ثانیه بیشتر از بقیه است. من با ۵۰۰ بایت اول ۴۹٫۸ و بعد ۲۸٫۹ گرفتم و با ۵۶ بایت اول ۴۲٫۴ و بعد ۲۱٫۶. سؤال: این رفت و برگشت اضافه مال کدام پروتکل است؟</p>
+<details class="answer"><summary>جواب</summary><p>مال ARP است. بار اول، r1 آدرس لایهٔ ۲ روتر r2 را نمی‌داند و روی همان پیوند کند می‌پرسد. قاب ARP در این شبکه ۴۲ بایت است، پس پرسش و جوابش <bdi dir="ltr" class="nb">2(0.336+10) = 20.67</bdi> میلی‌ثانیه می‌شود. جمعش با ۲۱٫۵۷ برابر ۴۲٫۲ است که به ۴۲٫۴ اندازه‌گیری‌شده خیلی نزدیک است.</p></details>
+<h3>گام ۲: بسته را ببینید</h3>
+<p>در یک پنجره روی h2 کارساز وب را بالا بیاورید و روی h1 شنود کنید، بعد صفحه را بگیرید:</p>
+<pre><code>lab# ip netns exec h2 python3 -m http.server 80 >/dev/null 2>&amp;1 &amp;
+lab# ip netns exec h1 tcpdump -Z root -nn -i h1-r1 -c 10 -U -w - tcp port 80 | cat > http.pcap &amp;
+lab# ip netns exec h1 curl -s http://203.0.113.10/</code></pre>
+<p>شنود بعد از ده بسته خودش تمام می‌شود. فایل را با Wireshark باز کنید و این‌ها را پیدا کنید: سه بستهٔ برقراری اتصال، درخواست GET و پاسخ. زمان بین بستهٔ اول و دوم TCP باید نزدیک ۲۱ میلی‌ثانیه باشد.</p>
+<h3>گام ۳: صف بسازید</h3>
+<p>برنامهٔ <a href="../labs/ch01/load.py"><code>load.py</code></a> با ورود پواسون بار می‌گذارد. عدد اول شدت ترافیک و عدد دوم زمان به ثانیه است:</p>
+<pre><code>lab# ip netns exec h1 python3 load.py 0.8 30 &amp;
+lab# ip netns exec h1 ping -q -c 250 -i 0.1 203.0.113.10
+250 packets transmitted, 250 received, 0% packet loss, time 25068ms
+rtt min/avg/max/mdev = 21.634/40.116/142.981/23.291 ms
+lab# tc -n r1 -s qdisc show dev r1-r2</code></pre>
+<p>برای شدت‌های ۰٫۳، ۰٫۵، ۰٫۷، ۰٫۹ و ۱٫۲ تکرار کنید و نمودار تأخیر بر حسب شدت را بکشید. دستور آخر تعداد بسته‌های دور ریخته را نشان می‌دهد. به کمینه و بیشینه دقت کنید: کمینه تقریباً ثابت می‌ماند، چون گاهی صف خالی است.</p>
+</section>
+<section data-track="lab">
+<h3>گام ۴: پنج پرسش از یک فایل ضبط‌شده در Wireshark</h3>
+<p>آزمایش Wireshark کوروس در این فصل نصب برنامه و گرفتن یک صفحهٔ وب است <span class="ref">(کوروس، ص ۹۲ تا ۹۳)</span>. من یک قدم جلوتر می‌روم. فایل <a href="../labs/ch01/ch01.pcap"><code>labs/ch01/ch01.pcap</code></a> را که از همین شبکه ضبط کرده‌ام با Wireshark باز کنید؛ ۵۲ بسته دارد. جواب هر پرسش را با پالایه (Display Filter) پیدا کنید و فقط بعدش پاسخ را ببینید.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">پرسش</th><th scope="col">پالایه</th></tr></thead>
+<tbody>
+<tr><td>۱. پیش از اولین <code>ping</code> چه پرسیده شد و اندازهٔ قابش چند بایت است؟</td><td><code>arp</code></td></tr>
+<tr><td>۲. کدام دستگاه‌ها گفتند عمر بسته تمام شد؟</td><td><code>icmp.type == 11</code></td></tr>
+<tr><td>۳. از فاصلهٔ دو بستهٔ اول TCP، زمان رفت و برگشت چقدر است؟</td><td><code>tcp.flags.syn == 1</code></td></tr>
+<tr><td>۴. کارخواه HTTP چند بایت داده فرستاد و کارساز چند بایت؟</td><td><code>tcp.len &gt; 0</code></td></tr>
+<tr><td>۵. کارساز چطور گفت درگاه traceroute بسته است؟</td><td><code>icmp.type == 3</code></td></tr>
+</tbody></table></div>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<ol>
+<li>بسته‌های ۷ و ۸. h1 می‌پرسد <code>192.0.2.1</code> دست کیست و r1 آدرس لایهٔ ۲ خودش را می‌دهد. هر قاب ۴۲ بایت است: ۱۴ بایت Ethernet و ۲۸ بایت ARP. به همه فرستادن پرسش را از آدرس مقصد <code>ff:ff:ff:ff:ff:ff</code> می‌فهمید.</li>
+<li><code>192.0.2.1</code> در بستهٔ ۱۷ و <code>198.51.100.2</code> در بستهٔ ۳۴، یعنی r1 و r2. از هرکدام فقط یک جواب هست با این‌که چند کاوش به آن‌ها رسیده، چون لینوکس نرخ پیام‌های خطای ICMP را محدود می‌کند. ستاره‌های خروجی traceroute هم گاهی از همین می‌آیند.</li>
+<li>بستهٔ ۴۲ در <bdi dir="ltr" class="nb">2.321501</bdi> و بستهٔ ۴۳ در <bdi dir="ltr" class="nb">2.342742</bdi>: یعنی ۲۱٫۲۴ میلی‌ثانیه. محاسبه هم برای قاب ۷۴ بایتی می‌دهد <bdi dir="ltr" class="nb">2(0.592+10) = 21.18</bdi>.</li>
+<li>کارخواه ۷۶ بایت در بستهٔ ۴۵. کارساز ۱۸۵ بایت سرآیند HTTP در بستهٔ ۴۷ و ۲۵ بایت صفحه در بستهٔ ۴۹، جمعاً ۲۱۰ بایت.</li>
+<li>با پیام ICMP نوع ۳ و کد ۳، «درگاه در دسترس نیست»، در بسته‌های ۳۶ تا ۴۱. traceroute از همین پیام می‌فهمد به مقصد رسیده است.</li>
+</ol></details>
+<h3>گام ۵: پروتکل خودتان را با Java بسازید و ببینید</h3>
+<p>تمرین <bdi dir="ltr">P1</bdi> کوروس طراحی پروتکل خودپرداز روی کاغذ است. من آن را با Java پیاده کرده‌ام: <a href="../labs/ch01/Atm.java"><code>labs/ch01/Atm.java</code></a>، بدون کتابخانهٔ اضافه. کارساز را روی h2 و خودپرداز را روی h1 اجرا کنید:</p>
+<pre><code>lab# ip netns exec h2 java Atm.java server 7000 &amp;
+lab# ip netns exec h1 tcpdump -Z root -nn -i h1-r1 -c 26 -U -w - tcp port 7000 | cat > atm.pcap &amp;
+lab# ip netns exec h1 java Atm.java client 203.0.113.10 7000
+HELLO 1001         -> ASKPIN
+PIN 0000           -> ERR pin
+PIN 4321           -> OK
+BALANCE            -> AMOUNT 300
+WITHDRAW 17 100    -> OK
+WITHDRAW 17 100    -> OK
+BALANCE            -> AMOUNT 200
+WITHDRAW 18 500    -> ERR funds</code></pre>
+<p>درخواست برداشت شمارهٔ ۱۷ دو بار فرستاده شد ولی موجودی فقط یک بار کم شد. کل کار با این سه خط انجام می‌شود:</p>
+<pre><code>if (paid.contains(id)) return "OK";
+// ...
+balance -= amount;
+paid.add(id);</code></pre>
+<figure>
+<a href="../assets/img/ch01/wireshark-atm.png"><img src="../assets/img/ch01/wireshark-atm.png" width="1300" height="440" loading="lazy" alt="پنجرهٔ Wireshark با پالایهٔ tcp.port == 7000 &amp;&amp; tcp.len &gt; 0. بستهٔ ۱۴ انتخاب شده و در بایت‌هایش متن WITHDRAW 17 100 خوانده می‌شود"></a>
+<figcaption>شکل ۲۳. پیام برداشت در بستهٔ ۱۴ با چشم خوانده می‌شود: <code>WITHDRAW 17 100</code>. رمز کارت هم در بستهٔ ۱۰ همین‌قدر پیداست.</figcaption>
+</figure>
+<p>فایل ضبط من <a href="../labs/ch01/atm.pcap"><code>labs/ch01/atm.pcap</code></a> است. روی یک بسته راست‌کلیک کنید و Follow و بعد TCP Stream را بزنید تا کل گفت‌وگو را یک‌جا ببینید. رمز را پیدا کردید؟ این همان شنودی است که در بخش امنیت گفتم. فرضِ «کانال رمز شده است» در حل <bdi dir="ltr">P1</bdi> برای همین بود و در فصل نهم با TLS درستش می‌کنیم.</p>
+<p>کار شما: یک پیام <code>DEPOSIT id amount</code> به پروتکل اضافه کنید، بعد برنامه را وسط کار ببندید و دوباره وصل شوید. شمارهٔ تراکنش هنوز جلوی تکرار را می‌گیرد؟ اگر خود کارساز را ببندید چه؟</p>
+</section>
+<section data-track="msc">
+<h3>ادامهٔ کارگاه برای ارشد، با Java</h3>
+<p>دو برنامهٔ دیگر هم گذاشته‌ام. اول خودتان بنویسید و بعد مقایسه کنید.</p>
+<p>یک، <a href="../labs/ch01/QueueSim.java"><code>QueueSim.java</code></a>: صف یک پیوند را با رابطهٔ لیندلی (Lindley) شبیه‌سازی می‌کند. انتظار بستهٔ بعدی برابر است با انتظار این بسته به‌علاوهٔ زمان ارسالش منهای فاصلهٔ دو ورود، و اگر منفی شد صفر. هر خانه ده اجرای یک میلیون بسته‌ای است و بازه، بازهٔ اطمینان ۹۵ درصد:</p>
+<pre><code>$ java QueueSim.java
+ rho |  M/D/1 sim        theory |  M/M/1 sim        theory
+0.30 |  0.214 ± 0.000   0.214 |  0.429 ± 0.001   0.429
+0.50 |  0.500 ± 0.001   0.500 |  1.000 ± 0.003   1.000
+0.70 |  1.169 ± 0.002   1.167 |  2.333 ± 0.013   2.333
+0.80 |  1.999 ± 0.007   2.000 |  4.007 ± 0.028   4.000
+0.90 |  4.482 ± 0.041   4.500 |  9.020 ± 0.111   9.000</code></pre>
+<p>عددها ضریبی از زمان ارسال یک بسته‌اند و پاسخ تمرین‌های <bdi dir="ltr">P14</bdi> و <bdi dir="ltr">P15</bdi> را تأیید می‌کنند. ببینید بازهٔ اطمینان با نزدیک شدن شدت به ۱ چطور پهن می‌شود؛ نزدیک اشباع باید خیلی بیشتر اجرا بگیرید.</p>
+<p>دو، <a href="../labs/ch01/PacketPair.java"><code>PacketPair.java</code></a>: روش جفت بستهٔ تمرین <bdi dir="ltr">P23</bdi>. بدون نگاه کردن به <a href="../labs/ch01/net.sh"><code>net.sh</code></a> نرخ پیوند وسط را از فاصلهٔ رسیدن دو بسته درمی‌آورد:</p>
+<pre><code>lab# ip netns exec h2 java PacketPair.java receive 9000 &amp;
+lab# ip netns exec h1 java PacketPair.java send 203.0.113.10 9000
+pairs=21  min=0.989  median=1.001  max=1.019 Mbps</code></pre>
+<p>مقدار واقعی یک مگابیت بر ثانیه است. کار شما: با <a href="../labs/ch01/load.py"><code>load.py</code></a> ترافیک رقیب بگذارید و ببینید تخمین کی و چرا خراب می‌شود. من با شدت ۰٫۳ هنوز ۱٫۰۰۵ گرفتم. برای جواب کامل مقالهٔ دوورولیس (Dovrolis) را در <a href="#papers">فهرست مقاله‌ها</a> بخوانید.</p>
+</section>
+<section data-track="lab">
+<h3>پروژهٔ فصل: گزارش سلامت اینترنت من</h3>
+<p>یک هفته، روزی سه بار در ساعت‌های ثابت، به سه مقصد در سه فاصلهٔ متفاوت <code>ping</code> بیست‌تایی و یک <code>traceroute</code> بگیرید. برنامهٔ کوچکی بنویسید که نتیجه را در یک فایل CSV ذخیره کند. گزارش چهار صفحه‌ای شما باید به این‌ها جواب بدهد:</p>
+<ol>
+<li>کمینهٔ تأخیر هر مقصد به حداقل نظری، یعنی دو برابر فاصله تقسیم بر <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi>، چقدر نزدیک است؟</li>
+<li>کدام ساعت‌ها اختلاف میانگین و کمینه زیاد می‌شود و این به کدام یک از چهار تأخیر برمی‌گردد؟</li>
+<li>مسیر در طول هفته عوض شد؟</li>
+<li>اگر فقط می‌توانستید یک چیز را در اتصال خانه عوض کنید، کدام را عوض می‌کردید و چند میلی‌ثانیه سود داشت؟</li>
+</ol>
+<p>نمره: داده و برنامه ۳۰، تحلیل چهار تأخیر ۴۰، نمودار ۱۵، نتیجه‌گیری عددی ۱۵. پیش از تحویل، نشانی IP خانهٔ خودتان را از خروجی‌ها پاک کنید.</p>
+</section>
+
+<h2 id="roadmap">نقشهٔ راه عملی: از نتورک‌پلاس تا شبکهٔ پیشرفته</h2>
+<p>هیچ‌کدام از دو کتاب راه شغلی نشان نمی‌دهد. کوروس نزدیک‌ترین چیز به نقشه را در جمله‌ای می‌گوید که تسلط بر شبکه یعنی فهمیدن چیستی، چرایی و چگونگی پروتکل‌ها:</p>
+<blockquote class="cite"><p lang="en" dir="ltr">Mastering the field of computer networking is equivalent to understanding the what, why, and how of networking protocols.</p><footer>کوروس، بخش <bdi dir="ltr">1.1.3</bdi>، صفحهٔ ۳۳</footer></blockquote>
+<p>به نظر من دانشگاه «چرا» را خوب یاد می‌دهد و مدرک‌های صنعتی «چگونه» را. هر کدام بدون دیگری ناقص است، چرا که تنظیم‌کردن بدون فهم با اولین خطای عجیب گیر می‌کند و فهم بدون تنظیم‌کردن در مصاحبهٔ کار. من مسیر را این‌طور پیشنهاد می‌کنم:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">پله</th><th scope="col">چه یاد می‌گیرید</th><th scope="col">فصل‌های این کتاب</th><th scope="col">کار عملی که باید از پسش بربیایید</th></tr></thead>
+<tbody>
+<tr><td>۱. پایه، در حد <bdi dir="ltr">Network+</bdi></td><td>OSI، درگاه‌ها، کابل، زیرشبکه، عیب‌یابی</td><td>۱ تا ۴، ۶ و ۸</td><td>شبکهٔ یک دفتر کوچک را روی کاغذ طراحی و زیرشبکه‌بندی کنید</td></tr>
+<tr><td>۲. مسیریابی و سوئیچینگ، در حد CCNA</td><td>VLAN، درخت پوشا، OSPF، ACL، NAT</td><td>۴، ۵، ۶</td><td>سه روتر و دو سوئیچ را در GNS3 یا Packet Tracer راه بیندازید</td></tr>
+<tr><td>۳. لینوکس و خودکارسازی</td><td>فضای نام، <code>tc</code>، FRRouting، پایتون، Ansible</td><td>۲، ۳، ۵</td><td>کارگاه همین فصل را با یک اسکریپت برای ده گره بسازید</td></tr>
+<tr><td>۴. شبکهٔ پیشرفته</td><td>BGP، MPLS، مرکز داده، SDN، کیفیت سرویس</td><td>۵</td><td>دو سامانهٔ خودگردان با BGP در فضای نام وصل کنید</td></tr>
+<tr><td>۵. شاخهٔ امنیت</td><td>رمزنگاری کاربردی، TLS، فایروال، تشخیص نفوذ، پاسخ به رخداد</td><td>۹</td><td>ترافیک آزمایشگاه خودتان را ضبط و یک رفتار غیرعادی را گزارش کنید</td></tr>
+<tr><td>۶. پژوهش</td><td>خواندن مقاله، شبیه‌سازی، بازتولید نتیجه</td><td>بخش‌های ارشد</td><td>نتیجهٔ یک نمودار از یکی از <a href="#papers">مقاله‌های این فصل</a> را دوباره بسازید</td></tr>
+</tbody></table></div>
+<section data-track="bsc">
+<h3>آزمون <bdi dir="ltr">Network+</bdi> چه می‌خواهد</h3>
+<p>نسخهٔ فعلی با کد <bdi dir="ltr">N10-009</bdi> پنج بخش دارد: مفاهیم شبکه ۲۳ درصد، پیاده‌سازی ۲۰، بهره‌برداری ۱۹، امنیت ۱۴ و عیب‌یابی ۲۴. عیب‌یابی از همه سنگین‌تر است. پس فقط خواندن کافی نیست؛ هر هفته یک چیز را در شبکهٔ کارگاه عمداً خراب کنید و مثل یک آدم بی‌خبر دنبالش بگردید. بخش بزرگی از مفاهیم ۲۳ درصدی همین فصل است: مدل OSI، رسانه‌ها، انواع شبکه و توپولوژی.</p>
+<p>اگر سراغ CCNA می‌روید، حواستان به تاریخ باشد. آخرین روز آزمون نسخهٔ <bdi dir="ltr">1.1</bdi> دوم فوریهٔ ۲۰۲۷ است و از سوم فوریه نسخهٔ <bdi dir="ltr">2.0</bdi> می‌آید: زیرساخت و اتصال ۲۵ درصد، سوئیچینگ ۲۵، مسیریابی ۲۰، سرویس و امنیت ۲۰ و بخش تازهٔ هوش مصنوعی و مدیریت شبکه ۱۰.</p>
+</section>
+<section data-track="msc">
+<h3>مدرک یا مقاله؟</h3>
+<p>برای ارشد، پلهٔ ۱ و ۲ را پیش‌نیاز بگیرید، نه هدف. وقت اصلی را روی پله‌های ۳ و ۴ بگذارید، چون ابزار پژوهش شبکه همان‌هاست. یک عادت خوب: هر هفته یک مقاله، و فقط سه سؤال. چه فرضی کرده؟ با چه باری سنجیده؟ اگر آن فرض غلط باشد نتیجه چه می‌شود؟</p>
+</section>
+<section data-track="lab">
+<h3>از شبکه به امنیت، بی‌دردسر</h3>
+<p>خیلی از شما به امنیت و «هک» علاقه دارید. راه سالمش از دفاع می‌گذرد. شروع کنید با خواندن ترافیک سالم، چون تا ندانید عادی چیست، غیرعادی را نمی‌بینید. بعد یک محیط بسته بسازید، یک سرویس آسیب‌پذیر آموزشی در آن بگذارید و هر آزمایش را با دو جمله ثبت کنید: چه دیدم، و اگر مدیر این شبکه بودم چطور جلویش را می‌گرفتم. مسابقه‌های فتح پرچم (CTF) هم محیط قانونی خوبی برای تمرین‌اند.</p>
+</section>
+
+<h2 id="checklist">آخر این فصل چه باید بلد باشید</h2>
+<section data-track="bsc">
+<h3>کارشناسی</h3>
+<ul>
+<li>تعریف شبکه و پروتکل را بگویید و برای یک پروتکل واقعی پیاده کنید.</li>
+<li>برای هر مسیر چندگامی، جدول ارسال و انتشار بکشید و تأخیر سر به سر را حساب کنید.</li>
+<li>بسته و مدار را با عدد مقایسه کنید.</li>
+<li>بگویید میزبان، روتر و سوئیچ تا کدام لایه را پردازش می‌کنند.</li>
+<li>برای هر حمله بگویید کدام ویژگی امنیتی را می‌زند.</li>
+</ul>
+</section>
+<section data-track="msc">
+<h3>ارشد، علاوه بر بالا</h3>
+<ul>
+<li>انتظار در <bdi dir="ltr">M/M/1</bdi> و <bdi dir="ltr">M/D/1</bdi> را به کار ببرید و بگویید کجا مدل می‌شکند.</li>
+<li>احتمال سرریز مالتی‌پلکس آماری را حساب کنید و فرض استقلال را نقد کنید.</li>
+<li>با استدلال سر به سر بگویید یک قابلیت جایش لبه است یا هسته.</li>
+<li>از حاصل‌ضرب پهنای باند در تأخیر، حداکثر گذردهی یک پنجره را دربیاورید.</li>
+<li>وضعیت یک RFC را پیدا کنید و عدد کتاب را با آن بسنجید.</li>
+</ul>
+</section>
+<section data-track="lab">
+<h3>کارگاه</h3>
+<ul>
+<li>شبکهٔ سه‌پیوندی را از صفر بسازید و آدرس بدهید.</li>
+<li><code>ping</code> و <code>traceroute</code> را تفسیر کنید، نه فقط اجرا.</li>
+<li>در یک قاب ضبط‌شده مرز سرآیندها را با دست پیدا کنید.</li>
+</ul>
+</section>
+
+<h2 id="papers">مقاله‌ها و ژورنال‌های این فصل</h2>
+<p>این بخش بیشتر برای ارشد است. هر دو کتاب پر از ارجاع‌اند ولی نمی‌گویند از کدام شروع کنید. من دوازده مقاله را به ترتیب مبحث‌های فصل چیدم و برای هرکدام یک سؤال گذاشتم تا بی‌هدف نخوانید. کارشناسی‌ها فقط مقالهٔ اول را بخوانند، که معادله ندارد.</p>
+<section data-track="msc">
+<h3>دوازده مقاله، هرکدام با یک سؤال</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">مقاله</th><th scope="col">کجا چاپ شد</th><th scope="col">سؤالی که باید جواب بدهید</th></tr></thead>
+<tbody>
+<tr><td><a href="https://doi.org/10.1145/52325.52336"><bdi dir="ltr">The Design Philosophy of the DARPA Internet Protocols</bdi></a>، Clark</td><td><bdi dir="ltr">ACM SIGCOMM CCR</bdi>، ۱۹۸۸</td><td>چرا امنیت و حسابرسی در اولویت‌های اول نبود؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/357401.357402"><bdi dir="ltr">End-to-End Arguments in System Design</bdi></a>، Saltzer و همکاران</td><td><bdi dir="ltr">ACM TOCS</bdi>، ۱۹۸۴</td><td>کجا پیاده‌سازی در هسته باز هم می‌ارزد؟</td></tr>
+<tr><td><a href="https://doi.org/10.1109/TCOM.1974.1092259"><bdi dir="ltr">A Protocol for Packet Network Intercommunication</bdi></a>، Cerf و Kahn</td><td><bdi dir="ltr">IEEE Trans. on Communications</bdi>، ۱۹۷۴</td><td>آن «TCP» با TCP امروز چه فرقی دارد؟</td></tr>
+<tr><td><a href="https://doi.org/10.1109/90.282603"><bdi dir="ltr">On the Self-Similar Nature of Ethernet Traffic</bdi></a>، Leland و همکاران</td><td><bdi dir="ltr">IEEE/ACM ToN</bdi>، ۱۹۹۴</td><td>چرا فرض پواسون ما خوش‌بینانه است؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/2063176.2063196"><bdi dir="ltr">Bufferbloat</bdi></a>، Gettys و Nichols</td><td><bdi dir="ltr">Communications of the ACM</bdi>، ۲۰۱۲</td><td>چطور حافظهٔ بیشتر شبکه را کندتر کرد؟</td></tr>
+<tr><td><a href="https://doi.org/10.1109/COMST.2014.2375213"><bdi dir="ltr">Reducing Internet Latency: A Survey of Techniques and Their Merits</bdi></a>، Briscoe و همکاران</td><td><bdi dir="ltr">IEEE COMST</bdi>، ۲۰۱۶</td><td>هر روش کدام یک از چهار تأخیر ما را کم می‌کند؟</td></tr>
+<tr><td><a href="https://doi.org/10.1109/TNET.2004.838606"><bdi dir="ltr">Packet-Dispersion Techniques and a Capacity-Estimation Methodology</bdi></a>، Dovrolis و همکاران</td><td><bdi dir="ltr">IEEE/ACM ToN</bdi>، ۲۰۰۴</td><td>ترافیک رقیب جواب <bdi dir="ltr">P23</bdi> را چطور خراب می‌کند؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/2670518.2673876"><bdi dir="ltr">The Internet at the Speed of Light</bdi></a>، Singla و همکاران</td><td><bdi dir="ltr">ACM HotNets</bdi>، ۲۰۱۴</td><td>فاصلهٔ اینترنت واقعی با حد نور از کجا می‌آید؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/1851182.1851194"><bdi dir="ltr">Internet Inter-Domain Traffic</bdi></a>، Labovitz و همکاران</td><td><bdi dir="ltr">ACM SIGCOMM</bdi>، ۲۰۱۰</td><td>هرم ردهٔ ۱ تا دسترسی از کی صاف شد؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/3419394.3423613"><bdi dir="ltr">Cloud Provider Connectivity in the Flat Internet</bdi></a>، Arnold و همکاران</td><td><bdi dir="ltr">ACM IMC</bdi>، ۲۰۲۰</td><td>ابرها چقدر می‌توانند بدون ردهٔ ۱ سر کنند؟</td></tr>
+<tr><td><a href="https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis"><bdi dir="ltr">Understanding the Mirai Botnet</bdi></a>، Antonakakis و همکاران</td><td><bdi dir="ltr">USENIX Security</bdi>، ۲۰۱۷</td><td>چه چیزی از RustDuck در بخش خبرها تکرار همین است؟</td></tr>
+<tr><td><a href="https://doi.org/10.1145/3589334.3645328"><bdi dir="ltr">A Multifaceted Look at Starlink Performance</bdi></a>، Mohan و همکاران</td><td><bdi dir="ltr">ACM Web Conference</bdi>، ۲۰۲۴</td><td>بازآرایی هر ۱۵ ثانیه با تأخیر چه می‌کند؟</td></tr>
+</tbody></table></div>
+<p>ماهواره‌های مدار پایین موضوع داغی برای پایان‌نامه است. دو کار تازه‌تر: <a href="https://doi.org/10.1145/3748749.3749090"><bdi dir="ltr">A Detailed Characterization of Starlink One-way Delay</bdi></a> در کارگاه <bdi dir="ltr">LEO-NET</bdi> سال ۲۰۲۵، با بیش از ۵۰۰ میلیون بستهٔ کاوش و دادهٔ باز، و <a href="https://doi.org/10.1109/INFOCOM59046.2026.11571358"><bdi dir="ltr">A Large-Scale IPv6-Based Measurement of the Starlink Network</bdi></a> در <bdi dir="ltr">INFOCOM 2026</bdi>.</p>
+<h3>کجا دنبال مقاله بگردم</h3>
+<ul>
+<li>ژورنال: <bdi dir="ltr">IEEE Transactions on Networking</bdi> (تا چند وقت پیش نامش <bdi dir="ltr">IEEE/ACM Transactions on Networking</bdi> بود)، <bdi dir="ltr">IEEE Communications Surveys &amp; Tutorials</bdi> برای مقالهٔ مروری، <bdi dir="ltr">IEEE JSAC</bdi>، <bdi dir="ltr">Computer Networks</bdi> از Elsevier، و <bdi dir="ltr">ACM SIGCOMM Computer Communication Review</bdi>.</li>
+<li>کنفرانس: در شبکه بسیاری از کارهای اول در کنفرانس چاپ می‌شود. SIGCOMM و NSDI برای سیستم، IMC برای اندازه‌گیری، CoNEXT و INFOCOM، و HotNets برای ایدهٔ خام.</li>
+<li>امنیت شبکه: <bdi dir="ltr">USENIX Security</bdi>، NDSS، <bdi dir="ltr">IEEE S&amp;P</bdi> و <bdi dir="ltr">ACM CCS</bdi>.</li>
+</ul>
+<p>پیش از فرستادن مقاله به ژورنالی که نمی‌شناسید، نامش را در فهرست نشریه‌های معتبر دانشگاه خودتان ببینید. نام‌های شبیه به ژورنال‌های معروف زیاد است.</p>
+<h3>تکلیف: یک صفحه نقد</h3>
+<p>یکی از دوازده مقاله را انتخاب کنید و در یک صفحه بنویسید: ادعای اصلی در یک جمله، فرض‌ها، بار و دادهٔ آزمایش، یک نتیجه که قانعتان کرد، یک نتیجه که نکرد، و یک آزمایش که در شبکهٔ کارگاه ما می‌شود تکرار کرد. برای مقالهٔ <bdi dir="ltr">Bufferbloat</bdi> این آخری آماده است: <code>limit 20</code> را در <a href="../labs/ch01/net.sh"><code>net.sh</code></a> به ۲۰۰ تغییر دهید و گام ۳ را با شدت ۱٫۲ دوباره اجرا کنید. در اجرای من میانگین <code>ping</code> از ۱۴۵ میلی‌ثانیه به ۱۵۶۷ میلی‌ثانیه رسید و بسته‌ها باز هم گم می‌شدند.</p>
+</section>
+
+<h2 id="exercises-kurose">تمرین‌های کوروس، همراه با حل</h2>
+<p>همهٔ تمرین‌های پایان فصل اول هر دو کتاب را این‌جا حل کرده‌ام. صورت سؤال‌ها را با زبان خودم و کوتاه نوشته‌ام؛ شماره و صفحهٔ PDF کنارش هست تا متن اصلی را هم ببینید. اول خودتان حل کنید، بعد پاسخ را باز کنید. همهٔ عددها را جداگانه با برنامه هم حساب کرده‌ام.</p>
+
+<section data-track="exercise">
+<h3>لبه، سرویس و پروتکل</h3>
+<div class="ex" id="kr1">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R1</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>میزبان با سیستم پایانی چه فرقی دارد؟ چند نوع سیستم پایانی نام ببرید. کارساز وب هم جزو آن‌هاست؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>فرقی ندارند و در این درس به یک معنا هستند. «پایانی» به جایش در لبهٔ شبکه اشاره دارد و «میزبان» به این‌که برنامه روی آن اجرا می‌شود. لپ‌تاپ، گوشی، تلویزیون هوشمند، حسگر و کارساز نمونه‌اند. کارساز وب هم سیستم پایانی است، چون برنامه روی آن اجرا می‌شود و بستهٔ دیگران را هدایت نمی‌کند.</p>
+</details>
+</div>
+<div class="ex" id="kr2">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R2</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>از یک دستیار هوش مصنوعی بخواهید پروتکل دیپلماتیک را توضیح بدهد و آن را با پروتکل شبکه مقایسه کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>جواب دستیار هر بار فرق می‌کند، پس چیزی که نمره دارد مقایسهٔ شماست. پروتکل دیپلماتیک قاعده‌های رسمی رفتار نمایندگان کشورهاست: چه کسی اول دست بدهد، ترتیب نشستن چیست، نامه با چه عنوانی نوشته شود. سه جزء تعریف کوروس در آن پیداست: قالب (متن نامه و عنوان‌ها)، ترتیب (چه کسی اول) و کنش (در برابر هر پیام چه باید کرد). فرقش این است که آدم می‌تواند بی‌نظمی کوچک را ببخشد، ولی برنامه اگر یک بیت جابه‌جا ببیند پیام را دور می‌اندازد.</p>
+</details>
+</div>
+<div class="ex" id="kr3">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R3</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>چرا استاندارد برای پروتکل مهم است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>چون دو طرف ارتباط را دو شرکت جدا می‌سازند. استاندارد باعث می‌شود بدون هماهنگی قبلی با هم کار کنند. سود دومش رقابت است؛ وقتی محصول هر شرکت با بقیه کار کند، مشتری گیر یک سازنده نمی‌افتد و قیمت پایین می‌آید.</p>
+</details>
+</div>
+<div class="ex" id="kr4">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R4</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>چهار فناوری دسترسی نام ببرید و بگویید خانگی است، سازمانی یا بی‌سیم گسترده.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>DSL خانگی، کابل HFC خانگی، Ethernet سازمانی (و امروز خانگی هم)، 4G و 5G بی‌سیم گسترده. FTTH را هم می‌شود خانگی نوشت. WiFi در هر دو محیط خانه و سازمان هست ولی گسترده نیست.</p>
+</details>
+</div>
+<div class="ex" id="kr5">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R5</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>نرخ ارسال در HFC اختصاصی است یا مشترک؟ در کانال پایین‌سو (Downstream) برخورد رخ می‌دهد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>مشترک است. همهٔ خانه‌های یک محله روی یک کانال‌اند. در پایین‌سو برخورد نداریم، چون فقط یک فرستنده هست: تجهیزات سر شبکه (CMTS). یک فرستنده با خودش برخورد نمی‌کند. برخورد در بالاسو ممکن است، چون خانه‌های زیادی هم‌زمان می‌خواهند بفرستند.</p>
+</details>
+</div>
+<div class="ex" id="kr6">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R6</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>فناوری‌های دسترسی خانگی شهر خودتان را با نرخ دریافت، نرخ ارسال و قیمت ماهانه فهرست کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>جواب به شهر شما بستگی دارد. جدولی با این ستون‌ها بسازید: فناوری، دریافت، ارسال، قیمت، حجم مجاز، و نرخ واقعی که خودتان اندازه گرفته‌اید. ستون آخر را جا نیندازید. نرخ تبلیغ‌شده بیشترین مقدار است و «تا» اولش نوشته شده. سپس نسبت قیمت به هر مگابیت را حساب کنید و بگویید گلوگاه خانهٔ شما خط دسترسی است یا WiFi.</p>
+</details>
+</div>
+<div class="ex" id="kr7">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R7</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>نرخ ارسال LANهای Ethernet چقدر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>نرخ‌های رایج <bdi dir="ltr">100 Mbps</bdi>، <bdi dir="ltr">1 Gbps</bdi> و <bdi dir="ltr">10 Gbps</bdi> است. کوروس برای کاربر ۱۰۰ مگابیت تا ده‌ها گیگابیت می‌گوید <span class="ref">(کوروس، ص ۳۹)</span>. در مرکز داده نرخ‌های ۱۰۰ گیگابیت و بالاتر هم هست.</p>
+</details>
+</div>
+<div class="ex" id="kr8">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R8</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>Ethernet روی چه رسانه‌هایی کار می‌کند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>زوج به‌هم‌تابیدهٔ مسی و فیبر نوری، امروز. نسخهٔ اولیه روی کابل کواکسیال بود. این مثال خوبی برای لایه‌بندی است: قاب Ethernet تقریباً همان مانده و فقط لایهٔ فیزیکی زیرش عوض شده است.</p>
+</details>
+</div>
+<div class="ex" id="kr9">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R9</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>برای HFC، DSL، FTTH، بی‌سیم ثابت و ماهوارهٔ LEO بازهٔ نرخ بنویسید و بگویید مشترک است یا اختصاصی.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<ul>
+<li>HFC: دریافت تا <bdi dir="ltr">1.2 Gbps</bdi> و ارسال تا <bdi dir="ltr">100 Mbps</bdi> با <bdi dir="ltr">DOCSIS 3.0</bdi>. مشترک.</li>
+<li>DSL: تا <bdi dir="ltr">1 Gbps</bdi> دریافت و <bdi dir="ltr">500 Mbps</bdi> ارسال در تازه‌ترین استاندارد و فاصلهٔ کوتاه؛ در عمل بیشتر ده‌ها مگابیت. خط تا DSLAM اختصاصی است.</li>
+<li>FTTH: در حد گیگابیت. با PON فیبر میان خانه‌ها مشترک است؛ با فیبر مستقیم اختصاصی.</li>
+<li>بی‌سیم ثابت: ده‌ها تا صدها مگابیت، بسته به باند و فاصله. مشترک.</li>
+<li>LEO: معمولاً ده‌ها تا چند صد مگابیت. مشترک میان کاربران یک پرتو.</li>
+</ul>
+<p>برای دو مورد آخر کوروس عدد نمی‌دهد؛ این بازه‌ها تقریبی‌اند و باید با تعرفهٔ روز اپراتور بسنجید.</p>
+</details>
+</div>
+<div class="ex" id="kr10">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R10</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>رایج‌ترین دسترسی‌های بی‌سیم امروز را توصیف و مقایسه کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>دو خانوادهٔ اصلی داریم. WiFi بردی در حد چند ده متر دارد، در طیف بدون پروانه کار می‌کند، نصبش با خود شماست و بیرون ساختمان قطع می‌شود. شبکهٔ سلولی 4G و 5G برد چند کیلومتری تا ده‌ها کیلومتری دارد، طیفش پروانه‌دار است، جابه‌جایی را بدون قطع مدیریت می‌کند و بر اساس حجم پول می‌گیرد. برای پوشش خانه WiFi ارزان‌تر و معمولاً تندتر است؛ برای آدم در حرکت، سلولی تنها انتخاب جدی است.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>هسته: بسته، مدار و ساختار اینترنت</h3>
+<div class="ex" id="kr11">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R11</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>بین فرستنده و گیرنده دقیقاً یک سوئیچ بسته‌ای هست. نرخ پیوند اول <bdi dir="ltr" class="nb">R<sub>1</sub></bdi> و دوم <bdi dir="ltr" class="nb">R<sub>2</sub></bdi> است. با ذخیره و ارسال، بستهٔ <i>L</i> بیتی چقدر طول می‌کشد؟ صف، انتشار و پردازش را نادیده بگیرید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بسته باید دو بار کامل روی سیم برود. بار اول <bdi dir="ltr" class="nb">L/R<sub>1</sub></bdi> و بار دوم <bdi dir="ltr" class="nb">L/R<sub>2</sub></bdi>:</p>
+<p class="eq"><i>d</i> = <i>L</i>/<i>R</i><sub>1</sub> + <i>L</i>/<i>R</i><sub>2</sub></p>
+<p>خطای رایج: جمع کردن نرخ‌ها یا گرفتن کمینه. کمینه برای گذردهی است، نه تأخیر یک بسته.</p>
+</details>
+</div>
+<div class="ex" id="kr12">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R12</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>مدار نسبت به بسته چه مزیتی دارد؟ TDM نسبت به FDM چه مزیتی دارد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>مدار منبع را رزرو می‌کند، پس نرخ ثابت تضمین‌شده و تأخیر بدون نوسان صف می‌دهد. FDM برای هر مدار فیلتر آنالوگ دقیق لازم دارد تا باندها قاطی نشوند. TDM با سخت‌افزار دیجیتال ساده‌تر پیاده می‌شود و تقسیم نامساوی هم آسان است: به یک مدار دو شکاف می‌دهید.</p>
+</details>
+</div>
+<div class="ex" id="kr13">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R13</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>کاربرها پیوندی <bdi dir="ltr">2 Mbps</bdi> را شریک‌اند. هر کاربر هنگام ارسال پیوسته <bdi dir="ltr">1 Mbps</bdi> می‌فرستد ولی فقط ۲۰ درصد وقت‌ها فعال است. الف) با مدار چند کاربر؟ ب) با بسته، چرا با دو کاربر صف نداریم و با سه کاربر داریم؟ پ) احتمال فعال بودن یک کاربر؟ ت) با سه کاربر، احتمال ارسال هم‌زمان هر سه و کسر زمانی که صف رشد می‌کند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">2/1 = 2</bdi> کاربر.</p>
+<p>ب) دو کاربر حداکثر <bdi dir="ltr">2 Mbps</bdi> می‌فرستند که برابر ظرفیت است. سه کاربر <bdi dir="ltr">3 Mbps</bdi> می‌فرستند و هر ثانیه یک مگابیت در صف جمع می‌شود.</p>
+<p>پ) ۰٫۲.</p>
+<p>ت) <bdi dir="ltr" class="nb">0.2<sup>3</sup> = 0.008</bdi>. صف فقط وقتی رشد می‌کند که هر سه فعال باشند، پس در ۰٫۸ درصد زمان‌ها.</p>
+</details>
+</div>
+<div class="ex" id="kr14">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R14</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>چرا دو ISP هم‌رده با هم همتا می‌شوند؟ IXP از کجا پول درمی‌آورد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>با همتایی ترافیک بین خودشان از راه تأمین‌کنندهٔ بالادست رد نمی‌شود، پس پول ترانزیت نمی‌دهند و تأخیر هم کمتر می‌شود. IXP از شبکه‌های عضو حق عضویت و اجارهٔ پورت می‌گیرد؛ معمولاً هر چه پورت تندتر باشد گران‌تر است.</p>
+</details>
+</div>
+<div class="ex" id="kr15">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R15</bdi></b> <span class="ref">ص ۸۴</span></p>
+<p>شبکهٔ Google را توصیف کنید. چرا تولیدکنندهٔ محتوا شبکهٔ خودش را می‌سازد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>مرکزهای دادهٔ بزرگ در چند قاره، به‌علاوهٔ مرکزهای کوچک‌تر که اغلب داخل IXP هستند، با شبکهٔ خصوصی TCP/IP به هم وصل‌اند. این شبکه فقط ترافیک خود Google را می‌برد و تا بشود مستقیم و بی‌پول به ISPهای پایین‌دست وصل می‌شود <span class="ref">(کوروس، ص ۵۴)</span>. دو انگیزه دارد: پرداخت کمتر به ISPهای بالادست، و کنترل بیشتر روی کیفیتی که به کاربر می‌رسد.</p>
+</details>
+</div>
+<div class="ex" id="kr20">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R20</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>سیستم A فایل بزرگی را برای B می‌فرستد. چطور از فایل بسته می‌سازد؟ روتر با کدام اطلاعات بسته، پیوند خروجی را پیدا می‌کند؟ چرا این کار شبیه پرسیدن راه در سفر بین‌شهری است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>A فایل را به تکه‌هایی می‌شکند و به هر تکه سرآیند می‌زند که نشانی مقصد هم در آن هست. روتر نشانی IP مقصد را در جدول هدایت خود جست‌وجو می‌کند و پیوند خروجی را می‌گیرد. تشبیه: راننده نقشهٔ کامل ندارد. در هر شهر مقصدش را می‌گوید و فقط راه تا شهر بعدی را می‌پرسد. روتر هم فقط گام بعدی را می‌داند، نه کل مسیر را.</p>
+</details>
+</div>
+<div class="ex" id="kp1">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P1</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>یک پروتکل کاربردی بین خودپرداز و کامپیوتر بانک طراحی کنید: بررسی کارت و رمز، پرسیدن موجودی، برداشت. حالت موجودی ناکافی را هم پوشش بدهید و فرض‌هایتان دربارهٔ سرویس انتقال را بنویسید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>فرض: سرویس انتقال مطمئن و ترتیب‌دار است و کانال رمز شده است. پیام‌ها متنی‌اند.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">از خودپرداز به بانک</th><th scope="col">معنا</th></tr></thead>
+<tbody><tr><td><code>HELLO card</code></td><td>کارت وارد شد</td></tr><tr><td><code>PIN value</code></td><td>رمز</td></tr><tr><td><code>BALANCE</code></td><td>موجودی را بگو</td></tr><tr><td><code>WITHDRAW id amount</code></td><td>برداشت با شمارهٔ تراکنش یکتا</td></tr><tr><td><code>DONE id</code></td><td>پول تحویل شد</td></tr><tr><td><code>BYE</code></td><td>پایان</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">از بانک به خودپرداز</th><th scope="col">کنش خودپرداز</th></tr></thead>
+<tbody><tr><td><code>ASKPIN</code></td><td>رمز را بپرس</td></tr><tr><td><code>OK</code></td><td>منوی عملیات را نشان بده یا پول بده</td></tr><tr><td><code>ERR pin</code></td><td>دوباره بپرس؛ بعد از سه بار کارت را نگه دار</td></tr><tr><td><code>ERR funds</code></td><td>پیام موجودی ناکافی؛ پولی نده</td></tr><tr><td><code>AMOUNT n</code></td><td>موجودی را نشان بده</td></tr></tbody></table></div>
+<p>برداشت ساده: <code>HELLO</code>، <code>ASKPIN</code>، <code>PIN</code>، <code>OK</code>، <code>WITHDRAW 17 100</code>، <code>OK</code>، تحویل پول، <code>DONE 17</code>، <code>BYE</code>.</p>
+<p>نکتهٔ سخت سؤال شمارهٔ تراکنش است. اگر ارتباط بعد از <code>WITHDRAW</code> قطع شود، خودپرداز همان شماره را دوباره می‌فرستد و بانک می‌فهمد درخواست تکراری است و دو بار از حساب کم نمی‌کند. اگر <code>DONE</code> نرسد، بانک تراکنش را باز نگه می‌دارد تا بعداً تسویه شود. پیاده‌سازی کاملش با Java در <a href="../labs/ch01/Atm.java"><code>labs/ch01/Atm.java</code></a> است و در <a href="#lab">کارگاه فصل</a> اجرا و شنودش می‌کنیم.</p>
+</details>
+</div>
+<div class="ex" id="kp2">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P2</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>معادلهٔ <bdi dir="ltr">1.1</bdi> برای یک بسته روی <i>N</i> پیوند است. آن را برای <i>P</i> بستهٔ پشت سر هم تعمیم بدهید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بستهٔ اول در زمان <bdi dir="ltr" class="nb">N·L/R</bdi> می‌رسد. در همان لحظه بستهٔ دوم کامل در آخرین روتر است و <bdi dir="ltr" class="nb">L/R</bdi> بعد می‌رسد. هر بستهٔ بعدی هم <bdi dir="ltr" class="nb">L/R</bdi> فاصله دارد. پس:</p>
+<p class="eq"><i>d</i> = <i>N</i>·<i>L</i>/<i>R</i> + (<i>P</i> − 1)·<i>L</i>/<i>R</i> = (<i>N</i> + <i>P</i> − 1)·<i>L</i>/<i>R</i></p>
+<p>بررسی: با <bdi dir="ltr" class="nb">N=2</bdi> و <bdi dir="ltr" class="nb">P=3</bdi> همان <bdi dir="ltr" class="nb">4L/R</bdi> شکل درس درمی‌آید.</p>
+</details>
+</div>
+<div class="ex" id="kp3">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P3</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>برنامه‌ای مدت زیادی با نرخ ثابت داده می‌فرستد. الف) بسته مناسب‌تر است یا مدار؟ ب) اگر فقط همین برنامه‌ها روی شبکهٔ بسته‌ای باشند و مجموع نرخشان از ظرفیت همهٔ پیوندها کمتر باشد، کنترل ازدحام لازم است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) مدار. نرخ ثابت است، پس ظرفیت رزروشده هدر نمی‌رود؛ جلسه هم طولانی است، پس هزینهٔ برقراری مدار در کل زمان گم می‌شود.</p>
+<p>ب) خیر. حتی وقتی همه هم‌زمان می‌فرستند، مجموعشان از هر پیوند کمتر است. ممکن است برخورد لحظه‌ای بسته‌ها صف کوتاهی بسازد ولی صف بی‌مهار رشد نمی‌کند.</p>
+</details>
+</div>
+<div class="ex" id="kp4">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P4</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>چهار سوئیچ A، B، C و D در یک حلقه‌اند و هر پیوند چهار مدار دارد. الف) بیشترین تعداد اتصال هم‌زمان؟ ب) اگر همه بین A و C باشند؟ پ) چهار اتصال بین A و C و چهار اتصال بین B و D جا می‌شود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) ۱۶. اگر هر اتصال فقط یک پیوند بخواهد، یعنی بین دو سوئیچ همسایه باشد، چهار پیوند ضربدر چهار مدار.</p>
+<p>ب) ۸. چهار تا از راه B و چهار تا از راه D.</p>
+<p>پ) بله. دو اتصال A به C را از راه B و دو تا را از راه D ببرید. دو اتصال B به D را از راه A و دو تا را از راه C. هر پیوند دقیقاً چهار اتصال می‌گیرد: مثلاً پیوند AB دو تا از دستهٔ اول و دو تا از دستهٔ دوم. هشت اتصال دو‌پیوندی ۱۶ مدار می‌خواهد که درست همهٔ ظرفیت است.</p>
+</details>
+</div>
+<div class="ex" id="kp8">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P8</bdi></b> <span class="ref">ص ۸۷</span></p>
+<p>پیوند <bdi dir="ltr">10 Mbps</bdi>، هر کاربر <bdi dir="ltr">200 kbps</bdi> و ۱۰ درصد وقت‌ها فعال. الف) با مدار چند کاربر؟ ب) احتمال فعال بودن یک کاربر؟ پ) با ۱۲۰ کاربر، احتمال این‌که دقیقاً <i>n</i> نفر فعال باشند؟ ت) احتمال ۵۱ نفر یا بیشتر؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">10<sup>7</sup>/(2×10<sup>5</sup>) = 50</bdi>.</p>
+<p>ب) ۰٫۱.</p>
+<p>پ) توزیع دوجمله‌ای: <bdi dir="ltr">P(n) = C(120,n) · 0.1<sup>n</sup> · 0.9<sup>120−n</sup></bdi></p>
+<p>ت) جمع همین عبارت از ۵۱ تا ۱۲۰. میانگین ۱۲ نفر و انحراف معیار <bdi dir="ltr" class="nb">√(120×0.1×0.9) ≈ 3.29</bdi> است. ۵۱ نفر حدود ۱۲ انحراف معیار بالاتر است. با جمع دقیق <bdi dir="ltr" class="nb">2.1×10<sup>−20</sup></bdi> به دست می‌آید که عملاً صفر است. یعنی روی همین پیوند ۱۲۰ کاربر می‌گذاریم، در حالی که مدار فقط ۵۰ تا جا می‌داد.</p>
+</details>
+</div>
+<div class="ex" id="kp9">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P9</bdi></b> <span class="ref">ص ۸۸</span></p>
+<p>در مثال <bdi dir="ltr">1 Mbps</bdi> درس، پیوند را <bdi dir="ltr">1 Gbps</bdi> بگیرید؛ هر کاربر <bdi dir="ltr">100 kbps</bdi> و <bdi dir="ltr" class="nb">p=0.1</bdi>. الف) بیشترین کاربر با مدار، <i>N</i>؟ ب) با <i>M</i> کاربر بسته‌ای، احتمال فعال بودن بیش از <i>N</i> نفر؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">N = 10<sup>9</sup>/10<sup>5</sup> = 10000</bdi>.</p>
+<p>ب)</p>
+<p class="eq">P = Σ<sub>n=N+1</sub><sup>M</sup> C(<i>M</i>,<i>n</i>) · <i>p<sup>n</sup></i> · (1−<i>p</i>)<sup><i>M</i>−<i>n</i></sup></p>
+<p>چیزی که باید ببینید اثر مقیاس است. با ۹۰٬۰۰۰ کاربر میانگین فعال ۹۰۰۰ و انحراف معیار ۹۰ است، پس ۱۰٬۰۰۰ بیش از ۱۱ انحراف معیار فاصله دارد. پیوند بزرگ‌تر را می‌شود با درصد بالاتری پر کرد.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>تأخیر: مفاهیم و محاسبه</h3>
+<div class="ex" id="kr16">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R16</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>اجزای تأخیر سر به سر در یک مسیر ثابت کدام‌اند؟ کدام ثابت و کدام متغیر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>پردازش، ارسال، انتشار و صف. برای یک بستهٔ مشخص در مسیر ثابت، ارسال و انتشار ثابت‌اند و پردازش تقریباً ثابت. فقط صف از یک بسته به بستهٔ بعدی واقعاً عوض می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="kr17">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R17</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>با ابزار تعاملی ارسال و انتشار، یک ترکیب پیدا کنید که فرستنده پیش از رسیدن اولین بیت تمام کند و یکی که اولین بیت پیش از تمام شدن ارسال برسد.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>به سایت کتاب نیاز ندارید؛ <a href="#tool-link">ابزار همین فصل</a> همان کار را می‌کند. شرط حالت اول <bdi dir="ltr" class="nb">L/R &lt; d/s</bdi> است: مثلاً ۱۵۰۰ بایت، <bdi dir="ltr">100 Mbps</bdi> و ۱۰۰۰ کیلومتر، یعنی ۱۲۰ میکروثانیه در برابر ۵۰۰۰. حالت دوم <bdi dir="ltr" class="nb">L/R &gt; d/s</bdi>: همان بسته با <bdi dir="ltr">1 Mbps</bdi> و ۱۰۰ کیلومتر، یعنی ۱۲ میلی‌ثانیه در برابر ۰٫۵.</p>
+</details>
+</div>
+<div class="ex" id="kr18">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R18</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>بستهٔ ۱۰۰۰ بایتی روی پیوند ۲۵۰۰ کیلومتری با سرعت <bdi dir="ltr" class="nb">2.5×10<sup>8</sup></bdi> متر بر ثانیه و نرخ <bdi dir="ltr">2 Mbps</bdi> چقدر طول می‌کشد تا انتشار یابد؟ فرمول کلی چیست؟ به طول بسته یا نرخ بستگی دارد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">2.5×10<sup>6</sup> / (2.5×10<sup>8</sup>) = 0.01</bdi> ثانیه یعنی ۱۰ میلی‌ثانیه. فرمول کلی <bdi dir="ltr" class="nb">d/s</bdi> است و نه به طول بسته بستگی دارد و نه به نرخ. عدد ۱۰۰۰ بایت و <bdi dir="ltr">2 Mbps</bdi> برای گمراه کردن شماست؛ با آن‌ها تأخیر ارسال درمی‌آید که ۴ میلی‌ثانیه است و سؤال آن را نخواسته.</p>
+</details>
+</div>
+<div class="ex" id="kr19">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R19</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>مسیر A تا B سه پیوند دارد: ۵۰۰ کیلوبیت، ۲ مگابیت و ۱ مگابیت بر ثانیه. الف) گذردهی؟ ب) زمان تقریبی ارسال فایل چهار میلیون بایتی؟ پ) هر دو را با پیوند دوم ۱۰۰ کیلوبیتی تکرار کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) کمینه، یعنی <bdi dir="ltr">500 kbps</bdi>.</p>
+<p>ب) <bdi dir="ltr" class="nb">4×10<sup>6</sup> × 8 / (5×10<sup>5</sup>) = 64</bdi> ثانیه.</p>
+<p>پ) گذردهی <bdi dir="ltr">100 kbps</bdi> و زمان <bdi dir="ltr" class="nb">3.2×10<sup>7</sup>/10<sup>5</sup> = 320</bdi> ثانیه. گلوگاه از پیوند اول به دوم رفت.</p>
+</details>
+</div>
+<div class="ex" id="kr21">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R21</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>در ابزار تعاملی صف و اتلاف، بیشترین نرخ تولید و کمترین نرخ ارسال را بگذارید. شدت ترافیک چقدر است؟ چقدر طول می‌کشد تا اتلاف شروع شود؟ در اجرای دوم همان عدد می‌آید؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در <a href="#tool-queue">ابزار صف این فصل</a> شدت را روی ۱٫۵ بگذارید. هر اجرا با عدد کمی متفاوت سرریز می‌کند، چون زمان ورود بسته‌ها تصادفی است. ولی میانگینش قابل پیش‌بینی است: صف در هر زمان سرویس حدود <bdi dir="ltr" class="nb">ρ−1 = 0.5</bdi> بسته بزرگ‌تر می‌شود، پس صف ۲۰ تایی پس از حدود ۴۰ زمان سرویس پر می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="kp5">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P5</bdi></b> <span class="ref">ص ۸۷</span></p>
+<p>کاروان درس با سرعت ۱۰۰ کیلومتر بر ساعت ۱۷۵ کیلومتر می‌رود؛ از جلوی یک عوارضی شروع می‌کند، از دومی می‌گذرد و درست پس از سومی تمام می‌کند. هر ماشین ۱۲ ثانیه در عوارضی می‌ماند. الف) با ده ماشین؟ ب) با هشت ماشین؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>سه عوارضی داریم و کاروان در هر سه کامل سرویس می‌گیرد. زمان راه <bdi dir="ltr" class="nb">175/100</bdi> ساعت یعنی ۱۰۵ دقیقه است.</p>
+<p>الف) هر عوارضی <bdi dir="ltr" class="nb">10×12 = 120</bdi> ثانیه یعنی ۲ دقیقه. جمع: <bdi dir="ltr" class="nb">105 + 3×2 = 111</bdi> دقیقه.</p>
+<p>ب) هر عوارضی ۹۶ ثانیه. جمع: <bdi dir="ltr" class="nb">105 + 3×1.6 = 109.8</bdi> دقیقه، یعنی ۱۰۹ دقیقه و ۴۸ ثانیه.</p>
+<p>تقسیم ۱۷۵ کیلومتر بین دو تکه مهم نیست، چون زمان راه فقط به جمعش بستگی دارد.</p>
+</details>
+</div>
+<div class="ex" id="kp6">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P6</bdi></b> <span class="ref">ص ۸۷</span></p>
+<p>دو میزبان با یک پیوند به طول <i>m</i> متر، سرعت <i>s</i> و نرخ <i>R</i>؛ بسته <i>L</i> بیت. الف) تأخیر انتشار؟ ب) تأخیر ارسال؟ پ) تأخیر سر به سر؟ ت) در زمان <bdi dir="ltr" class="nb">t = d<sub>trans</sub></bdi> آخرین بیت کجاست؟ ث) اگر انتشار بزرگ‌تر باشد، اولین بیت در آن لحظه کجاست؟ ج) اگر کوچک‌تر باشد؟ چ) با <bdi dir="ltr" class="nb">s=2.5×10<sup>8</sup></bdi>، بستهٔ ۱۵۰۰ بایتی و <bdi dir="ltr">10 Mbps</bdi> چه <i>m</i>ی دو تأخیر را برابر می‌کند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">m/s</bdi>. ب) <bdi dir="ltr" class="nb">L/R</bdi>. پ) <bdi dir="ltr" class="nb">m/s + L/R</bdi>.</p>
+<p>ت) همین لحظه از A بیرون آمده و اول پیوند است.</p>
+<p>ث) هنوز داخل پیوند، در فاصلهٔ <bdi dir="ltr" class="nb">s·L/R</bdi> متری A.</p>
+<p>ج) به B رسیده است.</p>
+<p>چ) <bdi dir="ltr">m = s·L/R = 2.5×10<sup>8</sup> × 12000/10<sup>7</sup> = 300000</bdi> متر، یعنی ۳۰۰ کیلومتر.</p>
+</details>
+</div>
+<div class="ex" id="kp7">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P7</bdi></b> <span class="ref">ص ۸۷</span></p>
+<p>میزبان A صدا را به جریان <bdi dir="ltr">64 kbps</bdi> تبدیل می‌کند، در بسته‌های ۵۶ بایتی می‌گذارد و روی پیوندی با نرخ <bdi dir="ltr">10 Mbps</bdi> و انتشار ۱۰ میلی‌ثانیه می‌فرستد. B با رسیدن کل بسته آن را پخش می‌کند. از ساخته شدن یک بیت تا پخش شدنش چقدر طول می‌کشد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>اولین بیت بسته را دنبال کنید. باید صبر کند تا بسته پر شود: <bdi dir="ltr" class="nb">56×8/64000 = 7</bdi> میلی‌ثانیه. ارسال <bdi dir="ltr" class="nb">448/10<sup>7</sup> = 0.0448</bdi> میلی‌ثانیه و انتشار ۱۰ میلی‌ثانیه. جمع: ۱۷٫۰۴۴۸ میلی‌ثانیه.</p>
+<p>بقیهٔ بیت‌ها هم همین‌قدر تأخیر دارند. آن که دیرتر ساخته شده کمتر برای پر شدن صبر می‌کند ولی دیرتر هم پخش می‌شود. به سهم بسته‌بندی دقت کنید: بستهٔ بزرگ‌تر سربار کمتری دارد ولی تأخیر بسته‌بندی را زیاد می‌کند.</p>
+</details>
+</div>
+<div class="ex" id="kp10">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P10</bdi></b> <span class="ref">ص ۸۸</span></p>
+<p>بستهٔ <i>L</i> بیتی از سه پیوند و دو سوئیچ می‌گذرد. پیوند <i>i</i> طول <bdi dir="ltr" class="nb">d<sub>i</sub></bdi>، سرعت <bdi dir="ltr" class="nb">s<sub>i</sub></bdi> و نرخ <bdi dir="ltr" class="nb">R<sub>i</sub></bdi> دارد و هر سوئیچ <bdi dir="ltr" class="nb">d<sub>proc</sub></bdi> تأخیر می‌دهد. فرمول کلی؟ سپس با ۱۵۰۰ بایت، سرعت <bdi dir="ltr" class="nb">2.5×10<sup>8</sup></bdi>، نرخ <bdi dir="ltr">2.5 Mbps</bdi> برای هر سه، پردازش ۳ میلی‌ثانیه و طول‌های ۵۰۰۰، ۴۰۰۰ و ۱۰۰۰ کیلومتر.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p class="eq"><i>d</i> = Σ<sub>i=1</sub><sup>3</sup> (<i>L</i>/<i>R<sub>i</sub></i> + <i>d<sub>i</sub></i>/<i>s<sub>i</sub></i>) + 2·<i>d</i><sub>proc</sub></p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">جزء</th><th scope="col">محاسبه</th><th scope="col">میلی‌ثانیه</th></tr></thead>
+<tbody><tr><td>ارسال، سه بار</td><td><bdi dir="ltr" class="nb">3 × 12000/(2.5×10<sup>6</sup>)</bdi></td><td>۱۴٫۴</td></tr><tr><td>انتشار</td><td><bdi dir="ltr" class="nb">10<sup>7</sup>/(2.5×10<sup>8</sup>)</bdi></td><td>۴۰</td></tr><tr><td>پردازش، دو بار</td><td><bdi dir="ltr" class="nb">2 × 3</bdi></td><td>۶</td></tr><tr><td>جمع</td><td></td><td>۶۰٫۴</td></tr></tbody></table></div>
+</details>
+</div>
+<div class="ex" id="kp11">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P11</bdi></b> <span class="ref">ص ۸۸</span></p>
+<p>در مسئلهٔ قبل نرخ‌ها برابر، پردازش صفر و سوئیچ گذرا (Cut-Through) است؛ هر بیت را همان لحظه که می‌رسد می‌فرستد. تأخیر سر به سر؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>چون ذخیره‌ای نیست، تأخیر ارسال فقط یک بار حساب می‌شود:</p>
+<p class="eq"><i>d</i> = <i>L</i>/<i>R</i> + Σ <i>d<sub>i</sub></i>/<i>s<sub>i</sub></i> = 4.8 + 40 = 44.8 ms</p>
+<p>در برابر ۵۴٫۴ میلی‌ثانیه برای ذخیره و ارسالِ بدون پردازش. صرفه‌جویی دو تا <bdi dir="ltr" class="nb">L/R</bdi> است، یکی برای هر سوئیچ.</p>
+</details>
+</div>
+<div class="ex" id="kp12">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P12</bdi></b> <span class="ref">ص ۸۸</span></p>
+<p>بسته به سوئیچی می‌رسد؛ یک بسته نصفه ارسال شده و چهار بستهٔ دیگر در صف‌اند. همه ۱۵۰۰ بایتی و نرخ <bdi dir="ltr">2.5 Mbps</bdi>. تأخیر صف چقدر است؟ فرمول کلی با طول <i>L</i>، نرخ <i>R</i>، <i>x</i> بیت ارسال‌شده و <i>n</i> بسته در صف؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>باید ۴٫۵ بسته جلوتر برود: <bdi dir="ltr">4.5 × 12000/(2.5×10<sup>6</sup>) = 21.6</bdi> میلی‌ثانیه. فرمول کلی:</p>
+<p class="eq"><i>d</i><sub>queue</sub> = (<i>nL</i> + (<i>L</i> − <i>x</i>)) / <i>R</i></p>
+<p>تأخیر ارسال خود بسته جزو تأخیر صف نیست.</p>
+</details>
+</div>
+<div class="ex" id="kp13">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P13</bdi></b> <span class="ref">ص ۸۸</span></p>
+<p>الف) <i>N</i> بستهٔ <i>L</i> بیتی هم‌زمان به پیوندی خالی با نرخ <i>R</i> می‌رسند. میانگین تأخیر صف؟ ب) اگر هر <bdi dir="ltr" class="nb">LN/R</bdi> ثانیه یک‌بار <i>N</i> بسته برسد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) بستهٔ <i>n</i>ام منتظر <bdi dir="ltr" class="nb">n−1</bdi> بسته می‌ماند:</p>
+<p class="eq">(1/<i>N</i>) · Σ<sub>n=1</sub><sup>N</sup> (<i>n</i>−1)·<i>L</i>/<i>R</i> = (<i>N</i>−1)·<i>L</i> / (2<i>R</i>)</p>
+<p>ب) همان جواب. فرستادن هر دسته دقیقاً <bdi dir="ltr" class="nb">LN/R</bdi> طول می‌کشد، پس وقتی دستهٔ بعدی می‌رسد صف تازه خالی شده است. شدت ترافیک این‌جا درست ۱ است و صف باز هم منفجر نمی‌شود، چون ورودها منظم‌اند. همین مثال نشان می‌دهد شدت به‌تنهایی کل داستان نیست.</p>
+</details>
+</div>
+<div class="ex" id="kp14">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P14</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>شدت ترافیک <bdi dir="ltr" class="nb">I = La/R</bdi> است و تأخیر صف را <bdi dir="ltr" class="nb">IL/(R(1−I))</bdi> بگیرید. الف) تأخیر کل (صف به‌علاوهٔ ارسال)؟ ب) نمودارش بر حسب <bdi dir="ltr" class="nb">L/R</bdi>؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف)</p>
+<p class="eq"><i>IL</i>/(<i>R</i>(1−<i>I</i>)) + <i>L</i>/<i>R</i> = (<i>L</i>/<i>R</i>) / (1 − <i>I</i>)</p>
+<p>ب) بگذارید <bdi dir="ltr" class="nb">x = L/R</bdi>. چون <bdi dir="ltr" class="nb">I = a·x</bdi>، تأخیر کل می‌شود <bdi dir="ltr" class="nb">x/(1 − ax)</bdi>. از صفر شروع می‌کند، برای <i>x</i> کوچک تقریباً خط <bdi dir="ltr" class="nb">y=x</bdi> است و در <bdi dir="ltr" class="nb">x = 1/a</bdi> مجانب عمودی دارد. مثلاً با <bdi dir="ltr" class="nb">a=100</bdi> بسته در ثانیه: <bdi dir="ltr" class="nb">x=5</bdi> میلی‌ثانیه ۱۰ میلی‌ثانیه تأخیر می‌دهد و <bdi dir="ltr" class="nb">x=9</bdi> میلی‌ثانیه ۹۰ میلی‌ثانیه.</p>
+</details>
+</div>
+<div class="ex" id="kp15">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P15</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>نرخ ورود <i>a</i> و نرخ ارسال <bdi dir="ltr" class="nb">µ</bdi>، هر دو بسته در ثانیه. از مسئلهٔ قبل تأخیر کل را بر حسب این دو بنویسید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">µ = R/L</bdi> پس <bdi dir="ltr" class="nb">L/R = 1/µ</bdi> و <bdi dir="ltr" class="nb">I = a/µ</bdi>:</p>
+<p class="eq">(1/<i>µ</i>) / (1 − <i>a</i>/<i>µ</i>) = 1 / (<i>µ</i> − <i>a</i>)</p>
+<p>این فرمول معروف <bdi dir="ltr">M/M/1</bdi> است و ارزش حفظ کردن دارد. تأخیر را فاصلهٔ ظرفیت و بار تعیین می‌کند. پیوندی با ظرفیت ۱۰۰۰ و بار ۹۰۰ همان تأخیری را دارد که پیوندی با ظرفیت ۲۰۰ و بار ۱۰۰.</p>
+</details>
+</div>
+<div class="ex" id="kp16">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P16</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>فرمول لیتل (Little) می‌گوید <bdi dir="ltr" class="nb">N = a·d</bdi>؛ <i>N</i> میانگین بسته‌های بافر به‌علاوهٔ بستهٔ در حال ارسال، <i>d</i> تأخیر صف به‌علاوهٔ ارسال. بافر به طور میانگین ۱۰۰ بسته دارد، میانگین تأخیر صف ۲۰ میلی‌ثانیه و نرخ پیوند ۱۰۰ بسته در ثانیه است. نرخ ورود چقدر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>روش مورد نظر کتاب: زمان ارسال هر بسته <bdi dir="ltr" class="nb">1/100</bdi> ثانیه یعنی ۱۰ میلی‌ثانیه است. پس <bdi dir="ltr" class="nb">N = 100+1 = 101</bdi> و <bdi dir="ltr" class="nb">d = 20+10 = 30</bdi> میلی‌ثانیه:</p>
+<p class="eq"><i>a</i> = 101 / 0.03 ≈ 3367 packets/s</p>
+<p>ولی به این جواب نگاه کنید. پیوند فقط ۱۰۰ بسته در ثانیه می‌فرستد و ما می‌گوییم ۳۳۶۷ بسته می‌رسد و هیچ‌کدام گم نمی‌شود. چنین حالت پایداری وجود ندارد. داده‌های سؤال با هم نمی‌خوانند: اگر واقعاً ۱۰۰ بسته جلوتر باشد، انتظار باید حدود <bdi dir="ltr" class="nb">100×10</bdi> میلی‌ثانیه یعنی یک ثانیه باشد، نه ۲۰ میلی‌ثانیه.</p>
+<p>نسخهٔ سازگار سؤال: میانگین تأخیر صف ۱ ثانیه و میانگین بستهٔ بافر ۹۹. قانون لیتل را فقط روی صف بنویسید: <bdi dir="ltr" class="nb">a = 99/1 = 99</bdi> بسته در ثانیه که از ۱۰۰ کمتر است و معنا دارد. درس این تمرین برای من همین است: جواب عددی را همیشه با ظرفیت فیزیکی مقایسه کنید.</p>
+</details>
+</div>
+<div class="ex" id="kp17">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P17</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>الف) معادلهٔ <bdi dir="ltr">1.2</bdi> را برای وقتی که پردازش، نرخ و انتشار در هر گام فرق دارد بنویسید. ب) میانگین تأخیر صف هر گره را هم اضافه کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p class="eq"><i>d</i> = Σ<sub>i=1</sub><sup>N</sup> (<i>d</i><sub>proc,i</sub> + <i>L</i>/<i>R<sub>i</sub></i> + <i>d</i><sub>prop,i</sub>)</p>
+<p class="eq"><i>d</i> = Σ<sub>i=1</sub><sup>N</sup> (<i>d</i><sub>proc,i</sub> + <i>d</i><sub>queue,i</sub> + <i>L</i>/<i>R<sub>i</sub></i> + <i>d</i><sub>prop,i</sub>)</p>
+<p>اندیس ۱ خود مبدأ است و <i>N</i> تعداد پیوندهاست، پس <bdi dir="ltr" class="nb">N−1</bdi> روتر داریم.</p>
+</details>
+</div>
+<div class="ex" id="kp18">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P18</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>در سه ساعت متفاوت روز به مقصدی در همان قاره <code>traceroute</code> بگیرید. میانگین و انحراف معیار تأخیر، تعداد روترها، تغییر مسیر و تعداد ISPها را گزارش کنید. بیشترین جهش تأخیر در مرز ISPهاست؟ با مقصدی در قارهٔ دیگر تکرار کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>عدد شما به جای خودتان بستگی دارد، پس روش را می‌گویم. هر بار <code>traceroute -q 10</code> بگیرید تا برای هر گام ده نمونه داشته باشید. میانگین و انحراف معیار گام آخر را حساب کنید. برای شمردن ISP نام روترها را ببینید یا نشانی‌ها را در پایگاه WHOIS بگردید و شمارهٔ سامانهٔ خودگردان (AS) را بنویسید.</p>
+<p>آنچه انتظار دارم ببینید: انحراف معیار در ساعت شلوغ بیشتر است (صف)، کمینه در هر سه ساعت تقریباً یکی است (انتشار)، و بزرگ‌ترین جهش معمولاً روی کابل بین‌قاره‌ای است، نه لزوماً در مرز دو ISP. در نمونهٔ خود کتاب هم از گام ۷ به ۸ تأخیر از حدود ۳ تا ۷ به ۷۷ میلی‌ثانیه می‌پرد <span class="ref">(کوروس، ص ۶۳)</span>، همان‌جا که مسیر از اقیانوس اطلس رد می‌شود.</p>
+<p>دو هشدار: تأخیر گام میانی ممکن است از گام بعدی بیشتر باشد، چون روتر ساختن جواب ICMP را در اولویت پایین می‌گذارد. مسیر برگشت هم ممکن است با مسیر رفت فرق کند.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>گذردهی، اتلاف و حجم پیوند</h3>
+<div class="ex" id="kp19">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P19</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p>قانون متکف ارزش شبکه را متناسب با مربع تعداد کاربر می‌داند. اگر هر کاربر به هر کاربر دیگر یک پیام بفرستد چند پیام می‌شود؟ جواب با قانون جور است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>هر یک از <i>n</i> کاربر <bdi dir="ltr" class="nb">n−1</bdi> پیام می‌فرستد: <bdi dir="ltr" class="nb">n(n−1)</bdi>. برای <i>n</i> بزرگ این تقریباً <bdi dir="ltr" class="nb">n<sup>2</sup></bdi> است، پس با قانون جور درمی‌آید؛ البته فقط اگر ارزش را همان تعداد پیام ممکن بگیریم. نقد این فرض را در بخش کاربردها گفتم.</p>
+</details>
+</div>
+<div class="ex" id="kp20">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P20</bdi></b> <span class="ref">ص ۸۹</span></p>
+<p><i>M</i> جفت کارخواه و کارساز از یک پیوند مشترک با نرخ <i>R</i> می‌گذرند. پیوند هر کارساز <bdi dir="ltr" class="nb">R<sub>s</sub></bdi> و هر کارخواه <bdi dir="ltr" class="nb">R<sub>c</sub></bdi> است. گذردهی هر جفت؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>سهم هر جفت از پیوند مشترک <bdi dir="ltr" class="nb">R/M</bdi> است، پس:</p>
+<p class="eq">min{ <i>R<sub>s</sub></i>, <i>R<sub>c</sub></i>, <i>R</i>/<i>M</i> }</p>
+<p>فرض پنهان: تقسیم عادلانه است. اگر بعضی جفت‌ها به خاطر <bdi dir="ltr" class="nb">R<sub>s</sub></bdi> یا <bdi dir="ltr" class="nb">R<sub>c</sub></bdi> کمتر از سهمشان بگیرند، باقی‌مانده به بقیه می‌رسد؛ این‌جا چون همه یکسان‌اند چنین چیزی پیش نمی‌آید.</p>
+</details>
+</div>
+<div class="ex" id="kp21">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P21</bdi></b> <span class="ref">ص ۹۰</span></p>
+<p>بین کارساز و کارخواه <i>M</i> مسیر جدا هست که هیچ پیوند مشترکی ندارند. مسیر <i>k</i> پیوندهایی با نرخ <bdi dir="ltr" class="nb">R<sub>1</sub><sup>k</sup></bdi> تا <bdi dir="ltr" class="nb">R<sub>N</sub><sup>k</sup></bdi> دارد. بیشترین گذردهی با یک مسیر؟ با همهٔ مسیرها؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>گذردهی مسیر <i>k</i> کمینهٔ پیوندهایش است. با یک مسیر، بهترین مسیر را انتخاب می‌کنید:</p>
+<p class="eq">max<sub>k</sub> min{ <i>R</i><sub>1</sub><sup>k</sup>, …, <i>R<sub>N</sub><sup>k</sup></i> }</p>
+<p>با همهٔ مسیرها کمینه‌ها جمع می‌شود:</p>
+<p class="eq">Σ<sub>k=1</sub><sup>M</sup> min{ <i>R</i><sub>1</sub><sup>k</sup>, …, <i>R<sub>N</sub><sup>k</sup></i> }</p>
+<p>در عمل به پروتکلی نیاز دارید که داده را بین مسیرها تقسیم و در مقصد مرتب کند. نسخهٔ چندمسیرهٔ TCP همین کار را می‌کند (<bdi dir="ltr">RFC 8684</bdi>).</p>
+</details>
+</div>
+<div class="ex" id="kp22">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P22</bdi></b> <span class="ref">ص ۹۰</span></p>
+<p>مسیر <i>N</i> پیوند دارد و هر پیوند مستقل با احتمال <i>p</i> بسته را گم می‌کند. احتمال رسیدن بسته؟ به طور میانگین کارساز چند بار ارسال مجدد می‌کند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بسته باید از همهٔ پیوندها سالم بگذرد: <bdi dir="ltr" class="nb">q = (1−p)<sup>N</sup></bdi>. تعداد کل ارسال‌ها تا اولین موفقیت توزیع هندسی با میانگین <bdi dir="ltr" class="nb">1/q</bdi> دارد. یکی از آن‌ها ارسال اول است، پس ارسال مجدد:</p>
+<p class="eq">1/(1−<i>p</i>)<sup>N</sup> − 1</p>
+<p>با <bdi dir="ltr" class="nb">p=0.01</bdi> و <bdi dir="ltr" class="nb">N=10</bdi>: احتمال رسیدن ۰٫۹۰۴ و میانگین ارسال مجدد ۰٫۱۰۶ است. یک درصد خطا در هر پیوند، در ده پیوند ده درصد شد.</p>
+</details>
+</div>
+<div class="ex" id="kp23">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P23</bdi></b> <span class="ref">ص ۹۰</span></p>
+<p>پیوند اول گلوگاه است (<bdi dir="ltr" class="nb">R<sub>s</sub> &lt; R<sub>c</sub></bdi>). دو بستهٔ <i>L</i> بیتی پشت سر هم می‌فرستیم و ترافیک دیگری نیست. الف) فاصلهٔ رسیدن آخرین بیت دو بسته؟ ب) اگر پیوند دوم گلوگاه باشد، بستهٔ دوم در صفش می‌ماند؟ با چه فاصلهٔ <i>T</i> صف نداریم؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) بستهٔ دوم پس از بستهٔ اول از گلوگاه بیرون می‌آید و پیوند تندتر فاصله را نگه می‌دارد: <bdi dir="ltr" class="nb">L/R<sub>s</sub></bdi>.</p>
+<p>ب) بله. بستهٔ دوم در زمان <bdi dir="ltr" class="nb">2L/R<sub>s</sub> + d<sub>prop</sub></bdi> کامل به پیوند دوم می‌رسد. بستهٔ اول تا <bdi dir="ltr" class="nb">L/R<sub>s</sub> + d<sub>prop</sub> + L/R<sub>c</sub></bdi> مشغول ارسال است. چون <bdi dir="ltr" class="nb">L/R<sub>c</sub> &gt; L/R<sub>s</sub></bdi>، بستهٔ دوم زودتر می‌رسد و منتظر می‌ماند. با فاصلهٔ <i>T</i> باید:</p>
+<p class="eq">2<i>L</i>/<i>R<sub>s</sub></i> + <i>T</i> ≥ <i>L</i>/<i>R<sub>s</sub></i> + <i>L</i>/<i>R<sub>c</sub></i>   ⇒   <i>T</i> ≥ <i>L</i>/<i>R<sub>c</sub></i> − <i>L</i>/<i>R<sub>s</sub></i></p>
+<p>این‌جا <i>T</i> زمانی است که پس از پایان ارسال بستهٔ اول صبر می‌کنیم. از همین ایده برای تخمین نرخ گلوگاه استفاده می‌شود: دو بسته بفرستید، فاصلهٔ رسیدنشان را بسنجید و <bdi dir="ltr" class="nb">L/Δt</bdi> را حساب کنید. نامش روش جفت بسته (Packet Pair) است و برنامهٔ Java آن در <a href="../labs/ch01/PacketPair.java"><code>labs/ch01/PacketPair.java</code></a> روی شبکهٔ کارگاه ۱٫۰۰۱ مگابیت بر ثانیه داد؛ مقدار واقعی ۱ است.</p>
+</details>
+</div>
+<div class="ex" id="kp24">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P24</bdi></b> <span class="ref">ص ۹۰</span></p>
+<p>باید ۵۰ ترابایت داده را فوری از بوستون به لس‌آنجلس برسانید. پیوند اختصاصی <bdi dir="ltr">100 Mbps</bdi> دارید. با پیوند می‌فرستید یا با پست یک‌شبه؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">50×10<sup>12</sup> × 8 / 10<sup>8</sup> = 4×10<sup>6</sup></bdi> ثانیه، یعنی حدود ۴۶٫۳ روز. پست یک‌شبه بی‌رقیب است. گذردهی بسته‌ای که ۲۴ ساعته برسد <bdi dir="ltr" class="nb">4×10<sup>14</sup>/86400 ≈ 4.6</bdi> گیگابیت بر ثانیه است. همین دیسک‌ها برای پیامی یک‌خطی بدترین انتخاب‌اند، چون تأخیرشان یک روز است.</p>
+</details>
+</div>
+<div class="ex" id="kp25">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P25</bdi></b> <span class="ref">ص ۹۰</span></p>
+<p>دو میزبان با فاصلهٔ ۲۰٬۰۰۰ کیلومتر، پیوند مستقیم <bdi dir="ltr">5 Mbps</bdi> و سرعت <bdi dir="ltr" class="nb">2.5×10<sup>8</sup></bdi>. الف) حاصل‌ضرب پهنای باند در تأخیر؟ ب) فایل ۸۰۰٬۰۰۰ بیتی یک‌تکه می‌رود؛ بیشترین بیت هم‌زمان داخل پیوند؟ پ) معنای این حاصل‌ضرب؟ ت) طول یک بیت به متر؟ از زمین فوتبال بلندتر است؟ ث) فرمول کلی طول بیت؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr">d<sub>prop</sub> = 2×10<sup>7</sup>/(2.5×10<sup>8</sup>) = 0.08</bdi> ثانیه؛ <bdi dir="ltr" class="nb">5×10<sup>6</sup> × 0.08 = 400000</bdi> بیت.</p>
+<p>ب) ۴۰۰٬۰۰۰ بیت. فایل بزرگ‌تر از ظرفیت پیوند است، پس پیوند پر می‌شود.</p>
+<p>پ) بیشترین تعداد بیتی که هم‌زمان روی پیوند جا می‌گیرد.</p>
+<p>ت) <bdi dir="ltr" class="nb">2×10<sup>7</sup> / 400000 = 50</bdi> متر. از زمین فوتبال که حدود ۱۰۰ متر است کوتاه‌تر است.</p>
+<p>ث) <bdi dir="ltr" class="nb">m/(R·m/s) = s/R</bdi>. طول پیوند از فرمول حذف می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="kp26">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P26</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>در مسئلهٔ قبل با چه <i>R</i> طول یک بیت برابر کل پیوند می‌شود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr">s/R = m ⇒ R = s/m = 2.5×10<sup>8</sup>/(2×10<sup>7</sup>) = 12.5</bdi> بیت بر ثانیه. یعنی در چنین پیوندی هر لحظه فقط یک بیت روی سیم است.</p>
+</details>
+</div>
+<div class="ex" id="kp27">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P27</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>مسئلهٔ ۲۵ را با <bdi dir="ltr">500 Mbps</bdi> حل کنید: حاصل‌ضرب، بیشترین بیت فایل داخل پیوند، طول بیت.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">5×10<sup>8</sup> × 0.08 = 4×10<sup>7</sup></bdi> بیت.</p>
+<p>ب) حالا پیوند جای ۴۰ میلیون بیت دارد ولی فایل فقط ۸۰۰٬۰۰۰ بیت است، پس بیشترین مقدار ۸۰۰٬۰۰۰ بیت است. کل فایل دو درصد پیوند را پر می‌کند.</p>
+<p>پ) <bdi dir="ltr" class="nb">2.5×10<sup>8</sup>/(5×10<sup>8</sup>) = 0.5</bdi> متر.</p>
+</details>
+</div>
+<div class="ex" id="kp28">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P28</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>در مسئلهٔ ۲۵: الف) فایل یک‌تکه چقدر طول می‌کشد؟ ب) ۲۰ بستهٔ ۴۰٬۰۰۰ بیتی که هر کدام باید تأیید شود و بعد بعدی برود؟ زمان ارسال تأیید ناچیز است. پ) مقایسه کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr">800000/(5×10<sup>6</sup>) + 0.08 = 0.16 + 0.08 = 0.24</bdi> ثانیه.</p>
+<p>ب) هر بسته <bdi dir="ltr" class="nb">0.008 + 2×0.08 = 0.168</bdi> ثانیه؛ بیست بسته ۳٫۳۶ ثانیه.</p>
+<p>پ) ۱۴ برابر کندتر. در روش دوم پیوند بیشتر وقت بیکار است و منتظر تأیید. فصل سوم راه‌حلش را می‌دهد: فرستادن چند بسته بدون انتظار.</p>
+</details>
+</div>
+<div class="ex" id="kp29">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P29</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>پیوند مایکروویو <bdi dir="ltr">10 Mbps</bdi> بین ماهوارهٔ زمین‌ثابت و ایستگاه زمینی، سرعت <bdi dir="ltr" class="nb">2.4×10<sup>8</sup></bdi>. هر دقیقه یک عکس می‌فرستد. الف) تأخیر انتشار؟ ب) حاصل‌ضرب پهنای باند در تأخیر؟ پ) کمترین اندازهٔ عکس برای این‌که پیوند همیشه مشغول باشد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) با ارتفاع ۳۶٬۰۰۰ کیلومتر: <bdi dir="ltr" class="nb">3.6×10<sup>7</sup>/(2.4×10<sup>8</sup>) = 0.15</bdi> ثانیه.</p>
+<p>ب) <bdi dir="ltr" class="nb">10<sup>7</sup> × 0.15 = 1.5×10<sup>6</sup></bdi> بیت.</p>
+<p>پ) باید فرستادن هر عکس دقیقاً یک دقیقه طول بکشد: <bdi dir="ltr" class="nb">x = 10<sup>7</sup> × 60 = 6×10<sup>8</sup></bdi> بیت، یعنی ۷۵ مگابایت. تأخیر انتشار در این قسمت نقشی ندارد، چون شروع و پایان همهٔ عکس‌ها را به یک اندازه عقب می‌برد.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>لایه‌ها و تکه کردن پیام</h3>
+<div class="ex" id="kr22">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R22</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>پنج کاری که یک لایه می‌تواند انجام دهد نام ببرید. ممکن است دو لایه یک کار را انجام بدهند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>کنترل خطا، کنترل جریان، شکستن و سرهم کردن، مالتی‌پلکس کردن و برقراری اتصال. بله، ممکن است. مثلاً WiFi در لایهٔ پیوند و TCP در لایهٔ انتقال هر دو دادهٔ گم‌شده را دوباره می‌فرستند؛ اولی روی یک پیوند و دومی سر به سر.</p>
+</details>
+</div>
+<div class="ex" id="kr23">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R23</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>پنج لایهٔ پشتهٔ اینترنت و مسئولیت اصلی هرکدام؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>کاربرد: پیام بین برنامه‌ها. انتقال: رساندن داده از فرایند به فرایند. شبکه: رساندن داده‌گرام از میزبان به میزبان، از چند شبکه. پیوند: رساندن قاب به گرهٔ کناری. فیزیکی: رساندن بیت روی رسانه.</p>
+</details>
+</div>
+<div class="ex" id="kr24">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R24</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>پیام، قطعه، داده‌گرام و قاب را تعریف کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>همان یک داده است با لباس‌های متفاوت. پیام دادهٔ برنامه است. قطعه پیام (یا تکه‌ای از آن) به‌علاوهٔ سرآیند انتقال است. داده‌گرام قطعه به‌علاوهٔ سرآیند شبکه است. قاب داده‌گرام به‌علاوهٔ سرآیند پیوند است و در Ethernet یک دنبالهٔ بررسی خطا هم دارد.</p>
+</details>
+</div>
+<div class="ex" id="kr25">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R25</bdi></b> <span class="ref">ص ۸۵</span></p>
+<p>روتر، سوئیچ لایهٔ پیوند و میزبان کدام لایه‌ها را پردازش می‌کنند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>روتر لایه‌های ۱ تا ۳، سوئیچ ۱ و ۲، میزبان هر پنج لایه. در عمل روتر خانگی کارهای بالاتر هم می‌کند، مثلاً NAT که درگاه لایهٔ ۴ را عوض می‌کند؛ ولی این دیگر کار مسیریابی نیست.</p>
+</details>
+</div>
+<div class="ex" id="kp30">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P30</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>در مثال سفر هوایی کوروس، چیزی شبیه سرآیند هست که هنگام پایین رفتن از لایه‌ها به مسافر و چمدان اضافه شود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بله. در لایهٔ بلیت، خود بلیت یا رسید؛ در لایهٔ چمدان، برچسب بارکددار روی چمدان با مقصد و شمارهٔ پرواز؛ در لایهٔ گیت، کارت پرواز با شمارهٔ گیت و صندلی. برچسب چمدان تمیزترین مثال است: فقط همتای خودش، یعنی بخش بار فرودگاه مقصد، آن را می‌خواند و بعد کنده می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="kp31">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P31</bdi></b> <span class="ref">ص ۹۱</span></p>
+<p>پیامی <bdi dir="ltr" class="nb">10<sup>6</sup></bdi> بیتی از سه پیوند <bdi dir="ltr">5 Mbps</bdi> و دو سوئیچ می‌گذرد؛ فقط تأخیر ارسال را حساب کنید. الف) بدون تکه کردن، زمان رسیدن به سوئیچ اول و کل؟ ب) با ۱۰۰ بستهٔ ۱۰٬۰۰۰ بیتی، زمان رسیدن بستهٔ اول و بستهٔ دوم به سوئیچ اول؟ پ) زمان کل؟ ت) دلیل‌های دیگر تکه کردن؟ ث) عیب‌هایش؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) <bdi dir="ltr" class="nb">10<sup>6</sup>/(5×10<sup>6</sup>) = 0.2</bdi> ثانیه تا سوئیچ اول و <bdi dir="ltr" class="nb">3 × 0.2 = 0.6</bdi> ثانیه کل.</p>
+<p>ب) هر بسته <bdi dir="ltr" class="nb">10<sup>4</sup>/(5×10<sup>6</sup>) = 2</bdi> میلی‌ثانیه. اولی در ۲ و دومی در ۴ میلی‌ثانیه.</p>
+<p>پ) با فرمول مسئلهٔ ۲: <bdi dir="ltr" class="nb">(3+100−1) × 2 = 204</bdi> میلی‌ثانیه. تقریباً یک‌سوم حالت الف، چون سه پیوند هم‌زمان کار می‌کنند.</p>
+<p>ت) اگر یک بیت خراب شود فقط یک بستهٔ کوچک دوباره فرستاده می‌شود، نه کل پیام. بافر روترها هم لازم نیست پیام‌های غول‌آسا را نگه دارند و بستهٔ کوچک دیگران پشت پیام بزرگ گیر نمی‌کند.</p>
+<p>ث) هر بسته سرآیند خودش را دارد و سربار زیاد می‌شود. گیرنده باید بسته‌ها را مرتب و سرهم کند.</p>
+</details>
+</div>
+<div class="ex" id="kp32">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P32</bdi></b> <span class="ref">ص ۹۲</span></p>
+<p>با ابزار تعاملی تکه کردن پیام، نتیجه با مسئلهٔ قبل یکی است؟ تأخیر انتشار بر جابه‌جایی پیام کامل و بسته‌ای چه اثری دارد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بله، چون ابزار هم فقط ارسال و انتشار را شبیه‌سازی می‌کند. تأخیر انتشار به هر دو روش به یک اندازه اضافه می‌شود: جمع <bdi dir="ltr" class="nb">d<sub>prop</sub></bdi> سه پیوند. پس اختلاف مطلق دو روش همان ۳۹۶ میلی‌ثانیه می‌ماند ولی نسبتشان کم می‌شود. اگر انتشار کل مسیر مثلاً ۵ ثانیه باشد، تکه کردن دیگر به چشم نمی‌آید.</p>
+</details>
+</div>
+<div class="ex" id="kp33">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P33</bdi></b> <span class="ref">ص ۹۲</span></p>
+<p>فایل <i>F</i> بیتی از سه پیوند با نرخ <i>R</i> می‌گذرد. آن را به تکه‌های <i>S</i> بیتی می‌شکنیم و به هرکدام ۸۰ بیت سرآیند می‌زنیم. کدام <i>S</i> زمان را کمینه می‌کند؟ انتشار را نادیده بگیرید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>تعداد بسته <bdi dir="ltr" class="nb">F/S</bdi> است و با فرمول مسئلهٔ ۲ و <bdi dir="ltr" class="nb">N=3</bdi>:</p>
+<p class="eq"><i>T</i>(<i>S</i>) = (<i>F</i>/<i>S</i> + 2) · (<i>S</i> + 80)/<i>R</i> = (1/<i>R</i>) · (<i>F</i> + 80<i>F</i>/<i>S</i> + 2<i>S</i> + 160)</p>
+<p>مشتق نسبت به <i>S</i> را صفر کنید: <bdi dir="ltr" class="nb">−80F/S<sup>2</sup> + 2 = 0</bdi>. پس:</p>
+<p class="eq"><i>S</i> = √(40<i>F</i>)</p>
+<p>مشتق دوم مثبت است، پس کمینه است. برای <bdi dir="ltr" class="nb">F = 10<sup>6</sup></bdi> بیت می‌شود <bdi dir="ltr" class="nb">S ≈ 6325</bdi> بیت. من با امتحان همهٔ مقدارها هم همین عدد را گرفتم. شهودش: <i>S</i> کوچک سربار سرآیند را زیاد می‌کند و <i>S</i> بزرگ زمان ذخیره در هر روتر را.</p>
+</details>
+</div>
+<div class="ex" id="kp34">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">P34</bdi></b> <span class="ref">ص ۹۲</span></p>
+<p>بعضی برنامه‌ها از کامپیوتر به تلفن معمولی زنگ می‌زنند؛ صدا هم از اینترنت و هم از شبکهٔ تلفن می‌گذرد. چطور ممکن است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>با یک دروازه (Gateway) که یک پا در هر دو شبکه دارد. برنامه به کارساز سرویس وصل می‌شود و شمارهٔ تلفن را می‌دهد. کارساز دروازه‌ای نزدیک مقصد پیدا می‌کند. دروازه در شبکهٔ تلفن تماس مداری معمولی می‌گیرد. صدا در کامپیوتر رقمی و بسته‌بندی می‌شود، روی IP به دروازه می‌رسد و آن‌جا به جریان ثابت تلفن تبدیل می‌شود. برای برگشت هم برعکس. دروازه بسته‌های دیررسیده را باید با بافر کوچکی هموار کند، چون شبکهٔ تلفن وقفه نمی‌پذیرد.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>امنیت</h3>
+<div class="ex" id="kr26">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R26</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>بدافزار خودتکثیر چیست؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بدافزاری که پس از آلوده کردن یک میزبان، خودش از همان‌جا دنبال میزبان‌های دیگر می‌گردد. برای همین رشدش نمایی است: اگر هر میزبان در هر ساعت دو میزبان تازه آلوده کند، تعداد هر ساعت سه برابر می‌شود. کرم (Worm) بدون کمک کاربر پخش می‌شود و ویروس معمولاً به کاری از طرف کاربر نیاز دارد.</p>
+</details>
+</div>
+<div class="ex" id="kr27">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R27</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>بات‌نت چطور ساخته می‌شود و در حملهٔ DDoS چطور به کار می‌رود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در حد مفهوم: دستگاه‌های زیادی با یک ضعف رایج، مثل نرم‌افزار قدیمی یا رمز پیش‌فرض، به بدافزار آلوده می‌شوند و به یک مرکز فرمان وصل می‌مانند. مرکز فرمان می‌دهد همه هم‌زمان به یک قربانی ترافیک بفرستند. چون ترافیک از هزاران نشانی واقعی می‌آید، بستن یک نشانی فایده ندارد و سهم هر دستگاه آن‌قدر کم است که صاحبش چیزی نمی‌فهمد.</p>
+<p>جواب دفاعی: به‌روزرسانی و عوض کردن رمز پیش‌فرض جلوی عضوگیری را می‌گیرد. در سمت قربانی هم فیلتر باید در بالادست باشد، پیش از این‌که پیوند دسترسی پر شود.</p>
+</details>
+</div>
+<div class="ex" id="kr28">
+<p class="ex-head"><b class="ex-no">کوروس <bdi dir="ltr">R28</bdi></b> <span class="ref">ص ۸۶</span></p>
+<p>ترودی بین آلیس و باب نشسته و می‌تواند همهٔ بسته‌ها را بگیرد و هر چه خواست بفرستد. چه کارهای مخربی می‌تواند بکند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>خواندن (شنود)، تغییر دادن محتوا، ساختن پیام جعلی به نام هر یک، حذف یا دیر رساندن بسته‌ها، و ضبط و پخش دوبارهٔ پیام قدیمی. به این جایگاه مرد میانی می‌گویند. دفاع هر کدام فرق دارد: رمزنگاری جلوی خواندن را می‌گیرد، کد احراز پیام جلوی تغییر و جعل را، و شمارهٔ یکتا جلوی پخش دوباره را. جلوی حذف بسته را با رمزنگاری نمی‌شود گرفت؛ فقط می‌شود فهمید.</p>
+</details>
+</div>
+</section>
+
+<h2 id="exercises-tanenbaum">تمرین‌های تننبام، همراه با حل</h2>
+<p>تمرین‌های تننبام بیشتر فکری و تخمینی‌اند. در خیلی‌هایشان یک عدد فرض شده یا باید فرض کنید؛ فرض خودتان را همیشه بنویسید.</p>
+
+<section data-track="exercise">
+<h3>کاربرد و پیامدهای شبکه</h3>
+<div class="ex" id="t2">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">2</bdi></b> <span class="ref">ص ۱۰۶</span></p>
+<p>اینترنت اشیا کمک می‌کند وسایل و مصرف خودمان را زیر نظر داشته باشیم. چند عیبش را بگویید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>دستگاه ارزان سال‌ها بدون به‌روزرسانی می‌ماند و راه نفوذ می‌شود. دادهٔ مصرف برق نشان می‌دهد کی خانه‌اید. اگر سرویس سازنده تعطیل شود، وسیلهٔ سالم از کار می‌افتد. هزاران دستگاه آلوده می‌توانند حملهٔ DDoS بسازند. هزینهٔ این آخری را هم صاحب دستگاه نمی‌دهد، قربانی می‌دهد؛ برای همین بازار خودش آن را درست نمی‌کند.</p>
+</details>
+</div>
+<div class="ex" id="t3">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">3</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>شبکهٔ بی‌سیم با این‌که معمولاً پهنای باند کمتری دارد از سیمی محبوب‌تر شده. دو دلیل بیاورید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>یک: جابه‌جایی. بیشتر دستگاه‌های امروز گوشی و لپ‌تاپ‌اند و سیم معنای کارشان را از بین می‌برد. دو: هزینه و زحمت نصب. کابل‌کشی ساختمان گران است، ولی یک نقطهٔ دسترسی کل طبقه را پوشش می‌دهد.</p>
+</details>
+</div>
+<div class="ex" id="t4">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">4</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>شرکت کوچک به جای خرید سخت‌افزار، برنامه‌اش را در مرکز داده میزبانی می‌کند. مزیت‌ها و عیب‌ها را از دید شرکت و کاربر بگویید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col"></th><th scope="col">مزیت</th><th scope="col">عیب</th></tr></thead>
+<tbody><tr><td>شرکت</td><td>بدون خرید اولیه، زیاد و کم کردن سریع ظرفیت، برق و پشتیبانی حرفه‌ای</td><td>هزینهٔ ماهانهٔ همیشگی، وابستگی به یک فروشنده، کنترل کمتر بر محل داده</td></tr>
+<tr><td>کاربر</td><td>پایداری و سرعت بهتر، مخصوصاً اگر مرکز داده نزدیکش باشد</td><td>دادهٔ او دست طرف سوم است؛ خرابی یک مرکز، چند سرویس را با هم می‌خواباند</td></tr></tbody></table></div>
+</details>
+</div>
+<div class="ex" id="t5">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">5</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>به جای LAN می‌شود یک کامپیوتر بزرگ اشتراک زمانی با پایانه برای همه داشت. دو مزیت سیستم کارخواه و کارساز روی LAN را بگویید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>یک: خرابی یک دستگاه همه را از کار نمی‌اندازد و می‌شود ظرفیت را کم‌کم اضافه کرد. دو: پاسخ رابط کاربری سریع‌تر است، چون کار نمایش روی دستگاه خود کاربر انجام می‌شود و به شلوغی کامپیوتر مرکزی بستگی ندارد.</p>
+</details>
+</div>
+<div class="ex" id="t11">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">11</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>با اتصال همگانی، همه‌پرسی فوری دربارهٔ هر قانون ممکن می‌شود. جنبه‌های منفی این دموکراسی مستقیم چیست؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>تصمیم زیر موج خبر و بدون مطالعهٔ متن گرفته می‌شود. مردم وقت خواندن صدها لایحه را ندارند، پس گروه کوچک پرانگیزه نتیجه را تعیین می‌کند. حق اقلیت نگهبان ندارد. کسی که دسترسی خوب ندارد حذف می‌شود. از نظر فنی هم رأی باید هم‌زمان قابل‌بررسی و محرمانه باشد و دستگاه رأی‌دهنده آلوده نباشد؛ جمع این سه روی اینترنت بسیار سخت است.</p>
+</details>
+</div>
+<div class="ex" id="t33">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">33</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>اپراتور موبایل باید بداند گوشی‌ها کجا هستند. چرا برای کاربر بد است و چرا خوب؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بد: تاریخچهٔ رفت‌وآمد، عادت‌ها و رابطه‌های آدم از آن درمی‌آید و ممکن است فروخته یا دزدیده شود. خوب: بدون آن تماس ورودی به شما نمی‌رسد. در تماس اضطراری هم جای شما را پیدا می‌کند و از گوشی دزدیده‌شده سرنخ می‌دهد. نتیجه: اصل کار لازم است، پس بحث واقعی سر دقت، مدت نگه‌داری و اجازهٔ دسترسی است.</p>
+</details>
+</div>
+<div class="ex" id="t44">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">44</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>فهرستی از کارهای روزانه‌تان بنویسید که در آن‌ها شبکه به کار می‌رود.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>جواب شخصی است، ولی کارهای پنهان را جا نیندازید: ساعت گوشی که با شبکه تنظیم می‌شود، کارت‌خوان فروشگاه، کارت مترو، دوربین و چراغ راهنمایی، پشتیبان‌گیری خودکار عکس‌ها، و به‌روزرسانی نیمه‌شب گوشی. کنار هرکدام بنویسید تأخیر برایش مهم است یا نرخ داده.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>تأخیر، نرخ و اندازه</h3>
+<div class="ex" id="t1">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">1</bdi></b> <span class="ref">ص ۱۰۶</span></p>
+<p>کلاغی طومار ۱٫۸ ترابایتی را بین دو قلعه در فاصلهٔ ۱۶۰ کیلومتر با سرعت ۴۰ کیلومتر بر ساعت می‌برد و هر بار فقط یک طومار. نرخ دادهٔ این کانال برای ۱٫۸ ترابایت، ۳٫۶ ترابایت و جریان بی‌پایان چقدر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>یک طرف ۴ ساعت یعنی ۱۴٬۴۰۰ ثانیه. با <bdi dir="ltr" class="nb">1 TB = 10<sup>12</sup></bdi> بایت، هر طومار <bdi dir="ltr" class="nb">1.44×10<sup>13</sup></bdi> بیت است.</p>
+<p>یک) یک پرواز: <bdi dir="ltr" class="nb">1.44×10<sup>13</sup>/14400 = 1</bdi> گیگابیت بر ثانیه.</p>
+<p>دو) رفت، برگشت خالی، رفت دوباره: ۱۲ ساعت برای دو طومار. <bdi dir="ltr" class="nb">2.88×10<sup>13</sup>/43200 ≈ 0.67</bdi> گیگابیت بر ثانیه.</p>
+<p>سه) برای هر طومار یک رفت و برگشت ۸ ساعته: ۰٫۵ گیگابیت بر ثانیه.</p>
+<p>اگر مثل جدول تننبام ترابایت را <bdi dir="ltr" class="nb">2<sup>40</sup></bdi> بایت بگیرید، هر سه عدد ۱٫۱۰ برابر می‌شود: ۱٫۱۰، ۰٫۷۳ و ۰٫۵۵.</p>
+</details>
+</div>
+<div class="ex" id="t6">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">6</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>شبکه‌ای مثال بزنید که پهنای باند زیاد و تأخیر زیاد دارد، و یکی که هر دو کم است.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>اولی: پیوند ماهوارهٔ زمین‌ثابت با صدها مگابیت نرخ و حدود ۲۸۰ میلی‌ثانیه تأخیر؛ یا فیبر بین‌قاره‌ای. دومی: Bluetooth کم‌مصرف یا یک خط سریال <bdi dir="ltr">9600 bps</bdi> بین دو برد روی یک میز. انتشارش چند نانوثانیه است ولی فرستادن فایل بزرگ ساعت‌ها طول می‌کشد.</p>
+</details>
+</div>
+<div class="ex" id="t7">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">7</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>زمان سوئیچ کردن هر بسته ۲۰ میکروثانیه است. کارخواه در نیویورک و کارساز در کالیفرنیاست و سرعت انتشار دوسوم نور. این ۲۰ میکروثانیه سهم مهمی در زمان پاسخ دارد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>خیر. فاصله را حدود ۴۰۰۰ کیلومتر بگیرید: <bdi dir="ltr" class="nb">4×10<sup>6</sup>/(2×10<sup>8</sup>) = 20</bdi> میلی‌ثانیه در هر جهت، پس ۴۰ میلی‌ثانیه رفت و برگشت. هر سوئیچ ۰٫۰۲ میلی‌ثانیه اضافه می‌کند. حتی با ۲۰ سوئیچ در هر جهت، ۰٫۸ میلی‌ثانیه یعنی ۲ درصد می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="t8">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">8</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>بسته از راه چند ماهوارهٔ ذخیره و ارسال می‌گذرد؛ زمان سوئیچ هر ماهواره ۱۰۰ میکروثانیه و کل فاصله ۲۹٬۷۰۰ کیلومتر. اگر ۱ درصد تأخیر از سوئیچینگ باشد، چند ماهواره در راه است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>سیگنال در فضا با سرعت نور می‌رود: <bdi dir="ltr" class="nb">2.97×10<sup>7</sup>/(3×10<sup>8</sup>) = 99</bdi> میلی‌ثانیه انتشار. این ۹۹ درصد کل است، پس کل ۱۰۰ میلی‌ثانیه و سهم سوئیچینگ ۱ میلی‌ثانیه است: <bdi dir="ltr" class="nb">1/0.1 = 10</bdi> ماهواره.</p>
+</details>
+</div>
+<div class="ex" id="t9">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">9</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>ماهواره در ارتفاع ۴۰٬۰۰۰ کیلومتر است. بهترین زمان پاسخ به یک درخواست چقدر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>درخواست بالا و پایین می‌رود و جواب هم بالا و پایین؛ چهار بار ۴۰٬۰۰۰ کیلومتر: <bdi dir="ltr" class="nb">1.6×10<sup>8</sup>/(3×10<sup>8</sup>) ≈ 0.533</bdi> ثانیه. خطای رایج: حساب کردن دو بار به جای چهار بار.</p>
+</details>
+</div>
+<div class="ex" id="t10">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">10</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>سیگنال با دوسوم سرعت نور ۱۰۰ میلی‌ثانیه در راه بوده. چقدر رفته است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">2×10<sup>8</sup> × 0.1 = 2×10<sup>7</sup></bdi> متر، یعنی ۲۰٬۰۰۰ کیلومتر؛ نصف دور زمین.</p>
+</details>
+</div>
+<div class="ex" id="t19">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">19</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>زمان رفت و برگشت ۱۰۰ میلی‌ثانیه است و فرستنده در هر رفت و برگشت پنج بستهٔ ۱۵۰۰ بایتی می‌فرستد. نرخ ارسال به بایت بر ثانیه؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">5 × 1500 / 0.1 = 75000</bdi> بایت بر ثانیه، یعنی <bdi dir="ltr">600 kbps</bdi>. نرخ پیوند در سؤال نیست و لازم هم نیست؛ این‌جا پنجرهٔ ارسال محدودکننده است.</p>
+</details>
+</div>
+<div class="ex" id="t34">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">34</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>در استاندارد اولیهٔ <bdi dir="ltr">802.3</bdi> طول یک بیت چند متر بود؟ نرخ <bdi dir="ltr">10 Mbps</bdi> و سرعت دوسوم نور.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><bdi dir="ltr" class="nb">s/R = 2×10<sup>8</sup>/10<sup>7</sup> = 20</bdi> متر.</p>
+</details>
+</div>
+<div class="ex" id="t35">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">35</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>تصویری <bdi dir="ltr">3840 × 2160</bdi> با ۳ بایت برای هر پیکسل و بدون فشرده‌سازی. زمان ارسال با <bdi dir="ltr">56 kbps</bdi>، <bdi dir="ltr">1 Mbps</bdi>، <bdi dir="ltr">10 Mbps</bdi>، <bdi dir="ltr">100 Mbps</bdi> و <bdi dir="ltr">1 Gbps</bdi>؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>حجم: <bdi dir="ltr" class="nb">3840×2160×3 = 24883200</bdi> بایت یا ۱۹۹٬۰۶۵٬۶۰۰ بیت.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">نرخ</th><th scope="col">زمان</th></tr></thead>
+<tbody><tr><td><bdi dir="ltr">56 kbps</bdi></td><td>۳۵۵۴٫۷ ثانیه، حدود ۵۹ دقیقه</td></tr><tr><td><bdi dir="ltr">1 Mbps</bdi></td><td>۱۹۹٫۱ ثانیه</td></tr><tr><td><bdi dir="ltr">10 Mbps</bdi></td><td>۱۹٫۹ ثانیه</td></tr><tr><td><bdi dir="ltr">100 Mbps</bdi></td><td>۱٫۹۹ ثانیه</td></tr><tr><td><bdi dir="ltr">1 Gbps</bdi></td><td>۰٫۱۹۹ ثانیه</td></tr></tbody></table></div>
+</details>
+</div>
+<div class="ex" id="t45">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">45</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>با <code>ping</code> زمان رسیدن به چند دانشگاه با جای معلوم را بسنجید و زمان یک‌طرفه را بر حسب فاصله رسم کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p><code>ping</code> زمان رفت و برگشت می‌دهد؛ نصفش را بگیرید و کمینه را به کار ببرید، نه میانگین، تا اثر صف حذف شود. برای مقایسه، کمترین مقدار نظری از تهران با سرعت <bdi dir="ltr" class="nb">2×10<sup>8</sup></bdi> و فاصلهٔ خط مستقیم روی کره این است:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">مقصد</th><th scope="col">فاصله، کیلومتر</th><th scope="col">یک‌طرفه، میلی‌ثانیه</th></tr></thead>
+<tbody><tr><td>آمستردام، <code>vu.nl</code></td><td>۴۰۶۴</td><td>۲۰٫۳</td></tr><tr><td>کیپ‌تاون، <code>uct.ac.za</code></td><td>۸۴۶۷</td><td>۴۲٫۳</td></tr><tr><td>کیمبریج آمریکا، <code>mit.edu</code></td><td>۹۵۵۶</td><td>۴۷٫۸</td></tr><tr><td>برکلی، <code>berkeley.edu</code></td><td>۱۱۸۰۹</td><td>۵۹٫۰</td></tr><tr><td>سیدنی، <code>usyd.edu.au</code></td><td>۱۲۹۱۱</td><td>۶۴٫۶</td></tr></tbody></table></div>
+<p>اندازه‌گیری شما معمولاً یک و نیم تا سه برابر می‌شود، چون کابل خط مستقیم نمی‌رود. اگر از این جدول کمتر شد، تقریباً مطمئن باشید کارساز آن‌جا نیست و یک CDN نزدیک شما جواب داده است.</p>
+</details>
+</div>
+<div class="ex" id="t31">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">31</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>اینترنت هر ۱۸ ماه دو برابر می‌شود و در ۲۰۱۸ حدود یک میلیارد میزبان داشت. برای ۲۰۲۷ چند میزبان پیش‌بینی می‌شود؟ باور می‌کنید؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>۹ سال یعنی ۶ بار دو برابر شدن: <bdi dir="ltr" class="nb">10<sup>9</sup> × 2<sup>6</sup> = 64</bdi> میلیارد. من باور نمی‌کنم. رشد نمایی تا ابد ادامه ندارد و به تعداد آدم و وسیله برخورد می‌کند. کوروس برای ۲۰۲۵ حدود ۱۹ میلیارد دستگاه و برای ۲۰۳۰ حدود ۲۹ میلیارد می‌نویسد <span class="ref">(کوروس، ص ۲۷)</span> که نصف این پیش‌بینی هم نیست. تعریف «میزبان» هم در دو منبع یکی نیست؛ خیلی از دستگاه‌ها پشت NAT پنهان‌اند.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>توپولوژی و دسترسی مشترک</h3>
+<div class="ex" id="t12">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">12</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>پنج روتر را با پیوند نقطه به نقطه وصل می‌کنیم. بین هر جفت می‌شود خط تند، متوسط، کند یا هیچ گذاشت. اگر بررسی هر توپولوژی ۵۰ میلی‌ثانیه باشد، بررسی همه چقدر طول می‌کشد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>تعداد جفت‌ها <bdi dir="ltr" class="nb">5×4/2 = 10</bdi> و هر جفت ۴ حالت: <bdi dir="ltr" class="nb">4<sup>10</sup> = 1048576</bdi> توپولوژی. ضربدر ۰٫۰۵ ثانیه می‌شود ۵۲٬۴۲۸٫۸ ثانیه یا حدود ۱۴٫۶ ساعت. با شش روتر ۱۵ جفت داریم و زمان ۱۰۲۴ برابر، یعنی حدود ۱٫۷ سال، می‌شود. طراحی شبکه با امتحان همهٔ حالت‌ها پیش نمی‌رود.</p>
+</details>
+</div>
+<div class="ex" id="t13">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">13</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p><bdi dir="ltr" class="nb">2<sup>n</sup>−1</bdi> روتر یک درخت دودویی متمرکز ساخته‌اند و هر پیام از راه ریشه می‌رود. میانگین تعداد گام برای <i>n</i> بزرگ چقدر است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>هر پیام از فرستنده تا ریشه بالا می‌رود و از ریشه تا گیرنده پایین می‌آید. پس میانگین گام دو برابر میانگین عمق است.</p>
+<p>نصف روترها در پایین‌ترین سطح با عمق <bdi dir="ltr" class="nb">n−1</bdi> هستند، یک‌چهارم در عمق <bdi dir="ltr" class="nb">n−2</bdi> و همین‌طور. میانگین عمق:</p>
+<p class="eq">(<i>n</i>−1)·½ + (<i>n</i>−2)·¼ + (<i>n</i>−3)·⅛ + … ≈ <i>n</i> − 2</p>
+<p>پس میانگین گام تقریباً <bdi dir="ltr" class="nb">2(n−2) = 2n−4</bdi> است. حساب دقیق من برای <bdi dir="ltr" class="nb">n=10</bdi> عدد ۱۶٫۰۲ و برای <bdi dir="ltr" class="nb">n=16</bdi> عدد ۲۸٫۰۰۰۵ داد که با تقریب می‌خواند.</p>
+</details>
+</div>
+<div class="ex" id="t14">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">14</bdi></b> <span class="ref">ص ۱۰۷</span></p>
+<p>زمان به شکاف تقسیم شده و هر یک از <i>n</i> میزبان در هر شکاف با احتمال <i>p</i> می‌فرستد. چه کسری از شکاف‌ها به خاطر برخورد هدر می‌رود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>برخورد یعنی دو نفر یا بیشتر. از یک، احتمال «هیچ‌کس» و «دقیقاً یک نفر» را کم می‌کنیم:</p>
+<p class="eq">1 − (1−<i>p</i>)<sup>n</sup> − <i>np</i>(1−<i>p</i>)<sup><i>n</i>−1</sup></p>
+<p>با <bdi dir="ltr" class="nb">n=10</bdi> و <bdi dir="ltr" class="nb">p=0.1</bdi> حدود ۲۶ درصد است. شکاف‌های خالی هم هدر می‌روند (۳۵ درصد)، ولی سؤال فقط برخورد را خواسته. در فصل ششم همین رابطه ما را به ALOHA می‌رساند.</p>
+</details>
+</div>
+<div class="ex" id="t30">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">30</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>شبکهٔ توزیع‌شدهٔ برن (شکل <bdi dir="ltr">1-12(b)</bdi>، صفحهٔ ۵۰) برای تاب آوردن جنگ طراحی شد. چند بمب لازم است تا گره‌ها به دو دستهٔ جدا تقسیم شوند؟ هر بمب یک گره و پیوندهایش را از بین می‌برد.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در شکل این ویرایش، ۲ بمب. گرهٔ سمت راست فقط دو همسایه دارد؛ اگر هر دو را بزنید تنها می‌ماند. یک بمب کافی نیست.</p>
+<p>من این را با چشم قبول نکردم. شکل را به گراف ۳۳ گره و ۵۸ پیوند تبدیل کردم و همهٔ حالت‌ها را با برنامه امتحان کردم: حذف هیچ تک‌گره‌ای شبکه را نصف نمی‌کند و میان همهٔ جفت‌ها فقط همان یک جفت این کار را می‌کند. در نظریهٔ گراف می‌گوییم همبندی رأسی این گراف ۲ است. نتیجهٔ طراحی: استحکام کل شبکه را ضعیف‌ترین گرهٔ حاشیه تعیین می‌کند.</p>
+</details>
+</div>
+<div class="ex" id="t36">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">36</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>در Ethernet هر لحظه فقط یک قاب می‌تواند ارسال شود. <bdi dir="ltr">802.11</bdi> هم همین‌طور است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در یک کانال و یک محدودهٔ رادیویی تقریباً بله؛ دو ارسال هم‌زمان نزدیک هم خراب می‌شوند. ولی دو تفاوت هست. اول، برد رادیو محدود است: دو جفت دور از هم می‌توانند هم‌زمان بفرستند، و برعکس، فرستنده‌ای که رقیبش را نمی‌شنود برخورد می‌سازد (شکل <bdi dir="ltr">1-24</bdi>، صفحهٔ ۶۹). دوم، کانال‌های متفاوت هم‌زمان کار می‌کنند. خود صورت سؤال هم دربارهٔ Ethernet قدیمی با کابل مشترک است. در Ethernet سوئیچی امروز هر پورت جداست و قاب‌های زیادی هم‌زمان در راه‌اند.</p>
+</details>
+</div>
+<div class="ex" id="t37">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">37</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>دو عیب شبکهٔ بی‌سیم را بگویید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>امنیت: موج از دیوار رد می‌شود و هر کسی در محدوده می‌تواند آن را بگیرد، پس رمزنگاری اجباری است. کیفیت ناپایدار: دیوار، مایکروفر و شبکهٔ همسایه نرخ را لحظه به لحظه عوض می‌کنند و ظرفیت بین همه تقسیم می‌شود.</p>
+</details>
+</div>
+<div class="ex" id="t29">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">29</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>پنج دستگاه مثال بزنید که هم‌زمان به دو شبکه وصل‌اند و بگویید چرا مفید است.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>مودم‌روتر خانگی (شبکهٔ خانه و ISP)، گوشی (WiFi و موبایل؛ با قطع یکی دیگری ادامه می‌دهد)، لپ‌تاپ با VPN (اینترنت و شبکهٔ شرکت)، فایروال سازمان (شبکهٔ داخلی و بیرون؛ همهٔ ترافیک از یک نقطهٔ بازرسی می‌گذرد)، و کارساز با دو کارت شبکه (یکی برای کاربرها، یکی برای مدیریت). ساعت هوشمند هم خوب است: Bluetooth به گوشی و WiFi به خانه.</p>
+</details>
+</div>
+<div class="ex" id="t48">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">48</bdi></b> <span class="ref">ص ۱۱۱</span></p>
+<p>دربارهٔ توپولوژی اینترنت جست‌وجو کنید و گزارش کوتاهی بنویسید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>یک اسکلت خوب برای گزارش: اول بگویید گرهٔ نقشهٔ شما روتر است یا سامانهٔ خودگردان (AS)، چون دو نقشهٔ کاملاً متفاوت‌اند. بعد منبع داده را بنویسید؛ پروژهٔ CAIDA و جدول‌های BGP در Route Views دو نقطهٔ شروع‌اند. سپس سه ویژگی را بررسی کنید: چند AS همسایه‌های خیلی زیاد دارند و بیشترشان فقط یکی دو تا، میانگین مسیر چند AS است، و همتایی‌ها در داده کمتر از واقع دیده می‌شوند. آخرش یک محدودیت بنویسید: همین که بسیاری از همتایی‌ها در جدول‌های عمومی دیده نمی‌شوند.</p>
+</details>
+</div>
+<div class="ex" id="t49">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">49</bdi></b> <span class="ref">ص ۱۱۱</span></p>
+<p>نقطه‌های مهم تبادل ترافیک اینترنت را پیدا کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>نام‌های بزرگ: AMS-IX در آمستردام، DE-CIX در فرانکفورت، LINX در لندن و <bdi dir="ltr">IX.br</bdi> در سائوپائولو. پایگاه PeeringDB فهرست عمومی و به‌روز است؛ برای هرکدام تعداد عضو، شهر و ترافیک بیشینه را یادداشت کنید و تاریخ برداشت را هم بنویسید، چون عددها زود کهنه می‌شوند. نقطهٔ تبادل کشور خودتان را هم اضافه کنید.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>طراحی، لایه و سرویس</h3>
+<div class="ex" id="t15">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">15</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>در سیستم پیچیده، پیش‌بینی دقیق زمان خرابی ممکن نیست. هدف‌های طراحی شبکه چطور این را در نظر می‌گیرند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>به جای پیش‌بینی خرابی، فرض می‌کنند حتماً رخ می‌دهد. قابلیت اطمینان با کد خطا، ارسال مجدد و مسیر جایگزین جواب می‌دهد. تخصیص منبع با کنترل ازدحام، رفتار در بار غیرمنتظره را مهار می‌کند. تکامل‌پذیری اجازه می‌دهد یک تکه عوض شود و بقیه نریزد. امنیت هم خرابی عمدی را فرض می‌گیرد.</p>
+</details>
+</div>
+<div class="ex" id="t16">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">16</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>چرا لایه‌های پیوند، شبکه و انتقال هرکدام نشانی مبدأ و مقصد خودشان را اضافه می‌کنند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>چون هرکدام سؤال دیگری را جواب می‌دهد. نشانی پیوند می‌گوید قاب روی این پیوند به کدام کارت شبکه برود و در هر گام عوض می‌شود. نشانی شبکه میزبان نهایی را در کل اینترنت مشخص می‌کند. شمارهٔ درگاه در انتقال می‌گوید داده مال کدام برنامه در آن میزبان است. نامهٔ پستی هم همین است: شهر و خیابان، شمارهٔ واحد، نام گیرنده.</p>
+</details>
+</div>
+<div class="ex" id="t17">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">17</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>هر تضمین را به لایه‌اش وصل کنید: تحویل با بهترین تلاش، تحویل مطمئن، تحویل به ترتیب، جریان بایت، و انتزاع پیوند نقطه به نقطه.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بهترین تلاش: شبکه. مطمئن، به ترتیب و جریان بایت: انتقال. پیوند نقطه به نقطه: پیوند داده. در این نسخهٔ PDF جواب‌ها از قبل در جدول سؤال چاپ شده‌اند <span class="ref">(تننبام، ص ۱۰۸)</span>؛ پس جدول را نبینید و اول خودتان جواب بدهید.</p>
+</details>
+</div>
+<div class="ex" id="t18">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">18</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>هر تابع مال رابط کدام لایه است؟ <code>send_bits_over_link(bits)</code>، <code>send_bytes_to_process(dst, src, bytes)</code>، <code>send_bytes_over_link(dst, src, bytes)</code>، <code>send_bytes_to_machine(dst, src, bytes)</code></p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>به ترتیب: فیزیکی، انتقال، پیوند داده، شبکه. کلید کار، واحد داده و مقصد است. بیت خام یعنی فیزیکی؛ «فرایند» یعنی انتقال؛ «پیوند» همراه با نشانی یعنی پیوند داده؛ «ماشین» یعنی شبکه.</p>
+</details>
+</div>
+<div class="ex" id="t20">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">20</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>رئیس یک شرکت رنگ با کارخانهٔ نوشیدنی همکاری می‌کند. رئیس به واحد حقوقی می‌گوید و آن‌ها به مهندسی. سرمهندس به همتای خود تلفن می‌زند. بعد واحدهای حقوقی دو شرکت با هم تلفنی حرف می‌زنند و آخر دو رئیس مستقیم دربارهٔ پول. کدام اصل پروتکل چندلایهٔ OSI نقض شده است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در مدل لایه‌ای، ارتباط فیزیکی فقط در پایین‌ترین لایه است. لایه‌های بالاتر با همتای خود فقط مجازی حرف می‌زنند و پیامشان از لایه‌های زیر رد می‌شود. این‌جا هر سه لایه مستقیم به هم تلفن زدند.</p>
+</details>
+</div>
+<div class="ex" id="t21">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">21</bdi></b> <span class="ref">ص ۱۰۸</span></p>
+<p>دو شبکه سرویس مطمئن و اتصال‌گرا می‌دهند؛ یکی جریان بایت و دیگری جریان پیام. یکی هستند؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>خیر. در جریان پیام مرز پیام‌ها حفظ می‌شود. دو پیام ۱۰۲۴ بایتی بفرستید: در جریان پیام دو پیام ۱۰۲۴ بایتی می‌گیرید. در جریان بایت ۲۰۴۸ بایت می‌گیرید و ممکن است به شکل ۵۰۰ و ۱۵۴۸ به دستتان برسد. این مهم‌ترین خطای برنامه‌نویسی سوکت تازه‌کارهاست: فکر می‌کنند هر <code>read</code> معادل یک <code>write</code> است. TCP جریان بایت است.</p>
+</details>
+</div>
+<div class="ex" id="t22">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">22</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>«مذاکره» در پروتکل‌های شبکه یعنی چه؟ مثال بزنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>دو طرف هنگام برقراری ارتباط دربارهٔ پارامترها توافق می‌کنند؛ یکی پیشنهاد می‌دهد و دیگری قبول، رد یا پیشنهاد دیگری می‌کند. در TCP هر طرف بیشترین اندازهٔ قطعه‌ای را که می‌پذیرد اعلام می‌کند (در ضبط کارگاه ما ۱۴۶۰ بایت). در TLS کارخواه فهرست الگوریتم‌های رمز را می‌دهد و کارساز یکی را انتخاب می‌کند.</p>
+</details>
+</div>
+<div class="ex" id="t23">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">23</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>در شکل سرویس و پروتکل (شکل <bdi dir="ltr">1-31</bdi>، صفحهٔ ۸۲) سرویس لایهٔ <i>k</i> نشان داده شده. سرویس دیگری هم پنهان است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>بله. لایهٔ <i>k</i> برای کارش از لایهٔ <bdi dir="ltr" class="nb">k−1</bdi> سرویس می‌گیرد. همان‌طور لایهٔ <bdi dir="ltr" class="nb">k+1</bdi> هم به لایهٔ بالای خودش سرویس می‌دهد، مگر بالاترین لایه باشد.</p>
+</details>
+</div>
+<div class="ex" id="t24">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">24</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>لایهٔ پیوند قاب خراب را دوباره می‌خواهد. احتمال خراب شدن قاب <i>p</i> است و تأییدها گم نمی‌شوند. میانگین تعداد ارسال؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>احتمال این‌که دقیقاً <i>k</i> بار بفرستیم <bdi dir="ltr" class="nb">p<sup>k−1</sup>(1−p)</bdi> است. میانگین توزیع هندسی:</p>
+<p class="eq">Σ<sub>k=1</sub><sup>∞</sup> <i>k</i>·<i>p</i><sup><i>k</i>−1</sup>(1−<i>p</i>) = 1/(1−<i>p</i>)</p>
+<p>با <bdi dir="ltr" class="nb">p=0.1</bdi> می‌شود ۱٫۱۱ بار.</p>
+</details>
+</div>
+<div class="ex" id="t25">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">25</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>کدام لایهٔ OSI و TCP/IP این کارها را می‌کند؟ الف) تقسیم جریان بیت به قاب. ب) انتخاب مسیر در شبکه.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>الف) پیوند داده در OSI و لایهٔ پیوند در TCP/IP. ب) شبکه در OSI و لایهٔ اینترنت در TCP/IP.</p>
+</details>
+</div>
+<div class="ex" id="t26">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">26</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>قاب بسته را در بر می‌گیرد یا بسته قاب را؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>قاب بسته را. بسته از لایهٔ شبکه پایین می‌آید و لایهٔ پیوند سرآیند و دنبالهٔ خودش را دور آن می‌گذارد. در قاب ضبط‌شدهٔ این فصل هم اول ۱۴ بایت Ethernet آمده و بعد بستهٔ IP.</p>
+</details>
+</div>
+<div class="ex" id="t27">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">27</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>پشته‌ای شش‌لایه داریم که لایهٔ ۱ پایین‌ترین است. برنامه پیام M را به لایهٔ ۶ می‌دهد. لایه‌های زوج دنباله (Trailer) و لایه‌های فرد سرآیند می‌زنند. ترتیب روی سیم چیست؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>از لایهٔ ۶ پایین بیایید:</p>
+<pre><code>6:              M T6
+5:           H5 M T6
+4:           H5 M T6 T4
+3:        H3 H5 M T6 T4
+2:        H3 H5 M T6 T4 T2
+1:     H1 H3 H5 M T6 T4 T2</code></pre>
+<p>روی سیم از چپ: <bdi dir="ltr">H1 H3 H5 M T6 T4 T2</bdi>.</p>
+</details>
+</div>
+<div class="ex" id="t28">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">28</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>پشته <i>n</i> لایه دارد. پیام <i>M</i> بایتی است و هر لایه <i>h</i> بایت سرآیند اضافه می‌کند. چه کسری از پهنای باند سرآیند است؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>سرآیندها <bdi dir="ltr" class="nb">nh</bdi> و کل <bdi dir="ltr" class="nb">nh + M</bdi> بایت است:</p>
+<p class="eq"><i>nh</i> / (<i>nh</i> + <i>M</i>)</p>
+<p>فرض کرده‌ایم پیام تکه نمی‌شود. با <bdi dir="ltr" class="nb">n=5</bdi>، <bdi dir="ltr" class="nb">h=20</bdi> و <bdi dir="ltr" class="nb">M=100</bdi> نصف پهنای باند سرآیند است.</p>
+</details>
+</div>
+<div class="ex" id="t32">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">32</bdi></b> <span class="ref">ص ۱۰۹</span></p>
+<p>هنگام انتقال فایل دو روش داریم: تأیید تک‌تک بسته‌ها بدون تأیید کل فایل، یا فقط تأیید کل فایل. مقایسه کنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>اگر شبکه بسته گم می‌کند، تأیید تک‌تک بهتر است، چون فقط بستهٔ گم‌شده دوباره می‌رود. اگر شبکه خیلی مطمئن است، تأیید کل فایل پیام کمتری می‌خواهد؛ ولی با یک خطا کل فایل را باید از نو فرستاد. یک نکتهٔ ریزتر: تأیید همهٔ بسته‌ها ثابت نمی‌کند فایل درست روی دیسک مقصد نشسته. برای آن باید آخر کار جمع آزمای کل فایل را هم مقایسه کرد؛ همان استدلال سر به سر.</p>
+</details>
+</div>
+<div class="ex" id="t40">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">40</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>چند پروتکل در یک لایه به چه درد می‌خورد؟ مثال بزنید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>چون نیاز برنامه‌ها فرق دارد و یک پروتکل همه را راضی نمی‌کند. در لایهٔ انتقال، TCP برای دانلود که درستی می‌خواهد و UDP برای پرسش کوتاه DNS یا صدا که سرعت می‌خواهد. در لایهٔ پیوند هم Ethernet برای سیم و <bdi dir="ltr">802.11</bdi> برای هوا.</p>
+</details>
+</div>
+<div class="ex" id="t41">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">41</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>الگوریتم پیاده‌سازی لایهٔ <i>k</i> عوض می‌شود. بر لایه‌های <bdi dir="ltr" class="nb">k−1</bdi> و <bdi dir="ltr" class="nb">k+1</bdi> چه اثری دارد؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>هیچ، تا وقتی سرویس و رابطش همان بماند. شاید تندتر یا کندتر شود، ولی کد دو لایهٔ دیگر دست نمی‌خورد. این هدف اصلی لایه‌بندی است.</p>
+</details>
+</div>
+<div class="ex" id="t42">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">42</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>اگر خود سرویس لایهٔ <i>k</i> عوض شود چه؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>لایهٔ <bdi dir="ltr" class="nb">k+1</bdi> باید عوض شود، چون عملیاتی که صدا می‌زد دیگر مثل قبل نیست. لایهٔ <bdi dir="ltr" class="nb">k−1</bdi> مشکلی ندارد؛ او به <i>k</i> سرویس می‌دهد و سرویس خودش عوض نشده. البته ممکن است <i>k</i> برای سرویس تازه‌اش چیز بیشتری از <bdi dir="ltr" class="nb">k−1</bdi> بخواهد. اگر نشدنی بود، آن را هم باید عوض کرد.</p>
+</details>
+</div>
+</section>
+
+<section data-track="exercise">
+<h3>استاندارد و کار عملی</h3>
+<div class="ex" id="t38">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">38</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>دو مزیت و دو عیب استاندارد بین‌المللی برای پروتکل‌ها؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>مزیت: دستگاه‌های سازنده‌های مختلف با هم کار می‌کنند؛ تولید انبوه قیمت را پایین می‌آورد. عیب: استاندارد مصالحه است و گاهی گزینه‌های زیادی در آن می‌ماند که کسی لازم ندارد؛ و وقتی جا افتاد، عوض کردنش حتی با راه‌حل بهتر سال‌ها طول می‌کشد. IPv4 نمونهٔ روشن دومی است.</p>
+</details>
+</div>
+<div class="ex" id="t39">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">39</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>وقتی بخشی ثابت و بخشی جداشدنی داریم، استاندارد لازم است. بیرون از کامپیوتر سه مثال بزنید که استاندارد جهانی دارد و سه حوزه که ندارد.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>دارد: اندازهٔ کاغذ A4 و چاپگر، پایهٔ لامپ E27، باتری AA. ندارد: پریز و دوشاخهٔ برق در کشورهای مختلف، سمت رانندگی و جای فرمان خودرو، تیغ ریش‌تراش و دستهٔ آن. از گروه دوم هزینهٔ نبود استاندارد را حس کنید: هر مسافر یک مبدل برق با خودش می‌برد.</p>
+</details>
+</div>
+<div class="ex" id="t43">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">43</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>نمایشگر شبکهٔ مرورگر را باز کنید و به یک صفحه بروید. مرورگر چند درخواست می‌فرستد و از چه نوعی؟ چرا جدا و نه یک درخواست بزرگ؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>کلید F12 و زبانهٔ Network. من همان صفحهٔ پیشنهادی کتاب را در دسامبر ۲۰۲۶ با کروم گرفتم: ۹ درخواست، همه GET؛ یک سند، یک فایل CSS، پنج تصویر و دو اسکریپت. دو اسکریپت از سایت‌های آمارگیری می‌آمدند، نه از خود دانشگاه.</p>
+<p>جدا هستند چون مرورگر تا سند اول را نخواند نمی‌داند چه چیزهایی لازم دارد. بعضی هم از کارساز دیگری می‌آیند و بعضی از قبل در حافظهٔ نهان هستند و لازم نیست دوباره گرفته شوند. یک نکته هم برای بحث حریم خصوصی: آن دو درخواست آخر به شرکت دیگری خبر می‌دهند شما این صفحه را دیده‌اید.</p>
+</details>
+</div>
+<div class="ex" id="t46">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">46</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>به سایت IETF بروید، یک پروژه را انتخاب کنید و نیم صفحه دربارهٔ مسئله و راه‌حلش بنویسید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>در <bdi dir="ltr">datatracker.ietf.org</bdi> فهرست گروه‌های کاری را باز کنید و منشور (Charter) یکی را بخوانید. گزارش خوب چهار جمله دارد: مسئله چیست، الان چطور حلش می‌کنند، گروه چه پیشنهادی دارد، و پیشنهاد در چه مرحله‌ای است (پیش‌نویس یا RFC). برای شروع گروه QUIC یا TLS خوب است، چون سندهایش خواناتر است و در فصل‌های سه و نه به کارتان می‌آید.</p>
+</details>
+</div>
+<div class="ex" id="t47">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">47</bdi></b> <span class="ref">ص ۱۱۰</span></p>
+<p>به سایت ITU و ISO بروید و گزارشی از چیزهایی که استاندارد کرده‌اند بنویسید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>نشانی‌ها <bdi dir="ltr">itu.int</bdi> و <bdi dir="ltr">iso.org</bdi> است؛ در کتاب <bdi dir="ltr">www.itu.org</bdi> چاپ شده که نشانی رسمی اتحادیه نیست. از ITU توصیهٔ <bdi dir="ltr">H.264</bdi> برای ویدئو و <bdi dir="ltr">X.509</bdi> برای گواهی دیجیتال را بنویسید که هر روز به کارشان می‌برید. از ISO همان OSI و چند استاندارد غیرکامپیوتری مثل اندازهٔ پیچ. در پایان یک تفاوت را توضیح بدهید: ITU نهاد سازمان ملل است و عضوهایش دولت‌ها هستند؛ ISO غیردولتی است و عضوهایش سازمان‌های ملی استانداردند.</p>
+</details>
+</div>
+<div class="ex" id="t50">
+<p class="ex-head"><b class="ex-no">تننبام <bdi dir="ltr">50</bdi></b> <span class="ref">ص ۱۱۱</span></p>
+<p>برنامه‌ای بنویسید که عبور پیام از لایهٔ ۷ تا ۱ را نشان بدهد. هر لایه یک تابع دارد که پیام و اندازه‌اش را می‌گیرد، سرآیندی حداکثر ۶۴ نویسه‌ای جلویش می‌گذارد، چاپ می‌کند و لایهٔ پایین را صدا می‌زند.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>کد کامل جاوا در <a href="../labs/ch01/Layers.java"><code>labs/ch01/Layers.java</code></a> است. هستهٔ آن یک تابع مشترک است:</p>
+<pre><code>static void pass(String name, String message, int size, LowerLayer below) {
+    String header = "[" + name + " len=" + size + "]";
+    if (header.length() &gt; MAX_HEADER) throw new IllegalStateException("header too long");
+    String pdu = header + message;
+    System.out.println(pdu);
+    below.send(pdu, pdu.length());
+}</code></pre>
+<pre><code>$ java Layers.java Hello
+[AH len=5]Hello
+[PH len=15][AH len=5]Hello
+[SH len=26][PH len=15][AH len=5]Hello
+[TH len=37][SH len=26][PH len=15][AH len=5]Hello
+[NH len=48][TH len=37][SH len=26][PH len=15][AH len=5]Hello
+[DH len=59][NH len=48][TH len=37][SH len=26][PH len=15][AH len=5]Hello
+on the wire: 70 chars</code></pre>
+<p>پنج نویسهٔ داده هفتاد نویسه شد. لایهٔ فیزیکی سرآیند نمی‌زند و فقط بیت می‌فرستد، پس شش سرآیند داریم. ادامهٔ پیشنهادی: تابع‌های گیرنده را هم بنویسید که سرآیندها را به ترتیب برعکس بردارند.</p>
+</details>
+</div>
+</section>
+
+<h2 id="exercises-mine">تمرین‌های تکمیلی من</h2>
+<p>این شش تمرین در هیچ‌کدام از دو کتاب نیست. سه‌تای اول برای کارشناسی است و سه‌تای بعدی برای ارشد و کارگاه.</p>
+<section data-track="exercise">
+<div class="ex" id="s1">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۱</b></p>
+<p>صفحه‌ای ۵۰ شیء ۱۰ کیلوبایتی دارد و مرورگر آن‌ها را یکی‌یکی می‌گیرد؛ هر بار یک رفت و برگشت ۱۰۰ میلی‌ثانیه‌ای و بعد زمان ارسال. نرخ خط از <bdi dir="ltr">10 Mbps</bdi> به <bdi dir="ltr">20 Mbps</bdi> می‌رود. صفحه چند درصد سریع‌تر باز می‌شود؟ کیلوبایت را ۱۰۰۰ بایت بگیرید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>پیش از ارتقا هر شیء <bdi dir="ltr" class="nb">100 + 8 = 108</bdi> میلی‌ثانیه و کل ۵٫۴ ثانیه. بعد از ارتقا <bdi dir="ltr" class="nb">100 + 4 = 104</bdi> میلی‌ثانیه و کل ۵٫۲ ثانیه. فقط ۳٫۷ درصد بهتر شد، در حالی که پول خط دو برابر شده. راه درست کم کردن تعداد رفت و برگشت است: گرفتن هم‌زمان چند شیء، یا آوردن کارساز به نزدیکی کاربر.</p>
+</details>
+</div>
+<div class="ex" id="s2">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۲</b></p>
+<p>در خروجی <code>ping</code> کارگاه نوشته شده <code>ttl=62</code>. اگر h2 با TTL اولیهٔ ۶۴ جواب داده باشد، چند روتر در راه برگشت بوده؟ اگر <code>ttl=64</code> می‌دیدید چه نتیجه‌ای می‌گرفتید؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>هر روتر یکی کم می‌کند، پس دو روتر: r2 و r1. <code>ttl=64</code> یعنی هیچ روتری در راه نبوده و مقصد در همان شبکهٔ محلی است. این فقط تخمین است، چون TTL اولیه در سیستم‌عامل‌ها فرق دارد؛ مقدار رایج ویندوز ۱۲۸ است.</p>
+</details>
+</div>
+<div class="ex" id="s3">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۳</b></p>
+<p>کسی می‌گوید «پیوند ما <bdi dir="ltr">100 Mbps</bdi> است، پس فایل ۱۰۰ مگابایتی یک ثانیه طول می‌کشد.» چند خطا در این جمله هست؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>سه تا. یک: بیت و بایت را یکی گرفته؛ ۱۰۰ مگابایت ۸۰۰ مگابیت است و دست‌کم ۸ ثانیه می‌خواهد. دو: سرآیندها را ندیده؛ با بستهٔ پر حدود ۴ تا ۵ درصد سربار دارد و به حدود ۸٫۴ ثانیه می‌رسد. سه: فرض کرده این پیوند گلوگاه مسیر است و تنها اوست که از آن استفاده می‌کند.</p>
+</details>
+</div>
+<div class="ex" id="s4">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۴</b></p>
+<p>ارشد: پیوند <bdi dir="ltr">1 Mbps</bdi>، هر کاربر فعال <bdi dir="ltr">100 kbps</bdi> و احتمال فعال بودن ۰٫۱. بیشترین تعداد کاربر چند باشد تا احتمال فعال بودن بیش از ۱۰ نفر از ۱ درصد بیشتر نشود؟</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>باید بزرگ‌ترین <i>M</i> را پیدا کنیم که</p>
+<p class="eq">Σ<sub>k=11</sub><sup>M</sup> C(<i>M</i>,<i>k</i>)·0.1<sup>k</sup>·0.9<sup><i>M</i>−<i>k</i></sup> ≤ 0.01</p>
+<p>با محاسبهٔ عددی <bdi dir="ltr" class="nb">M=50</bdi> احتمال ۰٫۹۴ درصد می‌دهد و <bdi dir="ltr" class="nb">M=51</bdi> احتمال ۱٫۰۹ درصد. پس ۵۰ کاربر؛ پنج برابر مدار. برنامه‌اش سه خط پایتون با <code>math.comb</code> است.</p>
+</details>
+</div>
+<div class="ex" id="s5">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۵</b></p>
+<p>ارشد: پیوند <bdi dir="ltr">100 Mbps</bdi> با بستهٔ ۱۲۵۰ بایتی. میانگین انتظار در صف نباید از ۰٫۲ میلی‌ثانیه بیشتر شود. بیشترین شدت ترافیک را یک بار با <bdi dir="ltr">M/M/1</bdi> و یک بار با <bdi dir="ltr">M/D/1</bdi> پیدا کنید و فرقش را توضیح بدهید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>زمان سرویس <bdi dir="ltr" class="nb">S = 10<sup>4</sup>/10<sup>8</sup> = 0.1</bdi> میلی‌ثانیه، پس انتظار مجاز <bdi dir="ltr" class="nb">2S</bdi> است.</p>
+<p><bdi dir="ltr">M/M/1</bdi>: <bdi dir="ltr" class="nb">ρ/(1−ρ) = 2 ⇒ ρ = 2/3</bdi>.</p>
+<p><bdi dir="ltr">M/D/1</bdi>: <bdi dir="ltr" class="nb">ρ/(2(1−ρ)) = 2 ⇒ ρ = 0.8</bdi>.</p>
+<p>با بستهٔ هم‌اندازه می‌شود پیوند را ۸۰ درصد پر کرد و با اندازهٔ نمایی فقط ۶۷ درصد. یکنواخت شدن ترافیک همان کاری را می‌کند که خرید ۲۰ درصد ظرفیت بیشتر.</p>
+</details>
+</div>
+<div class="ex" id="s6">
+<p class="ex-head"><b class="ex-no">تمرین تکمیلی ۶</b></p>
+<p>کارگاه: از دو اندازه‌گیری <code>ping</code> این فصل، یعنی ۹۸ بایت روی سیم با ۲۱٫۶۵ میلی‌ثانیه و ۱۰۴۲ بایت با ۳۶٫۸ میلی‌ثانیه، نرخ پیوند گلوگاه و تأخیر انتشار یک‌طرفه را دربیاورید.</p>
+<details class="answer"><summary>پاسخ تشریحی</summary>
+<p>زمان رفت و برگشت <bdi dir="ltr" class="nb">2(8B/R + d<sub>prop</sub>)</bdi> است. دو معادله را از هم کم کنید تا انتشار حذف شود:</p>
+<p class="eq"><i>R</i> = 2 × 8 × (1042 − 98) / (0.0368 − 0.02165) ≈ 0.997×10<sup>6</sup> b/s</p>
+<p>بعد از معادلهٔ اول: <bdi dir="ltr">d<sub>prop</sub> = 21.65/2 − 0.786 ≈ 10.04</bdi> میلی‌ثانیه. مقدار واقعی در <a href="../labs/ch01/net.sh"><code>net.sh</code></a> یک مگابیت و ده میلی‌ثانیه است. فرض پنهان: فقط یک پیوند کند در راه است؛ اگر چند پیوند نرخ نزدیک به هم داشتند، شیب خط مجموع <bdi dir="ltr" class="nb">1/R</bdi> همه را می‌داد.</p>
+</details>
+</div>
+</section>
+</main>
+</div>
+<script src="../assets/js/outline.js"></script>
+<script src="../assets/js/book.js"></script>
+<script src="../assets/js/ch01.js"></script>
+</body>
+</html>

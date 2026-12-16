@@ -1,0 +1,58 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs / temp
+*.log
+tmp/
+
+# Build output
+out/
+build/
+dist/
+target/
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Office lock files
+~$*
+.~lock.*#
+
+# Source books (copyrighted)
+/resources/*.pdf
+/resources/text/

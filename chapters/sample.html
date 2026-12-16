@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صفحهٔ نمونه | شبکه‌های کامپیوتری</title>
+<meta name="author" content="ایمان صالحی">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body data-root="../">
+<div class="desk">
+<main class="sheet" data-page="sample">
+<header class="opener">
+<h1>صفحهٔ نمونه</h1>
+<p class="opener-topics">این صفحه جزو کتاب نیست. همهٔ اجزای یک فصل را با متنی کوتاه نشان می‌دهد تا فونت، فیلتر و چیدمان را بسنجید.</p>
+</header>
+
+<h2 id="delay">تأخیر یک بسته روی یک پیوند</h2>
+<p>فرستنده‌ای بسته‌ای را روی یک پیوند می‌فرستد. دو زمان جدا باید بگذرد تا گیرنده همهٔ بسته را داشته باشد: زمانی که فرستنده بیت‌ها را روی پیوند می‌گذارد، و زمانی که هر بیت در طول پیوند راه می‌رود.</p>
+
+<section data-track="bsc">
+<h3>تأخیر ارسال و تأخیر انتشار</h3>
+<p>تأخیر ارسال (Transmission Delay) به اندازهٔ بسته، <i>L</i>، و نرخ پیوند، <i>R</i>، بستگی دارد. تأخیر انتشار (Propagation Delay) به طول پیوند، <i>d</i>، و سرعت انتشار سیگنال، <i>s</i>، بستگی دارد.</p>
+<p class="eq"><i>T</i> = <i>L</i> / <i>R</i> + <i>d</i> / <i>s</i></p>
+<figure>
+<svg viewBox="0 0 420 290" role="img" aria-labelledby="f1t">
+<title id="f1t">نمودار زمان و مکان برای ارسال یک بسته از A به B</title>
+<path class="fig-fill" d="M110 60L290 120V210L110 150z"/>
+<path class="fig-line" d="M110 40V270M290 40V270"/>
+<path class="fig-dim" d="M90 60H102M90 150H102M96 60V150M298 60H310M298 120H310M304 60V120M290 60H110"/>
+<g class="fig-text" text-anchor="middle">
+<text x="110" y="26">A</text><text x="290" y="26">B</text>
+<text x="46" y="110">تأخیر ارسال</text>
+<text x="358" y="95">تأخیر انتشار</text>
+<text x="200" y="141">بسته</text>
+<text x="356" y="215">رسیدن آخرین بیت</text>
+</g>
+</svg>
+<figcaption>شکل ۱. زمان رو به پایین پیش می‌رود. شیب نوار از انتشار می‌آید و ضخامت آن از ارسال. مقیاس رعایت نشده است.</figcaption>
+</figure>
+<p>بسته‌ای ۱۵۰۰ بایتی را روی پیوندی با نرخ ۱۰۰ مگابیت بر ثانیه و طول ۱۰۰۰ کیلومتر بفرستید. سرعت انتشار را <bdi dir="ltr">2×10<sup>8</sup></bdi> متر بر ثانیه بگیرید.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">تأخیر</th><th scope="col">محاسبه</th><th scope="col">مقدار</th></tr></thead>
+<tbody>
+<tr><td>ارسال</td><td><bdi dir="ltr">12000 / 10<sup>8</sup></bdi></td><td>۱۲۰ میکروثانیه</td></tr>
+<tr><td>انتشار</td><td><bdi dir="ltr">10<sup>6</sup> / (2×10<sup>8</sup>)</bdi></td><td>۵ میلی‌ثانیه</td></tr>
+<tr><td>مجموع</td><td></td><td>۵٫۱۲ میلی‌ثانیه</td></tr>
+</tbody></table></div>
+</section>
+
+<section data-track="msc">
+<h3>حاصل‌ضرب پهنای باند در تأخیر</h3>
+<p>اگر زمان رفت‌وبرگشت (RTT) همین مسیر ۱۰ میلی‌ثانیه باشد، فرستنده برای پر نگه داشتن پیوند باید ۱۲۵ کیلوبایت دادهٔ تأییدنشده در راه داشته باشد. با پنجره‌ای به اندازهٔ ۶۵٬۵۳۶ بایت، گذردهی از حدود ۵۲ مگابیت بر ثانیه بالاتر نمی‌رود، هرچند پیوند ۱۰۰ مگابیتی است.</p>
+</section>
+
+<section data-track="lab">
+<h3>اندازه‌گیری زمان رفت‌وبرگشت</h3>
+<p>دستور <code>ping</code> را روی رابط داخلی (loopback) همان دستگاه اجرا کنید:</p>
+<pre><code>$ ping -c 4 127.0.0.1
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.078 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.129 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.043 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.053 ms</code></pre>
+<p>بسته از دستگاه بیرون نمی‌رود، پس تأخیر ارسال و انتشار روی پیوند نداریم. این چند ده میکروثانیه از کجا می‌آید؟</p>
+</section>
+
+<section data-track="exercise">
+<h3>تمرین ۱</h3>
+<p>نرخ پیوند ۱ گیگابیت بر ثانیه و بسته ۱۵۰۰ بایتی است. طول پیوند چقدر باشد تا تأخیر انتشار با تأخیر ارسال برابر شود؟ سرعت انتشار را <bdi dir="ltr">2×10<sup>8</sup></bdi> متر بر ثانیه بگیرید.</p>
+<details class="answer">
+<summary>پاسخ تشریحی</summary>
+<p>تأخیر ارسال برابر است با ۱۲٬۰۰۰ بیت تقسیم بر <bdi dir="ltr">10<sup>9</sup></bdi> بیت بر ثانیه، یعنی ۱۲ میکروثانیه. سیگنال در این زمان <bdi dir="ltr">12×10<sup>−6</sup> × 2×10<sup>8</sup> = 2400</bdi> متر جلو می‌رود. پس طول پیوند باید ۲۴۰۰ متر باشد.</p>
+</details>
+</section>
+</main>
+</div>
+<script src="../assets/js/outline.js"></script>
+<script src="../assets/js/book.js"></script>
+</body>
+</html>

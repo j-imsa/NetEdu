@@ -1,0 +1,244 @@
+/* فونت‌ها: متن با نسخ، عنوان و ابزار با وزیرمتن، کد با JetBrains Mono */
+@font-face { font-family: "Book"; font-weight: 400 700; font-display: swap; src: url("../fonts/noto-naskh-arabic-arabic-wght-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Book"; font-weight: 400 700; font-display: swap; src: url("../fonts/noto-naskh-arabic-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F; }
+@font-face { font-family: "Head"; font-weight: 100 900; font-display: swap; src: url("../fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Head"; font-weight: 100 900; font-display: swap; src: url("../fonts/vazirmatn-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F; }
+@font-face { font-family: "Code"; font-weight: 100 800; font-display: swap; src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+
+/* رنگ‌ها: چهار نوع محتوا، چهار زوج سیم کابل شبکه (T568B) */
+:root {
+  color-scheme: light;
+  --desk: #dde2e7;
+  --paper: #fdfdfd;
+  --ink: #1c232b;
+  --ink-2: #55606c;
+  --line: #cfd6dd;
+  --code-bg: #eff2f5;
+  --bsc: #1d5fa6;      --bsc-ink: #1d5fa6;
+  --msc: #b5500b;      --msc-ink: #a84a0a;
+  --lab: #2b7a43;      --lab-ink: #276f3d;
+  --exercise: #6f4b35; --exercise-ink: #6f4b35;
+  --head: "Head", Tahoma, sans-serif;
+  --book: "Book", "Head", Tahoma, serif;
+  --code: "Code", "Head", monospace;
+  --measure: 38rem;
+  --margin: 7.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --desk: #11161b;
+    --paper: #1b2128;
+    --ink: #e2e6ea;
+    --ink-2: #a3aeb9;
+    --line: #36404a;
+    --code-bg: #252d36;
+    --bsc-ink: #84b6ec;
+    --msc-ink: #f0a163;
+    --lab-ink: #7fc795;
+    --exercise-ink: #d0a88e;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--book); font-size: 1.25rem; line-height: 1.95; }
+a { color: inherit; text-decoration-color: var(--ink-2); text-decoration-thickness: 1px; text-underline-offset: .35em; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bsc-ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.45; text-wrap: balance; }
+p { margin: 0 0 1.1em; }
+
+/* ---------- صفحهٔ عنوان ---------- */
+.cover { position: relative; min-height: 100vh; min-height: 100svh; background: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); overflow: hidden; }
+.cover-text { display: flex; flex-direction: column; padding: clamp(3rem, 16vh, 10rem) clamp(1.5rem, 9vw, 9rem) 3rem; }
+.cover h1 { margin: 0; font-size: clamp(2.75rem, 7.2vw, 6.25rem); font-weight: 800; line-height: 1.3; }
+.cover-sub { margin: 1rem 0 0; font-size: 1.5rem; color: var(--ink-2); }
+.cover-author { margin: 3.5rem 0 0; font-family: var(--head); font-size: 1.625rem; font-weight: 500; }
+.cover-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-top: auto; padding-top: 3rem; font-family: var(--head); }
+.cover-open { margin: 0; font-size: 1.125rem; }
+.cover-sources { font-size: 1rem; line-height: 1.8; }
+.cover-sources p { margin: 0 0 .25rem; color: var(--ink-2); }
+.cover-sources ul { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; padding: 0; list-style: none; }
+.cover-sources a { display: inline-block; padding: .35rem 0; margin-inline-end: 1rem; }
+.cover-open a { display: inline-block; padding: .5rem 0; }
+.cable { align-self: end; justify-self: center; display: block; height: min(88vh, 50rem); height: min(88svh, 50rem); width: auto; max-width: 100%; }
+.cable .core { stroke: #fff; }
+.cable .jacket { fill: #8b98a5; }
+.cable .jacket-lip { fill: #6d7a87; }
+
+/* ---------- میز، برگه و زبانه‌ها ---------- */
+.desk { display: grid; grid-template-columns: minmax(0, 57rem) 8.5rem; justify-content: center; padding: 3rem 1rem 5rem; }
+.sheet { grid-column: 1; grid-row: 1; min-width: 0; background: var(--paper); padding: 2.25rem 2rem 4rem; padding-inline-start: calc(var(--margin) + 2rem); }
+.sheet > * { max-width: var(--measure); }
+.tabs { grid-column: 2; grid-row: 1; font-family: var(--head); }
+.tabs-inner { position: sticky; top: 3rem; padding-top: 2rem; }
+.tabs-row { display: grid; gap: .5rem; justify-items: start; }
+.tab { --c: var(--bsc); display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 6.5rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-start-end-radius: .5rem; border-end-end-radius: .5rem; font: 500 1rem/1.4 var(--head); cursor: pointer; transition: width .16s ease-out; background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 4px no-repeat, var(--paper); color: var(--ink-2); }
+.tab[aria-pressed="true"] { width: 8.25rem; background: var(--c); color: #fff; }
+.tab[aria-pressed="true"]::after { content: ""; flex: none; width: .7rem; height: .38rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+.tab:hover { width: 8.25rem; }
+.tab[data-tab="msc"] { --c: var(--msc); }
+.tab[data-tab="lab"] { --c: var(--lab); }
+.tab[data-tab="exercise"] { --c: var(--exercise); }
+.tabs-status { margin: 1rem .75rem 0; font-size: .875rem; line-height: 1.7; color: var(--ink-2); }
+.tabs-status:empty { display: none; }
+.tabs-all { margin: .25rem .75rem 0; padding: .4rem 0; border: 0; background: none; color: var(--ink); font: 500 .9375rem/1.5 var(--head); text-decoration: underline; text-underline-offset: .35em; cursor: pointer; }
+
+/* ---------- فهرست ---------- */
+.sheet.toc h2 { margin: 0 0 1.5rem; font-size: 2.25rem; font-weight: 800; }
+.sheet.toc { padding-inline-start: 4rem; padding-inline-end: 4rem; }
+.sheet.toc > * { max-width: none; }
+#toc-list { list-style: none; margin: 0; padding: 0; }
+#toc-list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 14rem; gap: 0 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.toc-no { font: 700 1.75rem/1.5 var(--head); }
+#toc-list a { font: 700 1.3125rem/1.7 var(--head); text-decoration-color: transparent; }
+#toc-list a:hover { text-decoration-color: currentColor; }
+#toc-list p { margin: 0; font-size: 1.125rem; line-height: 1.8; color: var(--ink-2); }
+#toc-list .toc-sources { display: grid; align-content: start; padding-top: .2rem; font: 400 .9375rem/1.9 var(--head); }
+
+/* ---------- فصل ---------- */
+.running-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 4rem; font: 400 .9375rem/1.6 var(--head); color: var(--ink-2); }
+.running-head a { padding: .3rem 0; text-decoration-color: transparent; }
+.running-head a:hover { text-decoration-color: currentColor; }
+.opener { margin-bottom: 2.5rem; }
+.opener-no { margin: 0; font: 500 1.375rem/1.6 var(--head); color: var(--ink-2); }
+.opener h1 { margin: 0 0 .75rem; font-size: clamp(2.125rem, 5vw, 3.25rem); font-weight: 800; }
+.opener-topics { margin: 0; }
+.opener-sources { margin: .25rem 0 0; font: 400 .9375rem/1.9 var(--head); color: var(--ink-2); }
+.local-toc { margin-bottom: 3rem; padding-block: 1rem; border-block: 1px solid var(--line); font: 400 1.0625rem/1.9 var(--head); }
+.local-toc ol { margin: 0; padding: 0; list-style: none; }
+.local-toc a { display: inline-block; padding: .15rem 0; text-decoration-color: transparent; }
+.local-toc a:hover { text-decoration-color: currentColor; }
+.sheet h2 { font-size: 1.75rem; font-weight: 700; }
+.opener ~ h2, .opener ~ section > h2 { margin: 3.25rem 0 .75rem; scroll-margin-top: 1.5rem; }
+.sheet h3 { margin: 2.25rem 0 .5rem; font-size: 1.3125rem; font-weight: 700; }
+.sheet ul, .sheet ol { padding-inline-start: 1.6rem; }
+.pending { color: var(--ink-2); }
+
+/* بلوک‌های نشان‌دار: خط رنگی کنار متن و نام نوع در حاشیه */
+[data-track] { --t: var(--line); position: relative; margin-block: 2.25rem; }
+[data-track]::before { position: absolute; inset-inline-start: calc(-1 * var(--margin)); width: calc(var(--margin) - 1.5rem); top: .1rem; font: 700 1rem/1.8 var(--head); color: var(--t); text-align: end; }
+[data-track]::after { content: ""; position: absolute; inset-inline-start: -1rem; top: .35rem; bottom: .35rem; width: 4px; background: var(--t); }
+[data-track="bsc"] { --t: var(--bsc-ink); }
+[data-track="bsc"]::before { content: "کارشناسی"; }
+[data-track="msc"] { --t: var(--msc-ink); }
+[data-track="msc"]::before { content: "ارشد"; }
+[data-track="lab"] { --t: var(--lab-ink); }
+[data-track="lab"]::before { content: "عملی"; }
+[data-track="exercise"] { --t: var(--exercise-ink); }
+[data-track="exercise"]::before { content: "تمرین"; }
+[data-track] > :first-child { margin-top: 0 !important; }
+[data-track] > :last-child { margin-bottom: 0; }
+
+/* شکل، جدول، کد، پاسخ */
+figure { margin: 2rem 0; }
+figure svg, figure img { display: block; width: 100%; height: auto; }
+figure svg { max-width: 30rem; margin-inline: auto; }
+figure.wide svg { max-width: none; }
+figure img { border: 1px solid var(--line); }
+figcaption { margin-top: .75rem; font: 400 1rem/1.9 var(--head); color: var(--ink-2); }
+.fig-text { font-family: var(--head); font-size: 15px; fill: var(--ink); }
+.fig-line { stroke: var(--ink); stroke-width: 2; fill: none; }
+.fig-dim { stroke: var(--ink-2); stroke-width: 1.25; fill: none; }
+.fig-fill { fill: var(--bsc-ink); fill-opacity: .18; stroke: var(--bsc-ink); stroke-width: 2; }
+.table-wrap { overflow-x: auto; margin: 2rem 0; }
+table { width: 100%; border-collapse: collapse; font: 400 1.0625rem/1.8 var(--head); }
+th, td { padding: .6rem .75rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { border-bottom: 2px solid var(--ink); }
+code { font-family: var(--code); font-size: .84em; direction: ltr; unicode-bidi: isolate; background: var(--code-bg); padding: .12em .35em; border-radius: 3px; }
+pre { direction: ltr; text-align: left; overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--code-bg); border-radius: 4px; font: 400 .9375rem/1.75 var(--code); }
+pre code { padding: 0; background: none; font-size: 1em; }
+.eq { direction: ltr; text-align: center; margin: 1.5rem 0; font-size: 1.25rem; overflow-x: auto; }
+sup, sub { line-height: 0; }
+.nb { white-space: nowrap; }
+details.answer { margin-top: 1rem; }
+details.answer > summary { display: inline-block; padding: .35rem 0; font: 500 1.0625rem/1.6 var(--head); cursor: pointer; text-decoration: underline; text-underline-offset: .35em; }
+details.answer[open] > summary { margin-bottom: .5rem; }
+
+/* نقل قول از کتاب‌ها، با شمارهٔ صفحهٔ PDF */
+blockquote.cite { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--code-bg); }
+blockquote.cite p { margin: 0; direction: ltr; text-align: left; font-size: 1.125rem; line-height: 1.65; }
+blockquote.cite footer { margin-top: .5rem; font: 400 .9375rem/1.7 var(--head); color: var(--ink-2); }
+q[lang="en"] { direction: ltr; unicode-bidi: isolate; quotes: "“" "”"; }
+.ref { font: 400 .8em/1.6 var(--head); color: var(--ink-2); }
+figure.crop img { width: auto; max-width: 100%; margin-inline: auto; background: #fff; }
+
+/* تمرین */
+.ex { margin-block: 2.25rem; scroll-margin-top: 1.5rem; }
+.ex p { margin-block: .5rem; }
+.ex .ex-head { margin-block: 0; font: 400 1rem/1.8 var(--head); }
+.ex-no { color: var(--exercise-ink); }
+
+/* جزئیات شکل */
+.fig-head { fill: var(--msc-ink); }
+.fig-node circle { fill: var(--paper); stroke: var(--bsc-ink); stroke-width: 2; }
+.fig-box { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.fig-band { fill: var(--msc-ink); fill-opacity: .22; stroke: var(--msc-ink); stroke-width: 1.5; }
+.fig-trace { fill: none; stroke: var(--msc-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.fig-dot { fill: var(--bsc-ink); }
+.fig-grid { stroke: var(--line); stroke-width: 1; fill: none; }
+.fig-bit { fill: var(--msc-ink); }
+pre.hex .h-eth, .h-eth { color: var(--bsc-ink); }
+pre.hex .h-ip, .h-ip { color: var(--msc-ink); }
+pre.hex .h-tcp, .h-tcp { color: var(--lab-ink); }
+pre.hex .h-app, .h-app { color: var(--ink); }
+td > [class^="h-"] { font-weight: 700; }
+
+ul.news li { margin-block: .9rem; }
+
+/* ابزار تعاملی */
+figure.tool { padding: 1.25rem; background: var(--code-bg); }
+.tool-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem 1.5rem; margin-bottom: 1rem; font: 400 1rem/1.7 var(--head); }
+.tool-controls output { font-weight: 700; unicode-bidi: isolate; }
+.tool-controls input { display: block; width: 100%; min-height: 2rem; accent-color: var(--bsc); }
+.tool-out { min-height: 3.6em; margin: .75rem 0; font: 400 1rem/1.8 var(--head); }
+.tool button { min-height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 4px; background: var(--bsc); color: #fff; font: 500 1rem/1.4 var(--head); cursor: pointer; }
+.tool button:hover { filter: brightness(1.12); }
+
+.turn { display: flex; justify-content: space-between; gap: 2rem; margin-top: 5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--head); line-height: 1.7; }
+.turn a { display: grid; text-decoration-color: transparent; }
+.turn a:hover { text-decoration-color: currentColor; }
+.turn span { font-size: .9375rem; color: var(--ink-2); }
+.turn b { font-size: 1.125rem; font-weight: 700; }
+.turn-next { text-align: end; }
+
+/* ---------- تبلت و موبایل: زبانه‌ها پایین صفحه ---------- */
+@media (max-width: 64rem) {
+  .desk { display: flex; flex-direction: column; padding: 0; }
+  .tabs { order: 2; position: sticky; bottom: 0; z-index: 2; background: var(--desk); padding: 0 .5rem calc(.5rem + env(safe-area-inset-bottom)); }
+  .tabs-inner { position: static; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; }
+  .tabs-row { flex: 0 0 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; }
+  .tab, .tab:hover, .tab[aria-pressed="true"] { width: 100%; }
+  .tab { justify-content: center; padding: 0 .25rem; font-size: .9375rem; border-radius: 0 0 .5rem .5rem; background-position: 0 0; }
+  .tab[aria-pressed="true"] { min-height: 3.25rem; }
+  .tabs-status, .tabs-all { margin: 0; padding: .35rem 0; }
+  .sheet, .sheet.toc { padding-inline: max(1.5rem, calc((100% - var(--measure)) / 2)); padding-bottom: 5rem; }
+  .sheet > * { max-width: none; }
+  [data-track] { padding-inline-start: 1rem; }
+  [data-track]::after { inset-inline-start: 0; top: 0; bottom: 0; }
+  [data-track]::before { position: static; display: block; width: auto; text-align: start; margin-bottom: .25rem; }
+}
+@media (max-width: 44rem) {
+  body { font-size: 1.1875rem; }
+  .cover { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .cover-text { padding: 3.5rem 1.5rem 1.5rem; }
+  .cover-author { margin-top: 1.75rem; }
+  .cover-foot { margin-top: 0; padding-top: 1.25rem; }
+  .cable { height: 100%; min-height: 16rem; max-height: 60svh; }
+  .running-head { margin-bottom: 2.5rem; }
+  #toc-list li { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  #toc-list .toc-sources { grid-column: 2; padding-top: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tab { transition: none; }
+}
+@media print {
+  .tabs, .running-head, .turn, .local-toc { display: none; }
+  .desk { display: block; padding: 0; }
+  body, .sheet { background: #fff; color: #000; }
+  figure, pre, table { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
